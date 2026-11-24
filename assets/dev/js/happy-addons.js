@@ -1201,7 +1201,7 @@
 
 		var PDF_View = function ( $scope ) {
 			var $id = $scope.data( 'id' );
-			var $settings = $scope.find( ".viewer-" + $id ).data( 'pdf-settings' );
+			var $settings = $scope.find( "." + CSS.escape( "viewer-" + $id ) ).data( 'pdf-settings' );
 			if ( ! $settings || ! /^(https?:)?\/\//i.test( String( $settings.pdf_url ).trim() ) && String( $settings.pdf_url ).trim().charAt( 0 ) !== '/' ) {
 				return;
 			}

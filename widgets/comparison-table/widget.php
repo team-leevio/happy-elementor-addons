@@ -1632,7 +1632,7 @@ class Comparison_Table extends Base {
 								printf( '<%1$s class="%2$s">%3$s</%1$s>',
 									ha_escape_tags( $head['title_tag'] ),
 									'ha-comparison-table__head-column-cell-title-tag',
-									$head['column_name']
+									wp_kses_post( $head['column_name'] )
 								);
 							?>
 							<div class="ha-comparison-table__head-column-cell-content">

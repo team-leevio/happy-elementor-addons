@@ -155,7 +155,7 @@ function initiateHaCursorObject (speed = 0.2) {
 						}
 
 						let uniqueID = this.$element.data( 'id' );
-						let uniqueSelector = 'elementor-element-' + uniqueID;
+						let uniqueSelector = 'elementor-element-' + String( uniqueID ).replace( /[^a-zA-Z0-9_-]/g, '' );
 
 						this.$element.on( 'mouseenter', function ( e ) {
 							haCursor.el.classList.add( uniqueSelector );

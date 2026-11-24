@@ -21,7 +21,7 @@
       var afterDirection = (sliderOrientation === 'vertical') ? 'up' : 'right';
 
 
-      container.wrap("<div class='twentytwenty-wrapper twentytwenty-" + sliderOrientation + "'></div>");
+      container.wrap($('<div>').addClass('twentytwenty-wrapper twentytwenty-' + (sliderOrientation === 'vertical' ? 'vertical' : 'horizontal')));
       if(!options.no_overlay) {
         container.append("<div class='twentytwenty-overlay'></div>");
         var overlay = container.find(".twentytwenty-overlay");

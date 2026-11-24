@@ -1253,7 +1253,7 @@ class Horizontal_Timeline extends Base {
 
 							<?php
 							if ($timeline['event_description']) {
-								printf('<div class="ha-horizontal-timeline-description">%s</div>', $this->parse_text_editor($timeline['event_description']));
+								printf('<div class="ha-horizontal-timeline-description">%s</div>', wp_kses_post( $this->parse_text_editor($timeline['event_description']) ));
 							}
 							?>
 						</div>

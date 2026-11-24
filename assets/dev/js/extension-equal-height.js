@@ -62,7 +62,7 @@
 						var $key = 0;
 						var $widgets = {};
 						var $container = _this.$element;
-						let cls = '.elementor-widget-'+widget + ' .elementor-widget-container';
+						let cls = '.' + CSS.escape('elementor-widget-' + widget) + ' .elementor-widget-container';
 
 						if($container.find(' > .e-con-inner > div[data-element_type="container"] > '+cls).length){
 							$widgets = $container.find(' > .e-con-inner > div[data-element_type="container"] > '+cls);
@@ -158,13 +158,13 @@
 						return $widgets;
 					}
 					
-					var the_container = _this.$element.find('.elementor-widget-' + widget + ' .elementor-widget-container');
+					var the_container = _this.$element.find('.' + CSS.escape('elementor-widget-' + widget) + ' .elementor-widget-container');
 					if (
 						elementorFrontendConfig.experimentalFeatures.hasOwnProperty('e_optimized_markup') &&
 						true == elementorFrontendConfig.experimentalFeatures.e_optimized_markup &&
 						! the_container.length
 					) {
-						return _this.$element.find( '.elementor-widget-' + widget );
+						return _this.$element.find( '.' + CSS.escape('elementor-widget-' + widget) );
 					}
 					return the_container;
 				});

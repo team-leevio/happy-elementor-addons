@@ -50,7 +50,7 @@
 		settings = view.model.attributes.settings.toJSON();
 
 		var buttonText = !_.isUndefined( settings[ args.text ] )
-			? settings[ args.text ]
+			? _.escape( settings[ args.text ] )
 			: "",
 			hasOldIcon =
 				!_.isUndefined( settings[ args.oldIcon ] ) && settings[ args.oldIcon ]

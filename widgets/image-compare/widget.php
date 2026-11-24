@@ -539,6 +539,7 @@ class Image_Compare extends Base {
             'after_label' => 'after_label.str',
         ];
         
+        $settings['orientation'] = in_array( $settings['orientation'] ?? '', [ 'horizontal', 'vertical' ], true ) ? $settings['orientation'] : 'horizontal';
         $settings['before_label'] = esc_html( wp_strip_all_tags( $settings['before_label'] ) );
         $settings['after_label'] = esc_html( wp_strip_all_tags( $settings['after_label'] ) );
 

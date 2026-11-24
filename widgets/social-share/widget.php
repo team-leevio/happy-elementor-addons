@@ -738,8 +738,11 @@ class Social_Share extends Base {
 			<?php
 			foreach ( $social_icons as $icon ) :
 				$social_media_name  = $icon['share_network'];
+				if ( ! preg_match( '/^[a-z0-9_-]+$/i', (string) $social_media_name ) ) {
+					continue;
+				}
 				$custom_share_title = esc_html( $icon['share_title'] );
-				$share_text         = esc_html( $icon['share_text'] );
+				$share_text         = $icon['share_text'];
 				$default_share_text = ucfirst( $social_media_name );
 				$image = isset($icon['image']['url'])? $icon['image']['url']: '';
 				$twitter_handle = $icon['twitter_handle'];
@@ -784,7 +787,7 @@ class Social_Share extends Base {
 							<i class="<?=$ico_library?> fa-<?php echo esc_attr( $social_media_name ); ?>" aria-hidden="true"></i>
 							<?php
 							if ( ! empty( $share_on_text ) && '' != $share_on_text ) {
-								printf( "<span class='ha-share-label'>%s</span>", $share_on_text );
+								printf( "<span class='ha-share-label'>%s</span>", esc_html( $share_on_text ) );
 							}
 						}
 						if ( 'icon_only' == $network_view ) {
@@ -794,7 +797,7 @@ class Social_Share extends Base {
 						}
 						if ( 'text_only' == $network_view ) {
 							if ( ! empty( $share_on_text ) && '' != $share_on_text ) {
-								printf( "<span class='ha-share-label'>%s</span>", $share_on_text );
+								printf( "<span class='ha-share-label'>%s</span>", esc_html( $share_on_text ) );
 							}
 						}
 						?>
