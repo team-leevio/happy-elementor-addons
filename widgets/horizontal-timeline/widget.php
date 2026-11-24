@@ -1215,7 +1215,7 @@ class Horizontal_Timeline extends Base {
 							<?php if ( ! empty( $timeline['image']['url'] ) ) : ?>
 								<?php
 									if( 'yes' === $settings['magnific_popup'] && ! ha_elementor()->editor->is_edit_mode() ){
-										$magnific_popup = 'data-mfp-src=' . esc_url($timeline['image']['url']);
+										$magnific_popup = 'data-mfp-src="' . esc_url($timeline['image']['url']) . '"';
 									}
 								?>
 								<div class="ha-horizontal-timeline-image" <?php echo $magnific_popup;?>>

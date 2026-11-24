@@ -1316,7 +1316,7 @@ class Archive_Posts extends Base {
         if ('yes' === $show_title && get_the_title()) {
             printf(
                 '<%1$s %2$s><a href="%3$s">%4$s</a></%1$s>',
-                tag_escape($title_tag),
+                ha_escape_tags( $title_tag, 'h2' ),
                 'class="ha-archive-posts-title"',
                 esc_url(get_the_permalink(get_the_ID())),
                 esc_html(get_the_title())

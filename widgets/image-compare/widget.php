@@ -540,8 +540,8 @@ class Image_Compare extends Base {
         ];
         
         $settings['orientation'] = in_array( $settings['orientation'] ?? '', [ 'horizontal', 'vertical' ], true ) ? $settings['orientation'] : 'horizontal';
-        $settings['before_label'] = esc_html( wp_strip_all_tags( $settings['before_label'] ) );
-        $settings['after_label'] = esc_html( wp_strip_all_tags( $settings['after_label'] ) );
+        $settings['before_label'] = wp_strip_all_tags( $settings['before_label'] ); // escaped by the JS via attr(), not as markup
+        $settings['after_label'] = wp_strip_all_tags( $settings['after_label'] ); // escaped by the JS via attr(), not as markup
 
         return ha_prepare_data_prop_settings( $settings, $field_map );
     }
