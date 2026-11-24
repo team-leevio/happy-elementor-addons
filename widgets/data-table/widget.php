@@ -206,7 +206,7 @@ class Data_Table extends Base {
 			[
 				'type' => Controls_Manager::REPEATER,
 				'fields' => $repeater->get_controls(),
-				'title_field' => '{{{ column_name }}}',
+				'title_field' => '{{ column_name }}',
 				'default' => [
 					[
 						'column_name' => __( 'WordPress', 'happy-elementor-addons' )

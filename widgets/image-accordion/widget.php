@@ -312,7 +312,7 @@ class Image_Accordion extends Base {
                         'enable_button'  => 'yes',
                     ],
                 ],
-                'title_field'   => '{{{ title }}}',
+                'title_field'   => '{{ title }}',
             ]
         );
 

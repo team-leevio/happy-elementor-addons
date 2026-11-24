@@ -119,7 +119,7 @@ class Logo_Grid extends Base {
                 'show_label' => false,
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'title_field' => '{{{ name }}}',
+                'title_field' => '{{ name }}',
                 'default' => [
                     [
 						'image' => [

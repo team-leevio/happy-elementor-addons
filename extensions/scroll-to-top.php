@@ -122,10 +122,10 @@ class Scroll_To_Top {
 			$stt_icon_html  = '';
 			if ( 'icon' == $stt_media_type ) {
 				$stt_icon      = ! empty( $this->elementor_get_setting( 'ha_scroll_to_top_button_icon' ) ) ? $this->elementor_get_setting( 'ha_scroll_to_top_button_icon' )['value'] : 'fas fa-chevron-up';
-				$stt_icon_html = "<i class='$stt_icon'></i>";
+				$stt_icon_html = "<i class='" . esc_attr( is_string( $stt_icon ) ? $stt_icon : 'fas fa-chevron-up' ) . "'></i>";
 			} elseif ( 'image' == $stt_media_type ) {
 				$stt_image     = ! empty( $this->elementor_get_setting( 'ha_scroll_to_top_button_image' ) ) ? $this->elementor_get_setting( 'ha_scroll_to_top_button_image' )['url'] : '';
-				$stt_icon_html = "<img src='$stt_image'>";
+				$stt_icon_html = "<img src='" . esc_url( $stt_image ) . "'>";
 			} elseif ( 'text' == $stt_media_type ) {
 				$stt_text      = ! empty( $this->elementor_get_setting( 'ha_scroll_to_top_button_text' ) ) ? $this->elementor_get_setting( 'ha_scroll_to_top_button_text' ) : '';
 				if ( $stt_text ) {
@@ -136,7 +136,7 @@ class Scroll_To_Top {
 					}
 					$stt_text = apply_filters( 'wpml_translate_single_string', $stt_text, self::WPML_DOMAIN, self::WPML_STT_NAME );
 				}
-				$stt_icon_html = "<span>$stt_text</span>";
+				$stt_icon_html = "<span>" . wp_kses_post( $stt_text ) . "</span>";
 			}
 
 			$scroll_to_top_html = "<div class='ha-scroll-to-top-wrap ha-scroll-to-top-hide'><span class='ha-scroll-to-top-button'>$stt_icon_html</span></div>";
@@ -158,13 +158,13 @@ class Scroll_To_Top {
 				$stt_icon_html  = '';
 				if ( 'icon' == $stt_media_type ) {
 					$stt_icon      = ! empty( $this->elementor_get_setting( 'ha_scroll_to_top_button_icon' ) ) ? $this->elementor_get_setting( 'ha_scroll_to_top_button_icon' )['value'] : 'fas fa-chevron-up';
-					$stt_icon_html = "<i class='$stt_icon'></i>";
+					$stt_icon_html = "<i class='" . esc_attr( is_string( $stt_icon ) ? $stt_icon : 'fas fa-chevron-up' ) . "'></i>";
 				} elseif ( 'image' == $stt_media_type ) {
 					$stt_image     = ! empty( $this->elementor_get_setting( 'ha_scroll_to_top_button_image' ) ) ? $this->elementor_get_setting( 'ha_scroll_to_top_button_image' )['url'] : '';
-					$stt_icon_html = "<img src='$stt_image'>";
+					$stt_icon_html = "<img src='" . esc_url( $stt_image ) . "'>";
 				} elseif ( 'text' == $stt_media_type ) {
 					$stt_text      = ! empty( $this->elementor_get_setting( 'ha_scroll_to_top_button_text' ) ) ? $this->elementor_get_setting( 'ha_scroll_to_top_button_text' ) : '';
-					$stt_icon_html = "<span>$stt_text</span>";
+					$stt_icon_html = "<span>" . wp_kses_post( $stt_text ) . "</span>";
 				}
 				$scroll_to_top_html = "<div class='ha-scroll-to-top-wrap ha-scroll-to-top-hide'><span class='ha-scroll-to-top-button'>$stt_icon_html</span></div>";
 

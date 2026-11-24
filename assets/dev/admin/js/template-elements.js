@@ -323,11 +323,17 @@
 		} );
 	}
 
+	function escHtml ( str ) {
+		return String( str === undefined || str === null ? "" : str ).replace( /[&<>"']/g, function ( c ) {
+			return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ c ];
+		} );
+	}
+
 	function populate_option ( optionData, selectedVal ) {
 		var optionHTML = "";
 		for ( const [ key, option ] of Object.entries( optionData ) ) {
 			if ( option.hasOwnProperty( "type" ) ) {
-				optionHTML += "<optgroup label='" + option.title + "'>";
+				optionHTML += "<optgroup label='" + escHtml( option.title ) + "'>";
 				for ( const [ subkey, suboption ] of Object.entries(
 					option.conditions
 				) ) {
@@ -341,7 +347,7 @@
 						isDisabled = " disabled";
 					}
 
-					optionHTML += "<option value='" + optionKey + "' " + isDisabled + isSelected + ">" + optionTitle + "</option>";
+					optionHTML += "<option value='" + escHtml( optionKey ) + "' " + isDisabled + isSelected + ">" + escHtml( optionTitle ) + "</option>";
 				}
 				optionHTML += "</optgroup>";
 			} else {
@@ -356,7 +362,7 @@
 					isDisabled = " disabled";
 				}
 
-				optionHTML += "<option value='" + optionKey + "' " + isDisabled + isSelected + ">" + optionTitle + "</option>";
+				optionHTML += "<option value='" + escHtml( optionKey ) + "' " + isDisabled + isSelected + ">" + escHtml( optionTitle ) + "</option>";
 			}
 		}
 

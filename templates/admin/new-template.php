@@ -123,8 +123,8 @@ foreach ( $types as $value => $type_title ) {
 								<?php
 									$pages = get_pages();
 									foreach ( $pages as $page ) {
-										$option = '<option value="' . $page->ID . '">';
-										$option .= $page->post_title;
+										$option = '<option value="' . absint( $page->ID ) . '">';
+										$option .= esc_html( $page->post_title );
 										$option .= '</option>';
 										echo $option;
 									}

@@ -200,27 +200,27 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
             extract($args);
             $fb_output = null;
             if ($container) {
-                $fb_output = '<' . $container;
+                $fb_output = '<' . tag_escape( $container );
                 if ($container_id) {
-                    $fb_output .= ' id="' . $container_id . '"';
+                    $fb_output .= ' id="' . esc_attr( $container_id ) . '"';
                 }
                 if ($container_class) {
-                    $fb_output .= ' class="menu-fallback ' . $container_class . '"';
+                    $fb_output .= ' class="menu-fallback ' . esc_attr( $container_class ) . '"';
                 }
                 $fb_output .= '>';
             }
             $fb_output .= '<ul';
             if ($menu_id) {
-                $fb_output .= ' id="' . $menu_id . '"';
+                $fb_output .= ' id="' . esc_attr( $menu_id ) . '"';
             }
             if ($menu_class) {
-                $fb_output .= ' class="' . $menu_class . '"';
+                $fb_output .= ' class="' . esc_attr( $menu_class ) . '"';
             }
             $fb_output .= '>';
             $fb_output .= '<li><a href="' . admin_url('nav-menus.php') . '">Add a menu</a></li>';
             $fb_output .= '</ul>';
             if ($container) {
-                $fb_output .= '</' . $container . '>';
+                $fb_output .= '</' . tag_escape( $container ) . '>';
             }
             echo $fb_output;
         }

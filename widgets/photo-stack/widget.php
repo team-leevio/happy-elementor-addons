@@ -199,7 +199,7 @@ class Photo_Stack extends Base
                 'label' => __('Items', 'happy-elementor-addons'),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'title_field' => '{{{ name }}}',
+                'title_field' => '{{ name }}',
                 'default' => [
                     [
                         'image' => [

@@ -115,7 +115,7 @@ class Dashboard_Widgets {
 					<?php endif; ?>
 				<?php endif; ?>
 				<?php if ( ! empty( $promotion_banner['promotion_text'] ) ) : ?>
-					<div class="ha-instruction ha-divider-bottom"><?php echo $promotion_banner['promotion_text']; ?></div>
+					<div class="ha-instruction ha-divider-bottom"><?php echo wp_kses_post( $promotion_banner['promotion_text'] ); ?></div>
 				<?php endif; ?>
 				<ul class="ha-overview__posts">
 					<?php if (($maxitems ?? null) === 0) : ?>

@@ -272,7 +272,7 @@ class Horizontal_Timeline extends Base {
 				'show_label' => false,
 				'type' => Controls_Manager::REPEATER,
 				'fields' => $repeater->get_controls(),
-				'title_field' => '{{{ event_title }}}',
+				'title_field' => '{{ event_title }}',
 				'default' => [
 					[
 						'event_date' => 'Jan 01, 2021',

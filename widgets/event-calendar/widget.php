@@ -442,7 +442,7 @@ class Event_Calendar extends Base {
 				'show_label'  => false,
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
-				'title_field' => '{{{ title }}}',
+				'title_field' => '{{ title }}',
 				'default'     => [
 					[
 						'title' => __( 'Event Title', 'happy-elementor-addons' ),

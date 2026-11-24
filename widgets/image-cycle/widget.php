@@ -183,7 +183,7 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
                     ['ha_ic_image' => ['url' => Utils::get_placeholder_image_src()]],
                     ['ha_ic_image' => ['url' => Utils::get_placeholder_image_src()]]
                 ],
-                'title_field' => '{{{ ha_ic_link.url }}}'
+                'title_field' => '{{ ha_ic_link.url }}'
             ]
         );
 

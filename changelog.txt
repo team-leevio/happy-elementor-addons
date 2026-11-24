@@ -1,3 +1,8 @@
+= 3.53.1 - 25 November 2026 =
+
+- Fix: Resolved additional stored XSS issues in Image Compare, Comparison Table, Social Share, Horizontal Timeline, editor previews and repeater titles.
+- Fix: Hardened element id, selector and tag handling across widgets and extensions.
+
 = 3.53.0 - 24 November 2026 =
 
 - New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & GSAP features.

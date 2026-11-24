@@ -57,7 +57,10 @@
 			window.location.hash = '#home';
 		}
 
-		$tabsNav.find('a[href="' + window.location.hash + '"]').click();
+		var currentHash = window.location.hash;
+		$tabsNav.find('a').filter(function () {
+			return this.getAttribute('href') === currentHash;
+		}).click();
 		$sidebarSubmenu.find('a').filter(function (i, a) {
 			return window.location.hash === a.hash;
 		}).parent().addClass('current').siblings().removeClass('current');
@@ -73,7 +76,10 @@
 			var $currentItem = $(event.currentTarget);
 			$currentItem.parent().addClass('current').siblings().removeClass('current');
 
-			$tabsNav.find('a[href="' + event.currentTarget.hash + '"]').click();
+			var clickedHash = event.currentTarget.hash;
+			$tabsNav.find('a').filter(function () {
+				return this.getAttribute('href') === clickedHash;
+			}).click();
 		});
 
 		var $dashboardForm = $('#ha-dashboard-form'),

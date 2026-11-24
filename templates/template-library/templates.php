@@ -89,7 +89,7 @@ defined( 'ABSPATH' ) || exit;
 		<div id="haTemplateLibrary__toolbar-filter" class="haTemplateLibrary__toolbar-filter">
 			<# if (ha.library.getTypeTags()) { var selectedTag = ha.library.getFilter( 'tags' ); #>
 				<# if ( selectedTag ) { #>
-				<span class="haTemplateLibrary__filter-btn">{{{ ha.library.getTags()[selectedTag] }}} <i class="eicon-caret-right"></i></span>
+				<span class="haTemplateLibrary__filter-btn">{{ ha.library.getTags()[selectedTag] }} <i class="eicon-caret-right"></i></span>
 				<# } else { #>
 				<span class="haTemplateLibrary__filter-btn"><?php esc_html_e( 'Filter', 'happy-elementor-addons' ); ?> <i class="eicon-caret-right"></i></span>
 				<# } #>
@@ -98,7 +98,7 @@ defined( 'ABSPATH' ) || exit;
 					<# _.each(ha.library.getTypeTags(), function(slug) {
 						var selected = selectedTag === slug ? 'active' : '';
 						#>
-						<li data-tag="{{ slug }}" class="{{ selected }}">{{{ ha.library.getTags()[slug] }}}</li>
+						<li data-tag="{{ slug }}" class="{{ selected }}">{{ ha.library.getTags()[slug] }}</li>
 					<# } ); #>
 				</ul>
 			<# } #>

@@ -281,11 +281,11 @@
                         if ( !empty( $documentConditions ) ) {
                     foreach ( $documentConditions as $key => $condition ) {
                         if ( 'include' === $condition['type'] ) {
-                            $sub_page_id         = !empty( $condition['sub_id'] ) ? '#' . get_the_title( $condition['sub_id'] ) : '';
+                            $sub_page_id         = !empty( $condition['sub_id'] ) ? '#' . esc_html( get_the_title( $condition['sub_id'] ) ) : '';
                             $con_label           = !empty( $condition['sub_name'] ) && 'all' !== $condition['sub_name'] ? Condition_Manager::instance()->get_name( $condition['sub_name'] ) . $sub_page_id : Condition_Manager::instance()->get_all_name( $condition['name'] );
                             $includeConditions[] = $con_label;
                         } else if ( 'exclude' === $condition['type'] ) {
-                            $sub_page_id         = !empty( $condition['sub_id'] ) ? '#' . get_the_title( $condition['sub_id'] ) : '';
+                            $sub_page_id         = !empty( $condition['sub_id'] ) ? '#' . esc_html( get_the_title( $condition['sub_id'] ) ) : '';
                             $con_label           = !empty( $condition['sub_name'] ) && 'all' !== $condition['sub_name'] ? Condition_Manager::instance()->get_name( $condition['sub_name'] ) . $sub_page_id : Condition_Manager::instance()->get_all_name( $condition['name'] );
                             $excludeConditions[] = $con_label;
                         } else {

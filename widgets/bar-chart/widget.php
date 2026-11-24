@@ -167,7 +167,7 @@ class Bar_Chart extends Base {
 			[
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
-				'title_field' => '{{{ label }}}',
+				'title_field' => '{{ label }}',
 				'default'     => [
 					[
 						'label'              => __( 'Happy Addons', 'happy-elementor-addons' ),
