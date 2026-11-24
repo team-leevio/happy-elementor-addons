@@ -1,7 +1,7 @@
 = 3.53.0 - 24 November 2026 =
 
 - New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & GSAP features.
-- Update: Updated Slick & Chat.js libraries.
+- Update: Updated Slick & Chart.js libraries.
 - Update: Improved Happy Addons Dashboard with feature search and counts.
 - Fix: Resolved stored XSS and broken access control vulnerabilities.
 - Fix: Improved feature toggling, icon alignment and request security.
