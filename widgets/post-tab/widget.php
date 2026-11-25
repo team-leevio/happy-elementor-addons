@@ -977,6 +977,7 @@ class Post_Tab extends Base {
 		$filter_list = get_terms( $terms_args );
 
 		$args['post_status']      = 'publish';
+		$args['has_password']     = false;
 		$args['post_type']        = $settings['post_type'];
 		$args['posts_per_page']   = $settings['item_limit'];
 		$args['suppress_filters'] = false;

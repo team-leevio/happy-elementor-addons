@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || die();
+
 if(!function_exists( 'hfe_render_header' )){
     function hfe_render_header(){
         global $ha__template_ids;

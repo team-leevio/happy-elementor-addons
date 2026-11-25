@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || die(); ?>
 <div class="inner-content">
     <h2 class="title-big color-purple">Be our proud contributor!</h2>
     <div class="details">Are you interested in contributing to making this plugin more awesome?</div>

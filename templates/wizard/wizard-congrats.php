@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || die(); ?>
 <div class="inner-content">
     <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/congrats.svg" alt="" style="max-height:300px; width: 100%">
     <h2 class="congrats-info">You have completed your setup for HappyAddons…</h2>

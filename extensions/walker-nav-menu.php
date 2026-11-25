@@ -4,6 +4,8 @@
  */
 namespace Happy_Addons\Elementor\Extensions;
 
+defined( 'ABSPATH' ) || die();
+
 
 class HANav_Menu_Walker extends \Walker_Nav_Menu {
 

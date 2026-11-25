@@ -1,6 +1,8 @@
 <?php
 namespace Happy_Addons\Elementor\Extensions;
 
+defined( 'ABSPATH' ) || die();
+
 use \Elementor\Controls_Manager;
 
 

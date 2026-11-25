@@ -86,7 +86,10 @@
 			type: 'image',
 			image: {
 				titleSrc: function ( item ) {
-					return item.el.attr( 'title' ) ? item.el.attr( 'title' ) : item.el.find( 'img' ).attr( 'alt' );
+					var title = item.el.attr( 'title' ) ? item.el.attr( 'title' ) : item.el.find( 'img' ).attr( 'alt' );
+
+					// Magnific Popup inserts the title as HTML, the media title and alt are plain text.
+					return $( '<div>' ).text( title || '' ).html();
 				}
 			},
 			gallery: {
@@ -392,6 +395,23 @@
 			}
 		} );
 
+		// The Justified Gallery library builds captions by concatenating the image alt or
+		// title into HTML. It keeps a caption that already exists, so add it as text first.
+		function addSafeCaptions ( $container ) {
+			$container.children( '.ha-justified-grid__item' ).each( function () {
+				var $item = $( this ),
+					text = $item.find( '> img' ).attr( 'alt' ) || $item.attr( 'title' );
+
+				if ( !text || $item.children( '.caption' ).length ) {
+					return;
+				}
+
+				// Mark it the same way the library marks the captions it creates.
+				$( '<div class="caption"></div>' ).text( text ).appendTo( $item );
+				$item.data( 'jg.createdCaption', true );
+			} );
+		}
+
 		var JustifiedGrid = ModuleHandler.extend( {
 			onInit: function () {
 				ModuleHandler.prototype.onInit.apply( this, arguments );
@@ -465,9 +485,15 @@
 			},
 
 			run: function () {
+				var settings = this.getDefaultSettings();
+
+				if ( settings.captions ) {
+					addSafeCaptions( this.elements.$container );
+				}
+
 				this.elements
 					.$container
-					.justifiedGallery( this.getDefaultSettings() );
+					.justifiedGallery( settings );
 
 				initPopupGallery( this.getLightBoxSettings() );
 			}

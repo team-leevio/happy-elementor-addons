@@ -7,6 +7,8 @@
 
 namespace Happy_Addons\Elementor\Widget;
 
+defined( 'ABSPATH' ) || die();
+
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;

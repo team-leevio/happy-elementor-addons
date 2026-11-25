@@ -1,4 +1,7 @@
 <?php
+
+defined( 'ABSPATH' ) || die();
+
 // $all_widgets = self::get_real_widgets_map();
 $all_widgets_cats = self::get_free_widget_map_catwise();
 ?>

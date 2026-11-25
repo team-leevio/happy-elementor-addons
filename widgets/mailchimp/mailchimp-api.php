@@ -121,7 +121,7 @@ class Mailchimp_Api {
 
 		$server = explode( '-', $auth['api_key'] );
 
-		if ( ! isset( $server[1] ) || ! preg_match( '/^[a-zA-Z0-9]+$/', $server[1] ) ) {
+		if ( ! isset( $server[1] ) || ! preg_match( '/^[a-z]{2}\d{1,2}$/', $server[1] ) ) {
 			return ['status' => 0, 'msg' => esc_html__( 'Invalid API key.', 'happy-elementor-addons' )];
 		}
 
@@ -187,7 +187,7 @@ class Mailchimp_Api {
 
 		$server = explode( '-', self::$api_key );
 
-		if ( ! isset( $server[1] ) || ! preg_match( '/^[a-zA-Z0-9]+$/', $server[1] ) ) {
+		if ( ! isset( $server[1] ) || ! preg_match( '/^[a-z]{2}\d{1,2}$/', $server[1] ) ) {
 			return 0;
 		}
 

@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || die(); ?>
 <div class="inner-content">
     <h2 class="title-small color-purple">Choose the features you need right now!</h2>
     <p>You can always enable/disable any features later from the dashboard.</p>

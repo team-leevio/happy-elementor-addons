@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || die(); ?>
 <?php do_action('happyaddons/template/before_footer'); ?>
 <div class="ekit-template-content-markup ekit-template-content-footer ekit-template-content-theme-support">
 <?php
