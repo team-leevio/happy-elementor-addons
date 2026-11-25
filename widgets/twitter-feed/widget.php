@@ -1299,10 +1299,18 @@ class Twitter_Feed extends Base {
 	}
 
 	protected function twitter_feed_render( $id, $settings ) {
-		$ha_tweets_token = '_' . $id . '_tweet_token';
-		$ha_tweets_cash = '_' . $id . '_tweet_cash';
+		$id       = ha_safe_element_id( $id );
+		$post_id  = ha_get_current_document_id();
+		$cache_id = ha_widget_cache_id( $post_id, $id );
+
+		$ha_tweets_cash = '_' . $cache_id . '_tweet_cash';
 
 		$messages = [];
+
+		if ( 'global' == $settings['credentials'] && ! ha_can_use_global_credentials( $post_id ) ) {
+			printf( '<div class="ha-tweet-error-message">%1$s</div>', esc_html__( 'Global credentials are not available for the author of this content.', 'happy-elementor-addons' ) );
+			return;
+		}
 
 		$use_global_credentials = 'global' == $settings['credentials'] && is_array( ha_get_credentials('twitter_feed') );
 
@@ -1410,7 +1418,7 @@ class Twitter_Feed extends Base {
 			'read_more_text'		=> $settings['read_more_text'],
 			'content_word_count'	=> $settings['content_word_count'],
 		];
-		$crede_cache_key = '_ha_tweeter_crede_cache_key_' . $id;
+		$crede_cache_key = '_ha_tweeter_crede_cache_key_' . $cache_id;
 		$crede_cache_data = get_transient( $crede_cache_key );
 		// Global credentials are never copied into a transient; the AJAX handler reads them from the credentials option.
 		$crede_to_cache = $use_global_credentials ? '__global__' : $credentials;
@@ -1419,7 +1427,7 @@ class Twitter_Feed extends Base {
 		}
 
 		// Store the query settings server-side; the ajax handler must not accept them from the request.
-		set_transient( '_ha_tweeter_settings_cache_key_' . $id, $query_settings, 7 * DAY_IN_SECONDS );
+		ha_set_transient_if_changed( '_ha_tweeter_settings_cache_key_' . $cache_id, $query_settings, 7 * DAY_IN_SECONDS );
 
 		switch ($settings['sort_by']) {
 			case 'old-posts':
@@ -1556,7 +1564,7 @@ class Twitter_Feed extends Base {
 
 		<?php if ( $settings['load_more'] == 'yes' ) : ?>
 			<div class="ha-twitter-load-more-wrapper">
-				<button class="ha-twitter-load-more" data-total="<?php echo esc_attr( count( $twitter_data ) ); ?>">
+				<button class="ha-twitter-load-more" data-post-id="<?php echo esc_attr( $post_id ); ?>" data-total="<?php echo esc_attr( count( $twitter_data ) ); ?>">
 					<?php echo esc_html( $settings['load_more_text'] ); ?>
 				</button>
 			</div>

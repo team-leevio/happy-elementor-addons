@@ -83,7 +83,12 @@ function initiateHaCursorObject (speed = 0.2) {
 				// Assign values to settings object
 				if ( cmc_switcher ) settings.cmc_switcher = cmc_switcher;
 				if ( type ) settings.type = type;
-				if ( icon ) settings.icon = `<i  class="${icon.value}"></i>`;
+				if ( icon && 'string' === typeof icon.value ) {
+					// The icon value is user input, build the node instead of concatenating HTML.
+					let iconNode = document.createElement( 'i' );
+					iconNode.className = icon.value.replace( /[^a-zA-Z0-9 _-]/g, '' );
+					settings.icon = iconNode.outerHTML;
+				}
 				if ( text ) settings.text = text;
 				if ( image ) settings.image = image.url;
 				if ( video ) settings.video = video.url;

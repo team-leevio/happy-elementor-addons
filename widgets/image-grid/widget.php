@@ -790,7 +790,7 @@ class Image_Grid extends Base {
 		$this->add_render_attribute( 'grid_wrap', 'class', 'ha-image-grid__wrap hajs-isotope' );
 
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			$this->add_render_attribute( 'grid_wrap', 'class', 'hajs-isotope-' . $this->get_id() );
+			$this->add_render_attribute( 'grid_wrap', 'class', 'hajs-isotope-' . ha_safe_element_id( $this->get_id() ) );
 		}
 
 		$has_popup = $settings['enable_popup'];
@@ -830,7 +830,7 @@ class Image_Grid extends Base {
 		 * but it saved the world!
 		 */
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) :
-			printf( '<script>jQuery(".hajs-isotope-%s").isotope();</script>', $this->get_id() );
+			printf( '<script>jQuery(".hajs-isotope-%s").isotope();</script>', ha_safe_element_id( $this->get_id() ) );
 		endif;
 	}
 }

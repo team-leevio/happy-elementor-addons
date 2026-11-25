@@ -544,8 +544,8 @@ class Threesixty_Rotation extends Base {
 			'rotation',
 			[
 				'class' => 'ha-threesixty-rotation-inner',
-				'id' => 'ha-threesixty-rotation' . $this->get_id(),
-				'data-selector' => 'ha-threesixty-rotation' . $this->get_id()
+				'id' => 'ha-threesixty-rotation' . ha_safe_element_id( $this->get_id() ),
+				'data-selector' => 'ha-threesixty-rotation' . ha_safe_element_id( $this->get_id() )
 			]
 		);
 		if('autoplay' === $settings['auto_play'] ){

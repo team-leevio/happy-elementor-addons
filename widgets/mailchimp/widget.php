@@ -1613,7 +1613,7 @@ class Mailchimp extends Base {
 		$post_id  = $document ? $document->get_main_id() : get_the_ID();
 
 		?>
-		<div class="ha-mailchimp-wrapper" data-post-id="<?php echo esc_attr( $post_id ); ?>" data-widget-id="<?php echo esc_attr( $this->get_id() ); ?>">
+		<div class="ha-mailchimp-wrapper" data-post-id="<?php echo esc_attr( $post_id ); ?>" data-widget-id="<?php echo esc_attr( ha_safe_element_id( $this->get_id() ) ); ?>">
 			<?php if ( \Elementor\Plugin::$instance->editor->is_edit_mode() && $settings['mailchimp_success_message_show_in_editor'] == 'yes' ) : ?>
 				<div class="ha-mc-response-message success"><?php esc_html_e( 'This is a dummy message for success. This won\'t show in preview', 'happy-elementor-addons' ); ?></div>
 			<?php endif; ?>
@@ -1622,6 +1622,8 @@ class Mailchimp extends Base {
 			<?php endif; ?>
 			<div class="ha-mc-response-message"></div>
 			<form class="ha-mailchimp-form <?php echo esc_attr( $form_fields ); ?>" data-list-id="<?php echo esc_attr( $list_id ); ?>" data-success-message="<?php echo esc_attr($settings['mailchimp_success_message']); ?>">
+				<?php // Honeypot: people never see or fill this field, form bots do. ?>
+				<input type="text" name="ha_mc_hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0;">
 				<?php if ( $settings['enable_name'] == 'yes' ) : ?>
 					<div class="ha-mc-input-wrapper">
 						<?php if ( ! empty( $settings['fname_label'] ) ) : ?>

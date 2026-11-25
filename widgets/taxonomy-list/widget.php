@@ -852,7 +852,8 @@ class Taxonomy_List extends Base {
 	protected function render() {
 
 		$settings = $this->get_settings_for_display();
-		if ( !$settings['taxonomy_type'] ) return;
+		// The control options are not enforced on save, only public taxonomies are listable.
+		if ( !$settings['taxonomy_type'] || !is_string( $settings['taxonomy_type'] ) || !array_key_exists( $settings['taxonomy_type'], self::get_taxonomies() ) ) return;
 		$customize_title = [];
 		$ids = [];
 		$lists = $settings['selected_list_' . $settings['taxonomy_type']];

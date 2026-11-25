@@ -709,7 +709,7 @@ class Lightbox extends Base {
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$widget_id = $this->get_id();
+		$widget_id = ha_safe_element_id( $this->get_id() );
 		$trigger_type = ('image' == $settings['trigger_type'] ) ? 'ha-lightbox-image' : 'ha-lightbox-btn';
 
 		$this->add_render_attribute(
@@ -784,7 +784,7 @@ class Lightbox extends Base {
 				$lightbox_url = Embed::get_embed_url( $settings['vimeo_link']['url'], $embed_url_params, $embed_options );
 				$video_settings = $this->get_video_settings( $lightbox_url );
 			}
-			$video_settings['modalOptions'] = [ 'id' => 'elementor-lightbox-' . $this->get_id() ];
+			$video_settings['modalOptions'] = [ 'id' => 'elementor-lightbox-' . ha_safe_element_id( $this->get_id() ) ];
 
 			$this->add_render_attribute( 'anchor', [
 				'href' => '#',

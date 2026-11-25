@@ -54,6 +54,12 @@ class Select2_Handler {
 		$query_term   = ! empty( $_REQUEST['query_term'] ) ? sanitize_text_field($_REQUEST['query_term']) : '';
 		$saved_values = ! empty( $_REQUEST['saved_values'] ) ? ha_sanitize_array_recursively($_REQUEST['saved_values']) : 0;
 
+		if ( 'any' === $post_type ) {
+			$post_type = array_values( array_filter( get_post_types( [ 'exclude_from_search' => false ] ), 'ha_is_queryable_post_type' ) );
+		} elseif ( ! ha_is_queryable_post_type( $post_type ) ) {
+			throw new Exception( 'Invalid post type' );
+		}
+
 		$args = [
 			'post_type'        => $post_type,
 			'suppress_filters' => false,
@@ -96,7 +102,7 @@ class Select2_Handler {
 
 		$term_taxonomy = sanitize_key( wp_unslash( $term_taxonomy ) );
 
-		if ( empty( $term_taxonomy ) || ! taxonomy_exists( $term_taxonomy ) ) {
+		if ( empty( $term_taxonomy ) || ! ha_is_queryable_taxonomy( $term_taxonomy ) ) {
 			throw new Exception( 'Invalid taxonomy' );
 		}
 
@@ -130,7 +136,7 @@ class Select2_Handler {
 		foreach ( $terms as $term ) {
 			$title = ! empty( $query_term ) ? "{$term->name} ({$term->count})" : $term->name;
 			// extra space is needed to maintain order in elementor control
-			$out[" {$term->term_id}"] = $title;
+			$out[" {$term->term_id}"] = esc_html( $title );
 		}
 
 		return $out;
@@ -155,6 +161,11 @@ class Select2_Handler {
 			$global_api = ha_get_credentials('mailchimp');
 			if ( ! is_array( $global_api ) || empty( $global_api['api'] ) ) {
 				throw new Exception( 'Invalid API key' );
+			}
+
+			// Browsing the site's audiences is limited; others only get the label of an already saved one.
+			if ( ! $saved_values && ! current_user_can( apply_filters( 'happyaddons_mailchimp_list_capability', 'manage_options' ) ) ) {
+				throw new Exception( 'Unauthorized request' );
 			}
 		}
 

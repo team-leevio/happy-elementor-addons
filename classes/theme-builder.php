@@ -253,9 +253,9 @@
                     $type     = get_post_meta( $post_id, '_ha_library_type', true );
                     $isActive = get_post_meta( $post_id, '_ha_template_active', true );
 
-                    echo ucwords( str_replace( '-', ' ', $type ) );
+                    echo esc_html( ucwords( str_replace( '-', ' ', (string) $type ) ) );
 
-                    echo "<span id='htlt-", $post_id, "'>";
+                    echo "<span id='htlt-", absint( $post_id ), "'>";
 
                     if ( $isActive ) {
 
@@ -307,12 +307,12 @@
                 // var_dump($getActive);
             ?>
         <div id="happyaddon-template-library-tabs-wrapper" class="nav-tab-wrapper">
-            <a class="nav-tab <?=! (  $getActive ) ? 'nav-tab-active' : '';?>" href="<?=admin_url(  self::TAB_BASE )?>">All</a>
+            <a class="nav-tab <?=! (  $getActive ) ? 'nav-tab-active' : '';?>" href="<?php echo esc_url( admin_url( self::TAB_BASE ) ); ?>">All</a>
             <?php
                 foreach ( self::get_template_types() as $key => $value ) {
                             $active           = ( $getActive == $key ) ? 'nav-tab-active' : '';
                             $admin_filter_url = admin_url( self::TAB_BASE . '&ha_library_type=' . $key );
-                            echo '<a class="nav-tab ' . $active . '" href="' . $admin_filter_url . '">' . $value . '</a>';
+                            echo '<a class="nav-tab ' . esc_attr( $active ) . '" href="' . esc_url( $admin_filter_url ) . '">' . esc_html( $value ) . '</a>';
                         }
                     ?>
         </div>

@@ -132,7 +132,7 @@ defined( 'ABSPATH' ) || die();
         endif;
         ?>
 
-        <div class="ha-row <?php echo $margin_top; ?>">
+        <div class="ha-row <?php echo esc_attr( $margin_top ); ?>">
             <div class="ha-col ha-col-6">
                 <div class="ha-border-box ha-min-height-455">
                     <img class="ha-img-fluid ha-title-icon-size" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/support-call.svg" alt="">

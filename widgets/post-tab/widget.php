@@ -945,8 +945,18 @@ class Post_Tab extends Base {
 			return;
 		}
 
-		$taxonomy  = $settings[ 'tax_type_' . $settings['post_type'] ];
-		$terms_ids = $settings[ 'tax_ids_' . $taxonomy ];
+		$taxonomy = is_string( $settings['post_type'] ) && isset( $settings[ 'tax_type_' . $settings['post_type'] ] ) ? $settings[ 'tax_type_' . $settings['post_type'] ] : '';
+
+		// The control options are not enforced on save, validate the source again.
+		if ( ! ha_is_valid_post_tab_query( $settings['post_type'], $taxonomy ) ) {
+			esc_html_e( 'No  Posts  Found', 'happy-elementor-addons' );
+			return;
+		}
+
+		$terms_ids = isset( $settings[ 'tax_ids_' . $taxonomy ] ) ? $settings[ 'tax_ids_' . $taxonomy ] : [];
+
+		$orderby = in_array( $settings['posts_orderby'], [ 'date', 'title', 'ID', 'author', 'modified', 'rand', 'menu_order', 'comment_count' ], true ) ? $settings['posts_orderby'] : 'date';
+		$order   = 'ASC' === strtoupper( (string) $settings['posts_order'] ) ? 'ASC' : 'DESC';
 
 		// Translate the saved term IDs to the current language (returns the originals when WPML is inactive)
 		$terms_ids = array_map(
@@ -970,8 +980,8 @@ class Post_Tab extends Base {
 		$args['post_type']        = $settings['post_type'];
 		$args['posts_per_page']   = $settings['item_limit'];
 		$args['suppress_filters'] = false;
-		$args['orderby']          = $settings['posts_orderby'] ? $settings['posts_orderby'] : 'date';
-		$args['order']            = $settings['posts_order'] ? $settings['posts_order'] : 'DESC';
+		$args['orderby']          = $orderby;
+		$args['order']            = $order;
 
 		$args['tax_query'] = [
 			[
@@ -993,8 +1003,8 @@ class Post_Tab extends Base {
 			'post_type'  => $settings['post_type'],
 			'taxonomy'   => $taxonomy,
 			'item_limit' => $settings['item_limit'],
-			'orderby'    => $settings['posts_orderby'] ? $settings['posts_orderby'] : 'date',
-			'order'      => $settings['posts_order'] ? $settings['posts_order'] : 'DESC',
+			'orderby'    => $orderby,
+			'order'      => $order,
 			'show_user_meta'    => $settings['show_user_meta'] ? $settings['show_user_meta'] : 'no',
 			'show_date_meta'    => $settings['show_date_meta'] ? $settings['show_date_meta'] : 'no',
 			'excerpt'    => $settings['excerpt'] ? $settings['excerpt'] : 'no',
@@ -1002,7 +1012,8 @@ class Post_Tab extends Base {
 		];
 
 		// Store the query settings server-side; the ajax handler must not accept them from the request.
-		set_transient( '_ha_post_tab_settings_cache_key_' . $this->get_id(), $query_settings, 7 * DAY_IN_SECONDS );
+		$post_id = ha_get_current_document_id();
+		ha_set_transient_if_changed( '_ha_post_tab_settings_cache_key_' . ha_widget_cache_id( $post_id, $this->get_id() ), $query_settings, 7 * DAY_IN_SECONDS );
 
 		$event = 'click';
 		if ( 'hover' === $settings['event'] ) {
@@ -1018,6 +1029,7 @@ class Post_Tab extends Base {
 		$this->add_render_attribute( 'wrapper', 'class', $wrapper_class );
 
 		$this->add_render_attribute( 'wrapper', 'data-event', $event );
+		$this->add_render_attribute( 'wrapper', 'data-post-id', $post_id );
 		$this->add_render_attribute( 'tab-filter', 'class', [ 'ha-post-tab-filter ha-text--center' ] );
 		$this->add_render_attribute( 'tab-body', 'class', [ 'ha-post-tab-content' ] );
 		$this->add_render_attribute( 'tab-item-wrapper', 'class', [ 'ha-post-tab-item-wrapper active' ] );

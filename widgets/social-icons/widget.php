@@ -336,7 +336,7 @@ class Social_Icons extends Base {
 						],
 					],
 				],
-				'title_field' => '<# print(elementor.helpers.getSocialNetworkNameFromIcon( ha_social_icon ) || ha_social_icon_title); #>',
+				'title_field' => '<# print(_.escape(elementor.helpers.getSocialNetworkNameFromIcon( ha_social_icon ) || ha_social_icon_title)); #>',
 			]
 		);
 

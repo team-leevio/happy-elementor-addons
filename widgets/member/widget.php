@@ -493,7 +493,7 @@ class Member extends Base {
 				'show_label'  => false,
 				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
-				'title_field' => '<# print(name.slice(0,1).toUpperCase() + name.slice(1)) #>',
+				'title_field' => '<# print(_.escape(name.slice(0,1).toUpperCase() + name.slice(1))) #>',
 				'default'     => [
 					[
 						'link' => ['url' => 'https://facebook.com/'],

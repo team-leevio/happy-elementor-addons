@@ -58,7 +58,7 @@ defined( 'ABSPATH' ) || die();
 
                     $slug = esc_attr( strtolower( $slug ) );
                     ?>
-                    <div class="<?php echo $class; ?>" id="tab-content-<?php echo $slug; ?>" role="tabpanel" aria-labelledby="tab-nav-<?php echo $slug; ?>">
+                    <div class="<?php echo esc_attr( $class ); ?>" id="tab-content-<?php echo esc_attr( $slug ); ?>" role="tabpanel" aria-labelledby="tab-nav-<?php echo esc_attr( $slug ); ?>">
                         <?php call_user_func( $data['renderer'], $slug, $data ); ?>
                     </div>
                     <?php

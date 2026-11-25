@@ -36,6 +36,13 @@ class Mailchimp_Api {
 		}
 		set_transient( $rate_key, $attempts + 1, MINUTE_IN_SECONDS );
 
+		if ( ! empty( $submitted_data['ha_mc_hp'] ) ) {
+			return [
+				'status' => 0,
+				'msg'    => esc_html__( 'Invalid request.', 'happy-elementor-addons' ),
+			];
+		}
+
 		if ( empty( $submitted_data['email'] ) || ! is_email( $submitted_data['email'] ) ) {
 			return [
 				'status' => 0,
@@ -94,10 +101,13 @@ class Mailchimp_Api {
 			$auth['api_key'] = $widget_settings['mailchimp_api'];
 		}
 
+		$double_opt_in = ( isset( $widget_settings['enable_double_opt_in'] ) && $widget_settings['enable_double_opt_in'] == 'yes' )
+			|| apply_filters( 'happyaddons_mailchimp_force_double_opt_in', false, $post_id, $widget_id );
+
 		$data = [
 			'email_address' => ( isset( $submitted_data['email'] ) ? $submitted_data['email'] : '' ),
-			'status'        => ( ( isset( $widget_settings['enable_double_opt_in'] ) && $widget_settings['enable_double_opt_in'] == 'yes' ) ? 'pending' : 'subscribed' ),
-			'status_if_new' => ( ( isset( $widget_settings['enable_double_opt_in'] ) && $widget_settings['enable_double_opt_in'] == 'yes' ) ? 'pending' : 'subscribed' ),
+			'status'        => $double_opt_in ? 'pending' : 'subscribed',
+			'status_if_new' => $double_opt_in ? 'pending' : 'subscribed',
 			'merge_fields'  => [
 				'FNAME' => ( isset( $submitted_data['fname'] ) ? $submitted_data['fname'] : '' ),
 				'LNAME' => ( isset( $submitted_data['lname'] ) ? $submitted_data['lname'] : '' ),

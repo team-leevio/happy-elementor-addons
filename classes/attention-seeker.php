@@ -15,14 +15,12 @@ class Attention_Seeker {
         <script>
             jQuery(function($) {
                 var $seeker = $('.ha-seeker'),
-                    ajaxUrl = '<?php echo admin_url( 'admin-ajax.php' ); ?>',
-                    nonce = '<?php echo wp_create_nonce( 'ignore_attention_seeker' ); ?>';
+                    ajaxUrl = '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>',
+                    nonce = '<?php echo esc_js( wp_create_nonce( 'ignore_attention_seeker' ) ); ?>';
 
                 $seeker.on('click.onSeekerIgnore', '.notice-dismiss', function (e) {
                     e.preventDefault();
                     var $seeker = $(e.delegateTarget);
-
-                    console.log('seeker ', $seeker);
 
                     $.post(
                         ajaxUrl,
@@ -30,11 +28,6 @@ class Attention_Seeker {
                             action: 'ignore_attention_seeker',
                             nonce: nonce,
                             id: $seeker.data('id')
-                        },
-                        function(res) {
-                            if (res.success) {
-                                console.log('Thanks! We will bring more awesome offer next time 🙂')
-                            }
                         }
                     )
                 });

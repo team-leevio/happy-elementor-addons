@@ -1236,7 +1236,8 @@ class Post_List extends Base {
 
 		$settings = $this->get_settings_for_display();
 
-		if ( ! $settings['post_type'] ) {
+		// The control options are not enforced on save, validate the source again.
+		if ( ! $settings['post_type'] || ! is_string( $settings['post_type'] ) || ! array_key_exists( $settings['post_type'], $this->get_post_types() ) ) {
 			return;
 		}
 
@@ -1401,7 +1402,7 @@ class Post_List extends Base {
 													if ( $settings['custom_meta_icon'] ) :
 														Icons_Manager::render_icon( $settings['custom_meta_icon'], [ 'aria-hidden' => 'true' ] );
 													endif;
-													$custom_meta_key = get_post_meta( $post->ID, $settings['custom_meta_key'], true );
+													$custom_meta_key = ha_is_displayable_meta_key( $settings['custom_meta_key'] ) ? get_post_meta( $post->ID, $settings['custom_meta_key'], true ) : '';
 													if ( $custom_meta_key && ('string' == gettype($custom_meta_key) || 'integer' == gettype($custom_meta_key)) ) {
 														echo esc_html( $custom_meta_key );
 													}

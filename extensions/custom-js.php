@@ -10,6 +10,7 @@ class Custom_Js {
 
 	const META_KEY    = '_elementor_page_settings';
 	const SETTING_KEY = 'ha_page_custom_js';
+	const AUTHOR_KEY  = '_ha_custom_js_author';
 
 	public static function instance() {
 		if ( is_null( self::$instance ) ) {
@@ -23,6 +24,7 @@ class Custom_Js {
 		add_action( 'elementor/documents/register_controls', [$this, 'scroll_to_top_controls'], 10 );
 		add_filter( 'elementor/document/save/data', [$this, 'before_save_data'], 10, 1 );
 		add_filter( 'update_post_metadata', [$this, 'guard_page_settings_write'], 10, 5 );
+		add_filter( 'add_post_metadata', [$this, 'guard_page_settings_add'], 10, 5 );
 		add_action( 'wp_footer', [$this, 'render_scroll_to_top_html'] );
 	}
 
@@ -88,11 +90,12 @@ class Custom_Js {
 			return $check;
 		}
 
-		if ( current_user_can( 'unfiltered_html' ) ) {
+		if ( ! is_array( $value ) || ! array_key_exists( self::SETTING_KEY, $value ) ) {
 			return $check;
 		}
 
-		if ( ! is_array( $value ) || ! array_key_exists( self::SETTING_KEY, $value ) ) {
+		if ( current_user_can( 'unfiltered_html' ) ) {
+			$this->remember_author( $post_id, $value[ self::SETTING_KEY ] );
 			return $check;
 		}
 
@@ -104,15 +107,76 @@ class Custom_Js {
 		}
 
 		remove_filter( 'update_post_metadata', [$this, 'guard_page_settings_write'], 10 );
-		update_post_meta( $post_id, $meta_key, $value );
+		update_metadata( 'post', $post_id, $meta_key, wp_slash( $value ) );
 		add_filter( 'update_post_metadata', [$this, 'guard_page_settings_write'], 10, 5 );
 
 		return true;
 	}
 
 	/**
-	 * Render gate: never output the stored JS unless the user who last
-	 * authored or edited the post may write unfiltered JavaScript.
+	 * Same guard for writes that insert the meta row directly.
+	 */
+	public function guard_page_settings_add( $check, $post_id, $meta_key, $value, $unique = false ) {
+		if ( null !== $check || self::META_KEY !== $meta_key ) {
+			return $check;
+		}
+
+		if ( ! is_array( $value ) || ! array_key_exists( self::SETTING_KEY, $value ) ) {
+			return $check;
+		}
+
+		if ( current_user_can( 'unfiltered_html' ) ) {
+			$this->remember_author( $post_id, $value[ self::SETTING_KEY ] );
+			return $check;
+		}
+
+		unset( $value[ self::SETTING_KEY ] );
+
+		remove_filter( 'add_post_metadata', [$this, 'guard_page_settings_add'], 10 );
+		$meta_id = add_metadata( 'post', $post_id, $meta_key, wp_slash( $value ), $unique );
+		add_filter( 'add_post_metadata', [$this, 'guard_page_settings_add'], 10, 5 );
+
+		return $meta_id;
+	}
+
+	/**
+	 * Record who authored the stored JS, and a hash of what they saved.
+	 */
+	protected function remember_author( $post_id, $custom_js ) {
+		// update_metadata() keeps revisions/autosaves separate from their parent.
+		update_metadata( 'post', $post_id, self::AUTHOR_KEY, [
+			'user' => get_current_user_id(),
+			'hash' => md5( trim( (string) $custom_js ) ),
+		] );
+	}
+
+	/**
+	 * Whether the stored JS comes from a user who may write unfiltered JavaScript.
+	 *
+	 * @param int    $post_id
+	 * @param string $custom_js
+	 * @return bool
+	 */
+	public static function is_trusted( $post_id, $custom_js ) {
+		$record = get_post_meta( $post_id, self::AUTHOR_KEY, true );
+
+		if ( is_array( $record ) && ! empty( $record['user'] ) && isset( $record['hash'] ) ) {
+			return hash_equals( (string) $record['hash'], md5( trim( (string) $custom_js ) ) )
+				&& user_can( (int) $record['user'], 'unfiltered_html' );
+		}
+
+		// Content saved before the author record existed.
+		$author_id = (int) get_post_meta( $post_id, '_edit_last', true );
+		if ( ! $author_id ) {
+			$author_id = (int) get_post_field( 'post_author', $post_id );
+		}
+
+		return $author_id && user_can( $author_id, 'unfiltered_html' );
+	}
+
+	/**
+	 * Render gate: never output the stored JS unless it was saved by a user
+	 * who may write unfiltered JavaScript.
 	 */
 	public function render_scroll_to_top_html() {
 		$post_id = get_the_ID();
@@ -126,12 +190,7 @@ class Custom_Js {
 			return;
 		}
 
-		$trusted_author_id = (int) get_post_meta( $post_id, '_edit_last', true );
-		if ( ! $trusted_author_id ) {
-			$trusted_author_id = (int) get_post_field( 'post_author', $post_id );
-		}
-
-		if ( ! $trusted_author_id || ! user_can( $trusted_author_id, 'unfiltered_html' ) ) {
+		if ( ! self::is_trusted( $post_id, $custom_js ) ) {
 			return;
 		}
 

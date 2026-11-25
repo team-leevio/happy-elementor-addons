@@ -239,7 +239,7 @@ class Image_Stack_Group extends Base {
 				'show_label' => false,
 				'type' => Controls_Manager::REPEATER,
 				'fields' => $repeater->get_controls(),
-				'title_field' => '<# print(tooltip || "Image Group Item"); #>',
+				'title_field' => '<# print(_.escape(tooltip || "Image Group Item")); #>',
 				'default' => array_fill( 0, 4, $placeholder )
 			]
 		);

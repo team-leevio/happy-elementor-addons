@@ -337,7 +337,7 @@ class Assets_Manager {
 		wp_register_script(
 			'mouse-follower',
 			HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js',
-			['gsap'],
+			['gsap', 'dom-purify'],
 			HAPPY_ADDONS_VERSION,
 			true
 		);

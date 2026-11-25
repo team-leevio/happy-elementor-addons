@@ -50,6 +50,40 @@ use Elementor\Group_Control_Typography;
 			//Register on Page Settings
 			add_action( 'elementor/documents/register_controls', [ $this, 'site_settings_controls'], 10 );
 			add_action( 'wp_footer', [ $this, 'render_custom_mouse_cursor_html'] );
+
+			add_action( 'elementor/element/after_add_attributes', [ $this, 'sanitize_cursor_settings'] );
+		}
+
+		/**
+		 * The cursor values are printed into data-settings and read by the cursor script.
+		 * The printed attribute is cleaned, because Elementor caches the parsed settings.
+		 */
+		public function sanitize_cursor_settings( $element ) {
+			$attribute = $element->get_render_attributes( '_wrapper', 'data-settings' );
+			if ( empty( $attribute ) ) {
+				return;
+			}
+
+			$settings = json_decode( implode( ' ', (array) $attribute ) );
+			if ( ! is_object( $settings ) ) {
+				return;
+			}
+
+			$changed = false;
+
+			if ( isset( $settings->ha_cmc_type ) && ! in_array( $settings->ha_cmc_type, ['text', 'color', 'icon', 'image', 'video'], true ) ) {
+				$settings->ha_cmc_type = 'text';
+				$changed               = true;
+			}
+
+			if ( isset( $settings->ha_cmc_icon->value ) && is_string( $settings->ha_cmc_icon->value ) && ! preg_match( '/^[a-z0-9 _-]*$/i', $settings->ha_cmc_icon->value ) ) {
+				$settings->ha_cmc_icon->value = preg_replace( '/[^a-z0-9 _-]/i', '', $settings->ha_cmc_icon->value );
+				$changed                      = true;
+			}
+
+			if ( $changed ) {
+				$element->set_render_attribute( '_wrapper', 'data-settings', wp_json_encode( $settings ) );
+			}
 		}
 
 		public function register_scripts() {
@@ -229,7 +263,7 @@ use Elementor\Group_Control_Typography;
 					'options'            => $this->hm_get_default_cursors(),
 					'default'            => 'default',
 					'selectors'          => [
-						'.elementor-element-' . $element->get_id() => 'cursor: {{VALUE}} !important;',
+						'.elementor-element-' . ha_safe_element_id( $element->get_id() ) => 'cursor: {{VALUE}} !important;',
 						'{{WRAPPER}}'                              => 'cursor: {{VALUE}} !important;'
 					],
 					'condition'          => [

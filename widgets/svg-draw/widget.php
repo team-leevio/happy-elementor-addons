@@ -707,7 +707,7 @@
 							$this->add_render_attribute(
 										'fa_icon',
 										[
-											'id'          => 'ha-svg-icon-' . $this->get_id(),
+											'id'          => 'ha-svg-icon-' . ha_safe_element_id( $this->get_id() ),
 											'class'       => [
 												'ha-svg-icon',
 												$settings['ha_font_icon']['value']
@@ -720,7 +720,7 @@
 									echo $this->ha_get_svg_from_icon(
 										$settings['ha_font_icon'],
 										[
-											'id'         => 'ha-svg-icon-' . $this->get_id(),
+											'id'         => 'ha-svg-icon-' . ha_safe_element_id( $this->get_id() ),
 											'class'      => 'ha-svg-icon',
 											'data-start' => 'manual'
 										]

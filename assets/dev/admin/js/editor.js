@@ -5,14 +5,16 @@
 		return elementor.helpers && elementor.helpers.renderIcon;
 	};
 
-	window.haGetFeatureLabel = function ( text ) {
-		var div = document.createElement( "DIV" );
+	// Returns an escaped plain text label. DOMParser documents do not load resources or run scripts.
+	// A separate name, because Happy Addons Pro defines its own haGetFeatureLabel.
+	window.haGetEscapedFeatureLabel = function ( text ) {
+		var doc = new DOMParser().parseFromString( String( text || "" ), "text/html" );
+		var label = doc.body.textContent || "";
 
-		div.innerHTML = text;
-		text = div.textContent || div.innerText || text;
-
-		return text.length > 20 ? text.substring( 0, 20 ) + "..." : text;
+		return _.escape( label.length > 20 ? label.substring( 0, 20 ) + "..." : label );
 	};
+
+	window.haGetFeatureLabel = window.haGetEscapedFeatureLabel;
 
 	window.haGetTranslated = function ( stringKey, templateArgs ) {
 		return elementorCommon.translate(

@@ -584,7 +584,7 @@ class PDF_View extends Base {
      */
     protected function render() {
         $settings = $this->get_settings_for_display();
-        $unique_id = 'viewer-' . $this->get_id();
+        $unique_id = 'viewer-' . ha_safe_element_id( $this->get_id() );
 		$file_type = $settings['file_type'];
 
         $pdf_url_i = '';

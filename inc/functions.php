@@ -410,7 +410,7 @@ function ha_get_allowed_html_tags($level = 'basic') {
  * @return string
  */
 function ha_kses_intermediate($string = '') {
-	return wp_kses($string, ha_get_allowed_html_tags('intermediate'));
+	return ha_kses_restricted($string, 'intermediate');
 }
 
 /**
@@ -422,7 +422,7 @@ function ha_kses_intermediate($string = '') {
  * @return string
  */
 function ha_kses_basic($string = '') {
-	return wp_kses($string, ha_get_allowed_html_tags('basic'));
+	return ha_kses_restricted($string, 'basic');
 }
 
 /**
@@ -781,4 +781,185 @@ function ha_sanitize_array_recursively($array) {
 	}
 
 	return $array;
+}
+
+/**
+ * Element ids are saved verbatim by Elementor, so they are user input.
+ *
+ * @param string $id
+ * @return string
+ */
+function ha_safe_element_id( $id ) {
+	return preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $id );
+}
+
+/**
+ * Whether a post type may be queried on behalf of a content author.
+ *
+ * @param string $post_type
+ * @return bool
+ */
+function ha_is_queryable_post_type( $post_type ) {
+	$object = is_string( $post_type ) ? get_post_type_object( $post_type ) : null;
+
+	return $object && ( $object->public || is_post_type_viewable( $object ) );
+}
+
+/**
+ * Whether a taxonomy may be queried on behalf of a content author.
+ *
+ * @param string $taxonomy
+ * @return bool
+ */
+function ha_is_queryable_taxonomy( $taxonomy ) {
+	$object = is_string( $taxonomy ) ? get_taxonomy( $taxonomy ) : false;
+
+	return $object && ( $object->public || $object->publicly_queryable );
+}
+
+/**
+ * Validate the Post Tab query source. Shared by the render and AJAX paths.
+ *
+ * @param string $post_type
+ * @param string $taxonomy
+ * @return bool
+ */
+function ha_is_valid_post_tab_query( $post_type, $taxonomy ) {
+	if ( ! is_string( $post_type ) || ! is_string( $taxonomy ) ) {
+		return false;
+	}
+
+	if ( in_array( $post_type, [ 'elementor_library', 'attachment' ], true ) ) {
+		return false;
+	}
+
+	if ( ! post_type_exists( $post_type ) || ! is_post_type_viewable( $post_type ) ) {
+		return false;
+	}
+
+	return ha_is_queryable_taxonomy( $taxonomy ) && is_object_in_taxonomy( $post_type, $taxonomy );
+}
+
+/**
+ * Whether a post meta value may be printed by a widget. Protected ("_" prefixed)
+ * keys have to be allowed explicitly by the site.
+ *
+ * @param string $meta_key
+ * @return bool
+ */
+function ha_is_displayable_meta_key( $meta_key ) {
+	if ( ! is_string( $meta_key ) || '' === $meta_key ) {
+		return false;
+	}
+
+	if ( ! is_protected_meta( $meta_key, 'post' ) ) {
+		return true;
+	}
+
+	return in_array( $meta_key, (array) apply_filters( 'happyaddons_allowed_protected_meta_keys', [] ), true );
+}
+
+/**
+ * Id of the document that actually holds the widget being rendered
+ * (header/footer templates, popups, loops) rather than the host page.
+ *
+ * @return int
+ */
+function ha_get_current_document_id() {
+	$document = \Elementor\Plugin::$instance->documents->get_current();
+
+	return (int) ( $document ? $document->get_main_id() : get_the_ID() );
+}
+
+/**
+ * Server side widget caches are scoped by post, element ids alone are not unique.
+ *
+ * @param int    $post_id
+ * @param string $widget_id
+ * @return string
+ */
+function ha_widget_cache_id( $post_id, $widget_id ) {
+	return absint( $post_id ) . '_' . ha_safe_element_id( $widget_id );
+}
+
+/**
+ * Whether the current visitor may read the post that holds a widget.
+ *
+ * @param int $post_id
+ * @return bool
+ */
+function ha_can_view_widget_post( $post_id ) {
+	$post_id = absint( $post_id );
+
+	if ( ! $post_id || ! get_post( $post_id ) ) {
+		return false;
+	}
+
+	if ( 'publish' !== get_post_status( $post_id ) && ! current_user_can( 'read_post', $post_id ) ) {
+		return false;
+	}
+
+	return ! post_password_required( $post_id ) || current_user_can( 'edit_post', $post_id );
+}
+
+/**
+ * Site wide API credentials are only usable by content of a trusted author.
+ *
+ * @param int $post_id
+ * @return bool
+ */
+function ha_can_use_global_credentials( $post_id ) {
+	$author_id  = (int) get_post_field( 'post_author', absint( $post_id ) );
+	$capability = apply_filters( 'happyaddons_global_credentials_capability', 'publish_pages' );
+
+	return $author_id && user_can( $author_id, $capability );
+}
+
+/**
+ * Avoid a database write on every page view when nothing changed.
+ *
+ * @param string $key
+ * @param mixed  $value
+ * @param int    $expiration
+ */
+function ha_set_transient_if_changed( $key, $value, $expiration ) {
+	if ( get_transient( $key ) !== $value ) {
+		set_transient( $key, $value, $expiration );
+	}
+}
+
+/**
+ * kses filter: do not let inline styles pin an element over the page.
+ *
+ * @param bool   $allow_css
+ * @param string $css_declaration
+ * @return bool
+ */
+function ha_kses_disallow_overlay_css( $allow_css, $css_declaration ) {
+	if ( preg_match( '/^\s*position\s*:/i', $css_declaration )
+		&& ! preg_match( '/^\s*position\s*:\s*(static|relative|absolute|inherit|initial|unset)\s*(!\s*important\s*)?$/i', $css_declaration ) ) {
+		return false;
+	}
+
+	return $allow_css;
+}
+
+/**
+ * wp_kses() with the Happy Addons restrictions on top of the allowed tags.
+ *
+ * @param string $string
+ * @param string $level
+ * @return string
+ */
+function ha_kses_restricted( $string, $level ) {
+	add_filter( 'safecss_filter_attr_allow_css', 'ha_kses_disallow_overlay_css', 10, 2 );
+	$output = wp_kses( $string, ha_get_allowed_html_tags( $level ) );
+	remove_filter( 'safecss_filter_attr_allow_css', 'ha_kses_disallow_overlay_css', 10 );
+
+	// Ids that would clobber script globals.
+	return preg_replace(
+		'/(<[a-zA-Z][^<>]*?)\sid\s*=\s*(["\'])(?:ajaxurl|jQuery|wpApiSettings|Happy[A-Za-z0-9_]*|HaECjson[A-Za-z0-9_]*|haCursor[A-Za-z0-9_]*|elementor[A-Z][A-Za-z0-9_]*)\2/',
+		'$1',
+		$output
+	);
 }

@@ -23,15 +23,23 @@ class Ajax_Handler {
 			wp_die();
 		}
 
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+
+		if ( ! ha_can_view_widget_post( $post_id ) ) {
+			wp_die();
+		}
+
+		$cache_id = ha_widget_cache_id( $post_id, $widget_id );
+
 		/**
 		 * Query settings and credentials are stored server-side when the widget
 		 * renders. They must never be accepted from the request.
 		 */
-		$settings    = get_transient( '_ha_tweeter_settings_cache_key_' . $widget_id );
-		$credentials = get_transient( '_ha_tweeter_crede_cache_key_' . $widget_id );
+		$settings    = get_transient( '_ha_tweeter_settings_cache_key_' . $cache_id );
+		$credentials = get_transient( '_ha_tweeter_crede_cache_key_' . $cache_id );
 
 		if ( '__global__' === $credentials ) {
-			$global = ha_get_credentials( 'twitter_feed' );
+			$global = ha_can_use_global_credentials( $post_id ) ? ha_get_credentials( 'twitter_feed' ) : '';
 			$credentials = ( is_array( $global ) && ! empty( $global['consumer_key'] ) && ! empty( $global['consumer_secret'] ) )
 				? base64_encode( $global['consumer_key'] . ':' . $global['consumer_secret'] )
 				: '';
@@ -50,7 +58,7 @@ class Ajax_Handler {
 			wp_die();
 		}
 
-		$transient_key = $user_name . '_' . $widget_id . '_tweet_cash';
+		$transient_key = $user_name . '_' . $cache_id . '_tweet_cash';
 		$twitter_data  = get_transient( $transient_key );
 
 		if ( false === $twitter_data || ! is_array( $twitter_data ) ) {
@@ -261,7 +269,13 @@ class Ajax_Handler {
 		 * Query settings are stored server-side when the widget renders.
 		 * They must never be accepted from the request.
 		 */
-		$settings = get_transient( '_ha_post_tab_settings_cache_key_' . $widget_id );
+		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+
+		if ( ! ha_can_view_widget_post( $post_id ) ) {
+			wp_die();
+		}
+
+		$settings = get_transient( '_ha_post_tab_settings_cache_key_' . ha_widget_cache_id( $post_id, $widget_id ) );
 
 		if ( ! is_array( $settings ) ) {
 			wp_die();
@@ -276,12 +290,8 @@ class Ajax_Handler {
 		$orderby    = isset( $settings['orderby'] ) ? $settings['orderby'] : 'date';
 		$order      = isset( $settings['order'] ) ? strtoupper( $settings['order'] ) : 'DESC';
 
-		// Only allow publicly viewable post types, real taxonomies of that post type, and a capped limit.
-		if ( ! post_type_exists( $post_type ) || ! is_post_type_viewable( $post_type ) ) {
-			wp_die();
-		}
-
-		if ( ! taxonomy_exists( $taxonomy ) || ! is_object_in_taxonomy( $post_type, $taxonomy ) ) {
+		// Only allow publicly viewable post types, public taxonomies of that post type, and a capped limit.
+		if ( ! ha_is_valid_post_tab_query( $post_type, $taxonomy ) ) {
 			wp_die();
 		}
 

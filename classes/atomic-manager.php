@@ -291,8 +291,12 @@ class Atomic_Manager {
 
 		// Happy Mouse Cursor: runtime for the Atomic elements; the cursor is the shared MouseFollower.
 		// The Atomic assets can be registered before the Classic ones, and a script whose dependency is missing is dropped.
+		if ( ! wp_script_is( 'dom-purify', 'registered' ) ) {
+			wp_register_script( 'dom-purify', HAPPY_ADDONS_ASSETS . 'vendor/dom-purify/purify.min.js', [], '3.1.6', false );
+		}
+
 		if ( ! wp_script_is( 'mouse-follower', 'registered' ) ) {
-			wp_register_script( 'mouse-follower', HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js', [ 'gsap' ], HAPPY_ADDONS_VERSION, true );
+			wp_register_script( 'mouse-follower', HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js', [ 'gsap', 'dom-purify' ], HAPPY_ADDONS_VERSION, true );
 		}
 
 		if ( ! wp_style_is( 'mouse-follower', 'registered' ) ) {

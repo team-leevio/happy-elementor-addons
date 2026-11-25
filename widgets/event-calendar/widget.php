@@ -1796,9 +1796,9 @@ class Event_Calendar extends Base {
 		$this->add_render_attribute(
 			'event-calendar',
 			[
-				'id'               => 'ha-ec-' . $this->get_id(),
+				'id'               => 'ha-ec-' . ha_safe_element_id( $this->get_id() ),
 				'class'            => 'ha-ec',
-				'data-cal-id'      => $this->get_id(),
+				'data-cal-id'      => ha_safe_element_id( $this->get_id() ),
 				'data-locale'      => esc_attr( $local ),
 				'data-initialview' => esc_attr( $default_view ),
 				'data-firstday'    => $settings['event_calendar_first_day'],
@@ -1811,7 +1811,7 @@ class Event_Calendar extends Base {
 
 		if ( $data ) :?>
 			<div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
-				<script> window['HaECjson<?php echo esc_html( $this->get_id() );?>'] = <?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>; </script>
+				<script> window['HaECjson<?php echo ha_safe_element_id( $this->get_id() ); ?>'] = <?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>; </script>
 				<div <?php $this->print_render_attribute_string( 'event-calendar' ); ?>></div>
 			</div>
 
@@ -1968,10 +1968,13 @@ class Event_Calendar extends Base {
 			return [];
 		}
 
+		// Password protected events must not end up in the public JSON.
+		$arg = [
+			'has_password' => false,
+		];
+
 		if ( 'selected_event' !== $settings['the_events_calendar_source'] ) {
-			$arg = [
-				'posts_per_page' => $settings['the_events_calendar_item'],
-			];
+			$arg['posts_per_page'] = $settings['the_events_calendar_item'];
 		}
 
 		if ( 'category' == $settings['the_events_calendar_source'] && ! empty( $settings['the_events_calendar_category'] ) ) {
@@ -1996,6 +1999,10 @@ class Event_Calendar extends Base {
 
 		$calendar_data = [];
 		foreach ( $events as $key => $event ) {
+
+			if ( ! empty( $event->post_password ) ) {
+				continue;
+			}
 
 			$date_format = 'Y-m-d';
 			$all_day     = 'yes';

@@ -54,19 +54,19 @@ $total_extensions_count = count( $extensions );
                 $checked = 'disabled="disabled"';
             }
             ?>
-            <div class="<?php echo $class_attr; ?>">
+            <div class="<?php echo esc_attr( $class_attr ); ?>">
                 <?php if ( $is_pro ) : ?>
                     <span class="ha-dashboard-widgets__item-badge"><?php esc_html_e( 'Pro', 'happy-elementor-addons' ); ?></span>
                 <?php endif; ?>
-                <span class="ha-dashboard-widgets__item-icon"><i class="<?php echo $icon; ?>"></i></span>
+                <span class="ha-dashboard-widgets__item-icon"><i class="<?php echo esc_attr( $icon ); ?>"></i></span>
                 <h3 class="ha-dashboard-widgets__item-title">
-                    <label for="ha-extension-<?php echo $extension_key; ?>" <?php echo $is_placeholder ? 'data-tooltip="Get pro"' : ''; ?>><?php echo $title; ?></label>
+                    <label for="ha-extension-<?php echo esc_attr( $extension_key ); ?>" <?php echo $is_placeholder ? 'data-tooltip="Get pro"' : ''; ?>><?php echo esc_html( $title ); ?></label>
                     <?php if ( $demo_url ) : ?>
                         <a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener" data-tooltip="<?php esc_attr_e( 'Click to view demo / docs', 'happy-elementor-addons' ); ?>" class="ha-dashboard-widgets__item-preview"><i aria-hidden="true" class="eicon-device-desktop"></i></a>
                     <?php endif; ?>
                 </h3>
                 <div class="ha-dashboard-widgets__item-toggle ha-toggle">
-                    <input id="ha-extension-<?php echo $extension_key; ?>" <?php echo $checked; ?> type="checkbox" class="ha-toggle__check ha-extension" name="extensions[]" value="<?php echo $extension_key; ?>">
+                    <input id="ha-extension-<?php echo esc_attr( $extension_key ); ?>" <?php echo 'checked="checked"' === $checked ? 'checked="checked"' : ( $checked ? 'disabled="disabled"' : '' ); ?> type="checkbox" class="ha-toggle__check ha-extension" name="extensions[]" value="<?php echo esc_attr( $extension_key ); ?>">
                     <b class="ha-toggle__switch"></b>
                     <b class="ha-toggle__track"></b>
                 </div>

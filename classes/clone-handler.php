@@ -112,6 +112,12 @@ class Clone_Handler {
             return;
         }
 
+        $post_type_object = get_post_type_object( $post->post_type );
+
+        if ( ! $post_type_object || ! current_user_can( $post_type_object->cap->create_posts ) ) {
+            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+        }
+
         $post               = sanitize_post( $post, 'db' );
         $duplicated_post_id = self::duplicate_post( $post );
         $redirect           = add_query_arg( ['post_type' => $post->post_type], admin_url( 'edit.php' ) );
@@ -212,30 +218,24 @@ class Clone_Handler {
         );
 
         if ( is_array( $entries ) ) {
-            // $query = "INSERT INTO {$wpdb->postmeta} ( post_id, meta_key, meta_value ) VALUES ";
-            // $_records = [];
-            // foreach ( $entries as $entry ) {
-            //     $_value = wp_slash( $entry->meta_value );
-            //     $_records[] = "( $duplicated_post_id, '{$entry->meta_key}', '{$_value}' )";
-            // }
-            // $query .= implode( ', ', $_records ) . ';';
-            // $wpdb->query( $query  );
+            // Editing state, display conditions and trust records belong to the original only.
+            $skip_keys = ['_edit_lock', '_edit_last', '_wp_old_slug', '_ha_display_cond', '_ha_template_active', '_ha_custom_js_author'];
 
             foreach ( $entries as $entry ) {
-                $wpdb->insert(
-                    $wpdb->postmeta,
-                    [
-                        'post_id'    => $duplicated_post_id,
-                        'meta_key'   => $entry->meta_key,
-                        'meta_value' => $entry->meta_value
-                    ],
-                    ['%d', '%s', '%s']
-                );
+                if ( in_array( $entry->meta_key, $skip_keys, true ) ) {
+                    continue;
+                }
+
+                $value = maybe_unserialize( $entry->meta_value );
+
+                if ( '_elementor_page_settings' === $entry->meta_key ) {
+                    $value = self::filter_page_settings( $post->ID, $value );
+                }
+
+                add_metadata( 'post', $duplicated_post_id, wp_slash( $entry->meta_key ), wp_slash( $value ) );
             }
 
-            // foreach ( $entries as $entry ) {
-            //     update_post_meta( $duplicated_post_id, $entry->meta_key, $entry->meta_value );
-            // }
+            update_post_meta( $duplicated_post_id, '_edit_last', get_current_user_id() );
 
             // Fix Template Type Wrong issue
             $source_type = get_post_meta( $post->ID, '_elementor_template_type', true );
@@ -244,4 +244,24 @@ class Clone_Handler {
         }
     }
 
+    /**
+     * Cloning must not turn untrusted custom JS into trusted custom JS.
+     *
+     * @param  int   $source_id
+     * @param  mixed $settings
+     * @return mixed
+     */
+    protected static function filter_page_settings( $source_id, $settings ) {
+        $key = 'ha_page_custom_js';
+
+        if ( ! is_array( $settings ) || ! isset( $settings[ $key ] ) ) {
+            return $settings;
+        }
+
+        if ( ! current_user_can( 'unfiltered_html' ) || ! \Happy_Addons\Elementor\Extensions\Custom_Js::is_trusted( $source_id, $settings[ $key ] ) ) {
+            unset( $settings[ $key ] );
+        }
+
+        return $settings;
+    }
 }

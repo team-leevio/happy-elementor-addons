@@ -603,6 +603,11 @@ EOF;
         try {
             $this->validate_general_request();
 
+            // Theme Builder templates use the "page" capability type.
+            if (!current_user_can('edit_pages')) {
+                throw new Exception('Unauthorized request');
+            }
+
             $object_type = !empty($_REQUEST['object_type']) ? trim(sanitize_text_field($_REQUEST['object_type'])) : '';
 
             if (!in_array($object_type, ['post', 'tax', 'author', 'archive', 'singular'], true)) {
@@ -636,10 +641,17 @@ EOF;
     private function process_post() {
         $post_type    = !empty($_REQUEST['object_term']) ? sanitize_text_field($_REQUEST['object_term']) : 'any';
         $query_term   = !empty($_REQUEST['q']) ? sanitize_text_field($_REQUEST['q']) : '';
+
+        if ('any' === $post_type) {
+            $post_type = array_values(array_filter(get_post_types(['exclude_from_search' => false]), 'ha_is_queryable_post_type'));
+        } elseif (!ha_is_queryable_post_type($post_type)) {
+            throw new Exception('Invalid post type');
+        }
+
         $args = [
             'post_type'        => $post_type,
             'suppress_filters' => false,
-            'posts_per_page'   => -1,
+            'posts_per_page'   => 20,
             'orderby'          => 'title',
             'order'            => 'ASC',
             'post_status'      => 'publish',
@@ -674,7 +686,7 @@ EOF;
             $prefix = "Tags: ";
         }
 
-        if (empty($term_taxonomy)) {
+        if (!ha_is_queryable_taxonomy($term_taxonomy)) {
             throw new Exception('Invalid taxonomy');
         }
 
@@ -683,7 +695,7 @@ EOF;
             'hide_empty' => false,
             'orderby'    => 'name',
             'order'      => 'ASC',
-            'number'     => -1,
+            'number'     => 20,
         ];
 
         if ($query_term) {
@@ -700,7 +712,7 @@ EOF;
 
         foreach ($terms as $term) {
             $title = !empty($query_term) ? $prefix . $term->name : $prefix . $term->name;
-            $out["{$term->term_id}"] = $title;
+            $out["{$term->term_id}"] = esc_html($title);
         }
 
         return $out;

@@ -21,7 +21,7 @@
 
         $hasLowMem = (str_replace("M",'',$info['memory_limit']) < 256)?true:false;
     ?>
-    <div class="php-info">Your current PHP Memory Limit: <strong><?=$info['memory_limit']?></strong>
+    <div class="php-info">Your current PHP Memory Limit: <strong><?php echo esc_html( $info['memory_limit'] ); ?></strong>
         <?php if($hasLowMem): ?>
         <p>(Increase your memory limit, or you can balance it by disabling the unused widgets and features)</p>
         <?php endif; ?>

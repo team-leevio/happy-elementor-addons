@@ -83,8 +83,8 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 						}
 					?>
 						<div class="widget_inner">
-							<div class="widget-title"><?php echo $widgets[$key]['title'];?></div>
-							<span class="ha-dashboard-analytics__item-total-count"><?php esc_html_e('total use: ', 'happy-elementor-addons'); ?><?php echo $data;?></span>
+							<div class="widget-title"><?php echo esc_html( $widgets[$key]['title'] );?></div>
+							<span class="ha-dashboard-analytics__item-total-count"><?php esc_html_e('total use: ', 'happy-elementor-addons'); ?><?php echo esc_html( $data );?></span>
 						</div>
 					</fieldset>
 				</div>
@@ -100,7 +100,7 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 			<div class="ha-dashboard-panel__header-content">
 				<h2><?php esc_html_e( 'Unused Widgets', 'happy-elementor-addons' ); ?></h2>
 				<?php if( $total_unuse_widget_count ): ?>
-					<p class="f16"><?php printf( esc_html__( '%s %s widgets %s are unused right now. You can disable this to make the site faster.', 'happy-elementor-addons' ), '<strong>', $total_unuse_widget_count,  '</strong>' ); ?></p>
+					<p class="f16"><?php printf( esc_html__( '%s %s widgets %s are unused right now. You can disable this to make the site faster.', 'happy-elementor-addons' ), '<strong>', absint( $total_unuse_widget_count ),  '</strong>' ); ?></p>
 				<?php else: ?>
 					<p class="f16"><?php printf( esc_html__( 'No unused widget found!', 'happy-elementor-addons' ) ); ?></p>
 				<?php endif; ?>
@@ -129,7 +129,7 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 					?>
 						<div class="widget_inner">
 							<div class="widget-title">
-								<?php echo $widgets[$data]['title'];?>
+								<?php echo esc_html( $widgets[$data]['title'] );?>
 								<?php if( in_array( $data, $inactive_widgets ) ) : ?>
 									<span class="disable" title="Disable"></span>
 								<?php else:?>

@@ -329,7 +329,7 @@ class Pricing_Table extends Base {
 						'icon' => 'fa fa-check',
 					],
 				],
-				'title_field' => '<# print(haGetFeatureLabel(text)); #>',
+				'title_field' => '<# print(haGetEscapedFeatureLabel(text)); #>',
 			]
 		);
 

@@ -158,7 +158,7 @@ class Skills extends Base {
                 'show_label' => false,
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
-                'title_field' => '<# print((name || level.size) ? (name || "Skill") + " - " + level.size + level.unit : "Skill - 0%") #>',
+                'title_field' => '<# print(_.escape((name || level.size) ? (name || "Skill") + " - " + level.size + level.unit : "Skill - 0%")) #>',
                 'default' => [
                     [
                         'name' => 'Design',

@@ -50,7 +50,7 @@ if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
                     <span class="ha-dashboard-widgets__item-icon"><i class="<?php echo esc_attr( $widget_data['icon'] ); ?>"></i></span>
                     <h3 class="ha-dashboard-widgets__item-title"><label for="ha-widget-<?php echo esc_attr( $widget_key ); ?>"><?php echo esc_html( $widget_data['title'] ); ?></label></h3>
                     <div class="ha-dashboard-widgets__item-toggle ha-toggle">
-                        <input id="ha-widget-<?php echo esc_attr( $widget_key ); ?>" <?php echo $checked; ?> type="checkbox" class="ha-toggle__check ha-widget" name="widgets[]" value="<?php echo esc_attr( $widget_key ); ?>">
+                        <input id="ha-widget-<?php echo esc_attr( $widget_key ); ?>" <?php echo 'checked="checked"' === $checked ? 'checked="checked"' : ( $checked ? 'disabled="disabled"' : '' ); ?> type="checkbox" class="ha-toggle__check ha-widget" name="widgets[]" value="<?php echo esc_attr( $widget_key ); ?>">
                         <b class="ha-toggle__switch"></b><b class="ha-toggle__track"></b>
                     </div>
                 </div>
@@ -89,19 +89,19 @@ if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
 							$checked = 'disabled="disabled"';
 						}
 						?>
-						<div class="<?php echo $class_attr; ?>" data-title="<?php echo esc_attr( $title ); ?>">
+						<div class="<?php echo esc_attr( $class_attr ); ?>" data-title="<?php echo esc_attr( $title ); ?>">
 							<?php if ( $is_pro ) : ?>
 								<span class="ha-dashboard-widgets__item-badge"><?php esc_html_e( 'Pro', 'happy-elementor-addons' ); ?></span>
 							<?php endif; ?>
-							<span class="ha-dashboard-widgets__item-icon"><i class="<?php echo $icon; ?>"></i></span>
+							<span class="ha-dashboard-widgets__item-icon"><i class="<?php echo esc_attr( $icon ); ?>"></i></span>
 							<h3 class="ha-dashboard-widgets__item-title">
-								<label for="ha-widget-<?php echo $widget_key; ?>" <?php echo $is_placeholder ? 'data-tooltip="Get pro"' : ''; ?>><?php echo $title; ?></label>
+								<label for="ha-widget-<?php echo esc_attr( $widget_key ); ?>" <?php echo $is_placeholder ? 'data-tooltip="Get pro"' : ''; ?>><?php echo esc_html( $title ); ?></label>
 								<?php if ( $demo_url ) : ?>
 									<a href="<?php echo esc_url( $demo_url ); ?>" target="_blank" rel="noopener" data-tooltip="<?php esc_attr_e( 'Click to view demo / docs', 'happy-elementor-addons' ); ?>" class="ha-dashboard-widgets__item-preview"><i aria-hidden="true" class="eicon-device-desktop"></i></a>
 								<?php endif; ?>
 							</h3>
 							<div class="ha-dashboard-widgets__item-toggle ha-toggle">
-								<input id="ha-widget-<?php echo $widget_key; ?>" <?php echo $checked; ?> type="checkbox" class="ha-toggle__check ha-widget" name="widgets[]" value="<?php echo $widget_key; ?>">
+								<input id="ha-widget-<?php echo esc_attr( $widget_key ); ?>" <?php echo 'checked="checked"' === $checked ? 'checked="checked"' : ( $checked ? 'disabled="disabled"' : '' ); ?> type="checkbox" class="ha-toggle__check ha-widget" name="widgets[]" value="<?php echo esc_attr( $widget_key ); ?>">
 								<b class="ha-toggle__switch"></b>
 								<b class="ha-toggle__track"></b>
 							</div>

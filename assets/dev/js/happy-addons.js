@@ -14,6 +14,11 @@
 
 	var $window = $( window );
 
+	// Element ids are not sanitized by Elementor; strip them before use in selectors and globals.
+	function haSafeId ( id ) {
+		return String( id === undefined || id === null ? '' : id ).replace( /[^a-zA-Z0-9_-]/g, '' );
+	}
+
 	$.fn.getHappySettings = function () {
 		return this.data( 'happy-settings' );
 	};
@@ -550,7 +555,7 @@
 			button.on( "click", function ( e ) {
 				e.preventDefault();
 				var $self = $( this ),
-					widget_id = $scope.data( "id" ),
+					widget_id = haSafeId( $scope.data( "id" ) ),
 					total = $self.data( "total" ),
 					items = $scope.find( '.ha-tweet-item' ).length;
 				$.ajax( {
@@ -560,6 +565,7 @@
 						action: "ha_twitter_feed_action",
 						security: HappyLocalize.nonce,
 						widget_id: widget_id,
+						post_id: $self.data( "post-id" ),
 						loaded_item: items,
 					},
 					success: function ( response ) {
@@ -589,7 +595,8 @@
 				var filter_wrap = this.wrapper.find( '.ha-post-tab-filter' ),
 					filter = filter_wrap.find( 'li' ),
 					event = this.wrapper.data( 'event' ),
-					widget_id = this.$element.data( 'id' );
+					widget_id = haSafeId( this.$element.data( 'id' ) ),
+					post_id = this.wrapper.data( 'post-id' );
 
 				filter.on( event, debounce( function ( e ) {
 					e.preventDefault();
@@ -624,6 +631,7 @@
 									action: "ha_post_tab_action",
 									security: HappyLocalize.nonce,
 									widget_id: widget_id,
+									post_id: post_id,
 									term_id: term_id,
 								},
 								beforeSend: function () {
@@ -777,7 +785,7 @@
 			var allday_text = calendarEl.data( 'allday-text' );
 			var time_format = calendarEl.data( 'time-format' );
 
-			var ECjson = window[ 'HaECjson' + $scope.data( 'id' ) ];
+			var ECjson = window[ 'HaECjson' + haSafeId( $scope.data( 'id' ) ) ];
 			var events = ECjson;
 
 			if ( 'undefined' == typeof events ) {
@@ -937,7 +945,7 @@
 						if ( info.event.url && info.event.extendedProps.external ) {
 							info.jsEvent.preventDefault();
 
-							var id = $scope.data( 'id' ),
+							var id = haSafeId( $scope.data( 'id' ) ),
 								anchor = document.createElement( 'a' ),
 								anchorReal,
 								timeout;
@@ -1290,16 +1298,29 @@
 		// 	}
 		// );
 
+		// Same protocols WordPress allows in links; keeps out javascript:, data: and the like.
+		var haSafeProtocols = /^(https?|ftps?|mailto|news|ircs?|irc6|gopher|nntp|feed|telnet|mms|rtsp|sms|svn|tel|fax|xmpp|webcal|urn):$/i;
+
 		$( 'body' ).on( 'click.onWrapperLink', '[data-ha-element-link]', function () {
 			var $wrapper = $( this ),
 				data = $wrapper.data( 'ha-element-link' ),
-				id = $wrapper.data( 'id' ),
+				id = haSafeId( $wrapper.data( 'id' ) ),
 				anchor = document.createElement( 'a' ),
 				anchorReal,
 				timeout;
 
+			if ( ! data || 'string' !== typeof data.url || ! data.url ) {
+				return;
+			}
+
 			anchor.id = 'happy-addons-wrapper-link-' + id;
 			anchor.href = data.url;
+
+			// Any element can carry this attribute, so check the resolved protocol.
+			if ( ! haSafeProtocols.test( anchor.protocol ) ) {
+				return;
+			}
+
 			anchor.target = data.is_external ? '_blank' : '_self';
 			anchor.rel = data.nofollow ? 'nofollow noreferer' : '';
 			anchor.style.display = 'none';
@@ -1861,7 +1882,7 @@
 				if ( !$scope.hasClass( "ha-svg-animated-yes" ) )
 					return;
 
-				let elemID = $scope.data( "id" ),
+				let elemID = haSafeId( $scope.data( "id" ) ),
 					settings = this.getElementSettings(),
 					scrollAction = settings.scroll_action,
 					scrollTrigger = null,
