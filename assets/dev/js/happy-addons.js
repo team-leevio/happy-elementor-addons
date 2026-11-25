@@ -537,8 +537,14 @@
 					$chart_canvas = $scope.find( '#ha-bar-chart' ),
 					settings = $container.data( 'settings' );
 
-				if ( $container.length ) {
-					new Chart( $chart_canvas, settings );
+				if ( $container.length && $chart_canvas.length ) {
+					// Chart.js throws if the canvas still holds a chart.
+					var chart = Chart.getChart && Chart.getChart( $chart_canvas[ 0 ] );
+					if ( chart ) {
+						chart.destroy();
+					}
+
+					new Chart( $chart_canvas[ 0 ], settings );
 				}
 			} );
 		};
