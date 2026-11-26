@@ -266,7 +266,7 @@ class Assets_Manager {
 			'dom-purify',
 			HAPPY_ADDONS_ASSETS . 'vendor/dom-purify/purify.min.js',
 			[],
-			'3.1.6',
+			'3.4.18',
 			false
 		);
 
