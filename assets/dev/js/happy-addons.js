@@ -23,6 +23,27 @@
 		return this.data( 'happy-settings' );
 	};
 
+	/**
+	 * Chart widgets are built against the Chart.js 4 API. Bail out when another
+	 * plugin has registered the "chart-js" handle with an older library instead
+	 * of letting every chart fail with a cryptic error.
+	 */
+	function haIsChartJsCompatible () {
+		if ( typeof Chart === 'undefined' ) {
+			console.error( 'Happy Addons: Chart.js is not loaded. Make sure the chart-js script is enqueued.' );
+			return false;
+		}
+
+		var major = parseInt( Chart.version, 10 );
+
+		if ( major !== 4 ) {
+			console.error( 'Happy Addons: Chart.js v4 is required, but v' + Chart.version + ' is loaded. Update Happy Addons and Happy Addons Pro to matching versions.' );
+			return false;
+		}
+
+		return true;
+	}
+
 	function debounce ( func, wait, immediate ) {
 		var timeout;
 		return function () {
@@ -568,8 +589,18 @@
 					$chart_canvas = $scope.find( '#ha-bar-chart' ),
 					settings = $container.data( 'settings' );
 
-				if ( $container.length ) {
-					new Chart( $chart_canvas, settings );
+				if ( $container.length && $chart_canvas.length ) {
+					if ( ! haIsChartJsCompatible() ) {
+						return;
+					}
+
+					// Chart.js throws if the canvas still holds a chart.
+					var chart = Chart.getChart && Chart.getChart( $chart_canvas[ 0 ] );
+					if ( chart ) {
+						chart.destroy();
+					}
+
+					new Chart( $chart_canvas[ 0 ], settings );
 				}
 			} );
 		};

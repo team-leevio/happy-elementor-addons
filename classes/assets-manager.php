@@ -175,7 +175,7 @@ class Assets_Manager {
 		// Chart.js
 		wp_register_script(
 			'chart-js',
-			HAPPY_ADDONS_ASSETS . 'vendor/chart/chart.min.js',
+			HAPPY_ADDONS_ASSETS . 'vendor/chart/chart.umd.min.js',
 			['jquery'],
 			HAPPY_ADDONS_VERSION,
 			true
