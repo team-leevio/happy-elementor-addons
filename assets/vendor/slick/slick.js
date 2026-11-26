@@ -2335,14 +2335,17 @@
 
         if (_.options.centerMode === true) {
 
-            var evenCoef;
+            var evenCoef,
+                // Happy Addons patch: clamp a local copy only. Upstream 2.0.0 writes to
+                // _.options (the same object as _.originalSettings). Keep on re-vendoring.
+                slidesToShow = _.options.slidesToShow;
 
-            if (_.options.slidesToShow >= _.$slides.length) {
+            if (slidesToShow >= _.$slides.length) {
                 evenCoef = -1;
-                centerOffset = _.options.slidesToShow = _.$slides.length;
+                centerOffset = slidesToShow = _.$slides.length;
             } else {
-                evenCoef = _.options.slidesToShow % 2 === 0 ? 1 : 0;
-                centerOffset = Math.floor(_.options.slidesToShow / 2);
+                evenCoef = slidesToShow % 2 === 0 ? 1 : 0;
+                centerOffset = Math.floor(slidesToShow / 2);
             }
 
             if (_.options.infinite === true) {
@@ -2355,7 +2358,7 @@
 
                 } else {
 
-                    indexOffset = _.options.slidesToShow + index;
+                    indexOffset = slidesToShow + index;
                     allSlides
                         .slice(indexOffset - centerOffset + 1 + evenCoef, indexOffset + centerOffset + 2)
                         .addClass('slick-active')
@@ -2366,13 +2369,13 @@
                 if (index === 0) {
 
                     allSlides
-                        .eq( _.options.slidesToShow + _.slideCount + 1 )
+                        .eq( slidesToShow + _.slideCount + 1 )
                         .addClass('slick-center');
 
                 } else if (index === _.slideCount - 1) {
 
                     allSlides
-                        .eq(_.options.slidesToShow)
+                        .eq(slidesToShow)
                         .addClass('slick-center');
 
                 }
