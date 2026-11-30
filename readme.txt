@@ -385,7 +385,7 @@ For a more detailed explanation check out the following documentation
 
 == Changelog ==
 
-= 3.54.0 - 25 November 2026 =
+= 3.54.0 - 30 November 2026 =
 
 - Update: Migrated chart widgets to Chart.js 4. Happy Addons Pro 4.5.0  or later is required for Pro chart widgets.
 - Fix: Resolved additional stored XSS vulnerabilities across widgets, editor previews, and repeater titles.
