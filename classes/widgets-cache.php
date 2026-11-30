@@ -151,8 +151,8 @@ class Widgets_Cache {
     public function save() {
         $data = $this->get_elementor_data();
 
-        if ( empty( $data ) ) {
-            return [];
+        if ( ! is_array( $data ) ) {
+            $data = [];
         }
 
         $cache = [];
