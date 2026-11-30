@@ -171,7 +171,7 @@ function ha_pro_chart_compatibility_notice() {
         /* translators: 1: Plugin name 2: Required version 3: Update link */
         esc_html__('%1$s version %2$s or later is required for optimal performance. %3$s', 'happy-elementor-addons'),
         '<strong>' . esc_html__('Happy Elementor Addons Pro', 'happy-elementor-addons') . '</strong>',
-        '4.4.0',
+        '4.5.0',
         '<a href="' . esc_url($notice_url) . '">' . esc_html($notice_title) . '</a>'
     );
 
