@@ -387,9 +387,9 @@ For a more detailed explanation check out the following documentation
 
 = 3.54.0 - 25 November 2026 =
 
-- Update: Migrated chart widgets to Chart.js 4. Happy Addons Pro 4.4.0 or later is required for the Pro chart widgets.
-- Fix: Resolved additional stored XSS issues in Image Compare, Comparison Table, Social Share, Horizontal Timeline, editor previews and repeater titles.
-- Fix: Hardened element id, selector and tag handling across widgets and extensions.
+- Update: Migrated chart widgets to Chart.js 4. Happy Addons Pro 4.5.0  or later is required for Pro chart widgets.
+- Fix: Resolved additional stored XSS vulnerabilities across widgets, editor previews, and repeater titles.
+- Fix: Hardened element ID, selector, and tag handling across widgets and extensions.
 
 = 3.53.0 - 24 November 2026 =
 
