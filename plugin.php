@@ -160,7 +160,7 @@ function ha_required_elementor_version_missing_notice() {
  * @return void
  */
 function ha_pro_chart_compatibility_notice() {
-    if (!defined('HAPPY_ADDONS_PRO_VERSION') || version_compare(HAPPY_ADDONS_PRO_VERSION, '4.4.0', '>=')) {
+    if (!defined('HAPPY_ADDONS_PRO_VERSION') || version_compare(HAPPY_ADDONS_PRO_VERSION, '4.5.0', '>=')) {
         return;
     }
 
