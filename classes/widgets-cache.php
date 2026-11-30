@@ -11,6 +11,8 @@ class Widgets_Cache {
 
     const META_KEY = '_happyaddons_elements_cache';
 
+    const SIGNATURE_META_KEY = '_happyaddons_elements_cache_signature';
+
     protected $post_id = 0;
 
     protected $elementor_data = null;
@@ -75,10 +77,39 @@ class Widgets_Cache {
 
     public function get_cache_data() {
         $cache = get_post_meta( $this->get_post_id(), self::META_KEY, true );
-        if ( empty( $cache ) || ! is_array( $cache ) ) {
+
+        // Not published or not built with Elementor, so there is nothing to rebuild from.
+        if ( ! $this->get_post_id() ) {
+            return is_array( $cache ) ? $cache : [];
+        }
+
+        if ( ! is_array( $cache ) || $this->is_stale() ) {
             $cache = $this->save();
+
+            // The CSS file was built from the old list, regenerate it too.
+            $assets_cache = new Assets_Cache( $this->get_post_id(), $this );
+            $assets_cache->delete();
         }
         return $cache;
+    }
+
+    /**
+     * Whether the cached widget list may no longer match the post content.
+     *
+     * The content can change without the editor save hook running (imports,
+     * migrations, revision restores, direct database writes), so compare it with
+     * what the list was built from.
+     *
+     * @return bool
+     */
+    protected function is_stale() {
+        return get_post_meta( $this->get_post_id(), self::SIGNATURE_META_KEY, true ) !== $this->get_signature();
+    }
+
+    protected function get_signature() {
+        $data = get_post_meta( $this->get_post_id(), '_elementor_data', true );
+
+        return md5( HAPPY_ADDONS_VERSION . '|' . ( is_string( $data ) ? $data : wp_json_encode( $data ) ) );
     }
 
     public function get() {
@@ -95,6 +126,7 @@ class Widgets_Cache {
 
     public function delete() {
         delete_post_meta( $this->get_post_id(), self::META_KEY );
+        delete_post_meta( $this->get_post_id(), self::SIGNATURE_META_KEY );
     }
 
     public function get_post_type() {
@@ -168,6 +200,14 @@ class Widgets_Cache {
         // Save cache
         update_option( self::OPTION_KEY, $global_cache );
         update_post_meta( $this->get_post_id(), self::META_KEY, $cache );
+
+        // Data handed in by the editor (e.g. an autosave) may differ from what is
+        // published, so only sign a list built from the stored content.
+        if ( is_null( $this->elementor_data ) ) {
+            update_post_meta( $this->get_post_id(), self::SIGNATURE_META_KEY, $this->get_signature() );
+        } else {
+            delete_post_meta( $this->get_post_id(), self::SIGNATURE_META_KEY );
+        }
         return $cache;
     }
 }

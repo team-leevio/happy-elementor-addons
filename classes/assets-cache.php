@@ -103,7 +103,7 @@ class Assets_Cache {
 				'happy-elementor-addons-' . $this->get_post_id(),
 				$this->get_file_url(),
 				[ 'elementor-frontend' ],
-				HAPPY_ADDONS_VERSION . '.' . get_post_modified_time()
+				HAPPY_ADDONS_VERSION . '.' . filemtime( $this->get_file_name() )
 			);
 		}
 	}

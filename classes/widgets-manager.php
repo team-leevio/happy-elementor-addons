@@ -28,18 +28,9 @@ class Widgets_Manager {
 	/**
 	 * Last-resort asset safety net for widgets that are actually rendering.
 	 *
-	 * Widget vendor CSS/JS (e.g. slick for the carousels) is normally enqueued
-	 * from the per-post widget cache. That cache can be stale or incomplete — a
-	 * post saved before the widget was added, a cache written while a template
-	 * was unresolved, or a widget nested inside a global template, which
-	 * Widgets_Cache::get_global_widget_type() inspects only at its first level.
-	 * When that happens the widget markup still renders but its stylesheet and
-	 * script are never printed, which shows up as an unstyled, uninitialised
-	 * carousel.
-	 *
-	 * Enqueueing here is idempotent: wp_enqueue_style()/wp_enqueue_script()
-	 * de-duplicate by handle, so a correct cache still wins and this only fills
-	 * the gap when the cache missed the widget.
+	 * Widgets_Cache repairs a stale widget list before assets are enqueued. This
+	 * only covers a widget rendered outside any document that went through that
+	 * list, and adds vendor handles only, not the widget's own CSS.
 	 *
 	 * @param Element_Base $widget
 	 */
