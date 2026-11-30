@@ -43,6 +43,12 @@
   margin-left: auto;
   margin-right: auto;
 }
+/* Happy Addons patch: in Center Mode slick already positions the track, so auto margins
+   shift it a second time when there are fewer slides than slidesToShow. Keep on re-vendoring. */
+.slick-track:has(> .slick-center) {
+  margin-left: 0;
+  margin-right: 0;
+}
 .slick-track:before, .slick-track:after {
   content: "";
   display: table;
