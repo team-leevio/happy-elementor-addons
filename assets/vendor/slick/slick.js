@@ -82,7 +82,15 @@
                 pauseOnDotsHover: false,
                 respondTo: 'window',
                 responsive: null,
-                rows: 1,
+                // Happy Addons patch: default to 0 rows. Upstream 1.8.0's published
+                // slick.min.js guarded buildRows with `rows > 1`, so a carousel that
+                // never passed `rows` got no row wrapper. 2.0.0 guards with `rows > 0`,
+                // so the default of 1 now wraps every slide in an extra
+                // div[style="width:100%;display:inline-block"], which breaks plugins
+                // that reuse the shared `jquery-slick` handle and expect the item to be
+                // the slide. Our own widgets pass `rows: 0` explicitly; this restores
+                // the 1.8.0 behaviour for everyone else. Keep on re-vendoring.
+                rows: 0,
                 rtl: false,
                 slide: '',
                 slidesPerRow: 1,
