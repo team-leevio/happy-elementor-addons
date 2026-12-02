@@ -1291,6 +1291,18 @@ class Post_List extends Base {
 			// var_dump($wp_query);
 			// echo '</pre>';
 			$args = $wp_query->query_vars;
+
+			// Hardening: keep the copied main query on viewable post types and published content.
+			$current_types = ( empty( $args['post_type'] ) || 'any' === $args['post_type'] )
+				? get_post_types( [ 'exclude_from_search' => false ] )
+				: array_filter( (array) $args['post_type'], 'is_string' );
+			$current_types = array_values( array_filter( $current_types, 'ha_is_queryable_post_type' ) );
+			if ( empty( $current_types ) ) {
+				return;
+			}
+			$args['post_type']        = $current_types;
+			$args['post_status']      = 'publish';
+			$args['suppress_filters'] = false;
 			// $args['posts_per_page'] = $settings['posts_per_page'];
 		}
 
