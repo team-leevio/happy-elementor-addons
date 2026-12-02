@@ -845,7 +845,10 @@ class Post_Info extends Base {
 				$item_data['itemprop'] = 'about';
 
 				$taxonomy = $repeater_item['taxonomy'];
-				$terms = wp_get_post_terms( get_the_ID(), $taxonomy );
+				$terms = ha_is_queryable_taxonomy( $taxonomy ) ? wp_get_post_terms( get_the_ID(), $taxonomy ) : [];
+				if ( is_wp_error( $terms ) ) {
+					$terms = [];
+				}
 				foreach ( $terms as $term ) {
 					$item_data['terms_list'][ $term->term_id ]['text'] = $term->name;
 					if ( 'yes' === $repeater_item['link'] ) {

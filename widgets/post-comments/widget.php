@@ -593,6 +593,18 @@ class Post_Comments extends Base {
 
 		if ('custom' === $settings['source_type']) {
 			$post_id = (int) apply_filters( 'wpml_object_id', $settings['source_custom'], 'post', true );
+
+			// The saved ID is not limited to the picker results: only public posts, or posts the user can edit.
+			$source_post = $post_id ? get_post( $post_id ) : null;
+			$is_public   = $source_post
+				&& 'publish' === $source_post->post_status
+				&& ! post_password_required( $source_post )
+				&& ha_is_queryable_post_type( $source_post->post_type );
+
+			if ( ! $is_public && ( ! $source_post || ! current_user_can( 'edit_post', $post_id ) ) ) {
+				return;
+			}
+
 			ha_elementor()->db->switch_to_post($post_id);
 		}
 
