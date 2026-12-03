@@ -385,6 +385,11 @@ For a more detailed explanation check out the following documentation
 
 == Changelog ==
 
+= 3.54.1 - 04 December 2026 =
+
+- Fix : Resolved compatibility issues with JetWidgets for Elementor and WooCommerce.
+- Fix : Fixed unauthorized access to non-public post types in the Post List widget.
+
 = 3.54.0 - 30 November 2026 =
 
 - Update: Migrated chart widgets to Chart.js 4. Happy Elementor Addons Pro 4.5.0  or later is required for Pro chart widgets.
