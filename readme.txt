@@ -385,7 +385,7 @@ For a more detailed explanation check out the following documentation
 
 == Changelog ==
 
-= 3.54.1 - 04 December 2026 =
+= 3.54.1 - 07 December 2026 =
 
 - Fix : Resolved compatibility issues with JetWidgets for Elementor and WooCommerce.
 - Fix : Fixed unauthorized access to non-public post types in the Post List widget.
