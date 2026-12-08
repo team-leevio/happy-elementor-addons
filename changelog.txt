@@ -1,3 +1,8 @@
+= 3.55.0 - 08 December 2026 =
+
+- Update: Updated build dependencies (Gulp 5, Babel 7.28, Sass 1.97) and removed obsolete build packages.
+- Update: No functional changes in this release.
+
 = 3.54.1 - 07 December 2026 =
 
 - Fix : Resolved compatibility issues with JetWidgets for Elementor and WooCommerce.
