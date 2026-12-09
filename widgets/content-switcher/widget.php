@@ -1253,15 +1253,21 @@ class Content_Switcher extends Base {
 								<?php
 								if ( $item['content_type'] == 'plain_content' ) {
 									echo ha_kses_intermediate( $item['plain_content'] );
-								} elseif ( $item['content_type'] == 'saved_section' && ha_is_renderable_template( $item['saved_section'] ) ) {
+								} elseif ( $item['content_type'] == 'saved_section' ) {
 									$item['saved_section'] = apply_filters('wpml_object_id', $item['saved_section'], 'elementor_library');
-									echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_section'] );
-								} elseif ( $item['content_type'] == 'saved_container' && ha_is_renderable_template( $item['saved_container'] ) ) {
+									if ( ha_is_renderable_template( $item['saved_section'] ) ) {
+										echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_section'] );
+									}
+								} elseif ( $item['content_type'] == 'saved_container' ) {
 									$item['saved_container'] = apply_filters('wpml_object_id', $item['saved_container'], 'elementor_library');
-									echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_container'] );
-								} elseif ( $item['content_type'] == 'saved_page' && ha_is_renderable_template( $item['saved_pages'] ) ) {
+									if ( ha_is_renderable_template( $item['saved_container'] ) ) {
+										echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_container'] );
+									}
+								} elseif ( $item['content_type'] == 'saved_page' ) {
 									$item['saved_pages'] = apply_filters('wpml_object_id', $item['saved_pages'], 'elementor_library');
-									echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_pages'] );
+									if ( ha_is_renderable_template( $item['saved_pages'] ) ) {
+										echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_pages'] );
+									}
 								}
 								?>
 							</div>
@@ -1273,15 +1279,21 @@ class Content_Switcher extends Base {
 							<?php
 							if ( $primary['content_type'] == 'plain_content' ) {
 								echo ha_kses_intermediate( $primary['plain_content'] );
-							} elseif ( $primary['content_type'] == 'saved_section' && ha_is_renderable_template( $primary['saved_section'] ) ) {
+							} elseif ( $primary['content_type'] == 'saved_section' ) {
 								$primary['saved_section'] = apply_filters('wpml_object_id', $primary['saved_section'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_section'] );
-							} elseif ( $primary['content_type'] == 'saved_container' && ha_is_renderable_template( $primary['saved_container'] ) ) {
+								if ( ha_is_renderable_template( $primary['saved_section'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_section'] );
+								}
+							} elseif ( $primary['content_type'] == 'saved_container' ) {
 								$primary['saved_container'] = apply_filters('wpml_object_id', $primary['saved_container'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_container'] );
-							} elseif ( $primary['content_type'] == 'saved_page' && ha_is_renderable_template( $primary['saved_pages'] ) ) {
+								if ( ha_is_renderable_template( $primary['saved_container'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_container'] );
+								}
+							} elseif ( $primary['content_type'] == 'saved_page' ) {
 								$primary['saved_pages'] = apply_filters('wpml_object_id', $primary['saved_pages'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_pages'] );
+								if ( ha_is_renderable_template( $primary['saved_pages'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_pages'] );
+								}
 							}
 							?>
 						</div>
@@ -1290,15 +1302,21 @@ class Content_Switcher extends Base {
 							<?php
 							if ( $secondary['content_type'] == 'plain_content' ) {
 								echo ha_kses_intermediate( $secondary['plain_content'] );
-							} elseif ( $secondary['content_type'] == 'saved_section' && ha_is_renderable_template( $secondary['saved_section'] ) ) {
+							} elseif ( $secondary['content_type'] == 'saved_section' ) {
 								$secondary['saved_section'] = apply_filters('wpml_object_id', $secondary['saved_section'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_section'] );
-							} elseif ( $secondary['content_type'] == 'saved_container' && ha_is_renderable_template( $secondary['saved_container'] ) ) {
+								if ( ha_is_renderable_template( $secondary['saved_section'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_section'] );
+								}
+							} elseif ( $secondary['content_type'] == 'saved_container' ) {
 								$secondary['saved_container'] = apply_filters('wpml_object_id', $secondary['saved_container'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_container'] );
-							} elseif ( $secondary['content_type'] == 'saved_page' && ha_is_renderable_template( $secondary['saved_pages'] ) ) {
+								if ( ha_is_renderable_template( $secondary['saved_container'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_container'] );
+								}
+							} elseif ( $secondary['content_type'] == 'saved_page' ) {
 								$secondary['saved_pages'] = apply_filters('wpml_object_id', $secondary['saved_pages'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_pages'] );
+								if ( ha_is_renderable_template( $secondary['saved_pages'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_pages'] );
+								}
 							}
 							?>
 						</div>
