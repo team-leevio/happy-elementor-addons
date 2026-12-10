@@ -225,21 +225,6 @@
 
 			// Apply & restore visibility
 			$popup.css(css).css({ visibility: "", display: "" });
-
-			console.log("VP:", vpW, vpH);
-			console.log("Button rect:", btnRect);
-			console.log("Popup size:", popupW, popupH);
-			console.log(
-				"Spaces — top:",
-				spaceTop,
-				"bottom:",
-				spaceBottom,
-				"left:",
-				spaceLeft,
-				"right:",
-				spaceRight,
-			);
-			console.log("Applied CSS:", css);
 		}
 
 		// ── Toggle popup ─────────────────────────────────────────────────

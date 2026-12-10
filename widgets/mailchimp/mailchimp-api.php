@@ -43,7 +43,7 @@ class Mailchimp_Api {
 			];
 		}
 
-		if ( empty( $submitted_data['email'] ) || ! is_email( $submitted_data['email'] ) ) {
+		if ( empty( $submitted_data['email'] ) || ! is_string( $submitted_data['email'] ) || ! is_email( $submitted_data['email'] ) ) {
 			return [
 				'status' => 0,
 				'msg'    => esc_html__( 'Please enter a valid email address.', 'happy-elementor-addons' ),
@@ -59,9 +59,10 @@ class Mailchimp_Api {
 		$post_id   = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$widget_id = isset( $_POST['widget_id'] ) ? sanitize_text_field( wp_unslash( $_POST['widget_id'] ) ) : '';
 
-		// Only published content may subscribe anonymously; users who can
+		// Only published content may subscribe anonymously, and a password
+		// protected post only after the password was entered; users who can
 		// edit the post may still test the form from a draft preview.
-		if ( ! $post_id || ( 'publish' !== get_post_status( $post_id ) && ! current_user_can( 'edit_post', $post_id ) ) ) {
+		if ( ! $post_id || ( ! current_user_can( 'edit_post', $post_id ) && ( 'publish' !== get_post_status( $post_id ) || post_password_required( $post_id ) ) ) ) {
 			return [
 				'status' => 0,
 				'msg'    => esc_html__( 'Invalid request.', 'happy-elementor-addons' ),

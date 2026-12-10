@@ -391,7 +391,7 @@ class Ajax_Handler {
 			return;
 		}
 
-		parse_str( isset( $_POST['subscriber_info'] ) ? $_POST['subscriber_info'] : '', $subscriber );
+		parse_str( isset( $_POST['subscriber_info'] ) && is_string( $_POST['subscriber_info'] ) ? $_POST['subscriber_info'] : '', $subscriber );
 		$subscriber = ha_sanitize_array_recursively( $subscriber );
 
 		if ( ! class_exists( 'Happy_Addons\Elementor\Widget\Mailchimp\Mailchimp_Api' ) ) {

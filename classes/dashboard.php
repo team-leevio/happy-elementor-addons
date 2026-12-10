@@ -42,12 +42,14 @@ class Dashboard {
     public static function activation_redirect() {
         if ( get_option( HAPPY_ADDONS_REDIRECTION_FLAG, false ) ) {
 			delete_option( HAPPY_ADDONS_REDIRECTION_FLAG );
-			exit( esc_url( wp_safe_redirect( ha_get_dashboard_link() ) ) );
+			wp_safe_redirect( ha_get_dashboard_link() );
+			exit;
 		}
 
 		if ( get_option( HAPPY_ADDONS_WIZARD_REDIRECTION_FLAG, false ) == 'initiate' ) {
 			update_option( HAPPY_ADDONS_WIZARD_REDIRECTION_FLAG, 'running' );
-			exit( esc_url( wp_safe_redirect( ha_get_setup_wizard_link() ) ) );
+			wp_safe_redirect( ha_get_setup_wizard_link() );
+			exit;
 		}
     }
 
