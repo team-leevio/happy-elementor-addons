@@ -5,7 +5,7 @@ Author: Leevio
 Author URI: https://happyaddons.com/
 Contributors: leevio, happyaddons, thehappymonster, wedevs
 Tags: Elementor, Elementor Addons, Mega Menu, Header Footer Builder, Elementor Widget
-Requires at least: 6.8
+Requires at least: 6.9
 Tested up to: 7.2
 Stable tag: 3.55.0
 Requires PHP: 8.1
