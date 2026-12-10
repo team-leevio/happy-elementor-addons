@@ -1,4 +1,4 @@
-= 3.55.0 - ## ## 2026 =
+= 3.54.2 -  13 December 2026 =
 
 - Update: Updated build dependencies.
 - Fix: Resolved additional stored XSS vulnerabilities across widgets.

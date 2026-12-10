@@ -1,12 +1,12 @@
 === HappyAddons for Elementor – 160 Elementor Widgets, GSAP Animations & Templates ===
 Plugin Name: HappyAddons for Elementor – 160 Elementor Widgets & Templates
-Version: 3.55.0
+Version: 3.54.2
 Author: Leevio
 Author URI: https://happyaddons.com/
 Contributors: leevio, happyaddons, thehappymonster, wedevs
 Tags: Elementor, Elementor Addons, Mega Menu, Header Footer Builder, Elementor Widget
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 3.55.0
 Requires PHP: 8.1
 License: GPLv2
@@ -385,10 +385,10 @@ For a more detailed explanation check out the following documentation
 
 == Changelog ==
 
-= 3.55.0 - 08 December 2026 =
+= 3.54.2 -  13 December 2026 =
 
-- Update: Updated build dependencies (Gulp 5, Babel 7.28, Sass 1.97) and removed obsolete build packages.
-- Update: No functional changes in this release.
+- Update: Updated build dependencies.
+- Fix: Resolved additional stored XSS vulnerabilities across widgets.
 
 = 3.54.1 - 07 December 2026 =
 
