@@ -125,8 +125,6 @@
 		return s;
 	}
 
-	function kebab( p ) { return p.replace( /[A-Z]/g, function ( c ) { return '-' + c.toLowerCase(); } ); }
-
 	function transformString( t ) {
 		var g = function ( k ) { return undefined !== t[ k ] ? t[ k ] : TRANSFORM_KEYS[ k ]; },
 			sx = undefined !== t.scaleX ? t.scaleX : g( 'scale' ), sy = undefined !== t.scaleY ? t.scaleY : g( 'scale' );
@@ -277,7 +275,7 @@
 				var kfFrom = {}, kfTo = {}, tFrom = {}, tTo = {}, k, hasT = false;
 				for ( k in it.to ) {
 					if ( k in TRANSFORM_KEYS ) { tFrom[ k ] = it.from[ k ]; tTo[ k ] = it.to[ k ]; hasT = true; }
-					else { kfFrom[ kebab( k ) ] = it.from[ k ]; kfTo[ kebab( k ) ] = it.to[ k ]; }
+					else { kfFrom[ k ] = it.from[ k ]; kfTo[ k ] = it.to[ k ]; }
 				}
 				if ( hasT ) {
 					var st = getState( it.el ),
