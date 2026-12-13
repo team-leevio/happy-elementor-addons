@@ -819,7 +819,15 @@ class Post_Info extends Base {
 					if ( 0 === $num_comments ) {
 						$item_data['text'] = $default_strings['string_no_comments'];
 					} else {
-						$item_data['text'] = sprintf( _n( $default_strings['string_one_comment'], $default_strings['string_comments'], $num_comments, 'happy-elementor-addons' ), $num_comments );
+						$custom_strings = 'yes' === $repeater_item['comments_custom_strings'];
+						if ( $custom_strings ) {
+							// User-defined text from the widget controls (not translatable by the plugin).
+							$comment_format = 1 === $num_comments ? $default_strings['string_one_comment'] : $default_strings['string_comments'];
+							$item_data['text'] = sprintf( $comment_format, $num_comments );
+						} else {
+							/* translators: %s: number of comments */
+							$item_data['text'] = sprintf( _n( 'One Comment', '%s Comments', $num_comments, 'happy-elementor-addons' ), $num_comments );
+						}
 					}
 
 					if ( 'yes' === $repeater_item['link'] ) {

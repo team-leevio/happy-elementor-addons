@@ -90,22 +90,22 @@ class Clone_Handler {
         }
 
         if ( !$post_id || !get_post( $post_id ) ) {
-            wp_die( __( 'Invalid post.' ) );
+            wp_die( __( 'Invalid post.', 'happy-elementor-addons' ) );
         }
 
         if ( !current_user_can( 'edit_post', $post_id ) ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( __( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         $post_status = get_post_status( $post_id );
         $same_author = self::is_the_same_author( $post_id );
 
         if ( ( 'private' == $post_status || 'draft' == $post_status ) && !$same_author ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( __( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         if ( post_password_required( $post_id ) && !$same_author ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( __( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         if ( null === ( ( $post = get_post( $post_id ) ) ) ) {
@@ -115,7 +115,7 @@ class Clone_Handler {
         $post_type_object = get_post_type_object( $post->post_type );
 
         if ( ! $post_type_object || ! current_user_can( $post_type_object->cap->create_posts ) ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( __( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         $post               = sanitize_post( $post, 'db' );

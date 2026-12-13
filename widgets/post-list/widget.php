@@ -425,12 +425,12 @@ class Post_List extends Base {
 				'default'   => 'site_default',
 				'options' => [
                     'site_default' => esc_html__('Site Default', 'happy-elementor-addons'),
-                    'format_1' => esc_html__( date('F j, Y'), 'happy-elementor-addons'),
-                    'format_2' => esc_html__( date('M j, Y'), 'happy-elementor-addons'),
-                    'format_3' => esc_html__( date('Y-m-d'), 'happy-elementor-addons'),
-                    'format_4' => esc_html__( date('m/d/Y'), 'happy-elementor-addons'),
-                    'format_5' => esc_html__( date('d/m/Y'), 'happy-elementor-addons'),
-                    'format_6' => esc_html__( date('d.m.Y'), 'happy-elementor-addons'),
+                    'format_1' => esc_html( gmdate('F j, Y') ),
+                    'format_2' => esc_html( gmdate('M j, Y') ),
+                    'format_3' => esc_html( gmdate('Y-m-d') ),
+                    'format_4' => esc_html( gmdate('m/d/Y') ),
+                    'format_5' => esc_html( gmdate('d/m/Y') ),
+                    'format_6' => esc_html( gmdate('d.m.Y') ),
                 ],
 				'condition' => [
 					'meta'      => 'yes',
