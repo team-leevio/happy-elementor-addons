@@ -252,15 +252,15 @@ class Dashboard {
          */
         wp_enqueue_style(
             'magnific-popup',
-            HAPPY_ADDONS_ASSETS . 'vendor/magnific-popup/magnific-popup.css',
+            HAPPY_ADDONS_ASSETS . 'vendor/ha-lightbox/ha-lightbox.css',
             null,
             HAPPY_ADDONS_VERSION
         );
 
         wp_enqueue_script(
             'jquery-magnific-popup',
-            HAPPY_ADDONS_ASSETS . 'vendor/magnific-popup/jquery.magnific-popup.min.js',
-            null,
+            HAPPY_ADDONS_ASSETS . 'vendor/ha-lightbox/ha-lightbox.js',
+            ['jquery'],
             HAPPY_ADDONS_VERSION,
             true
         );

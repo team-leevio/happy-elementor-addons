@@ -1,0 +1,31 @@
+/* Happy Addons lightbox - GPL-2.0-or-later. Keeps the "mfp-*" class names. */
+.mfp-bg{position:fixed;inset:0;z-index:1042;background:#0b0b0b;opacity:0;transition:opacity .2s ease}
+.mfp-bg.mfp-ready{opacity:.8}
+.mfp-wrap{position:fixed;inset:0;z-index:1043;outline:none!important;opacity:0;transition:opacity .2s ease;-webkit-backface-visibility:hidden}
+.mfp-wrap.mfp-ready{opacity:1}
+.mfp-container{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px 8px;box-sizing:border-box;text-align:center}
+.mfp-content-holder{position:relative;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center}
+.mfp-content{position:relative;z-index:1045;max-width:100%;text-align:left}
+.mfp-image-holder .mfp-content{max-width:100%}
+.mfp-image-holder figure{margin:0}
+.mfp-img{display:block;max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;margin:0 auto;box-sizing:border-box}
+.mfp-bottom-bar{display:flex;justify-content:space-between;gap:12px;margin-top:6px;color:#f3f3f3;font-size:13px;line-height:18px}
+.mfp-counter{color:#ccc;white-space:nowrap}
+.mfp-iframe-holder .mfp-content{width:min(900px,100%);line-height:0}
+.mfp-iframe-scaler{position:relative;width:100%;height:0;padding-top:56.25%;overflow:hidden;background:#000}
+.mfp-iframe-scaler iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.mfp-ajax-holder .mfp-content,.mfp-inline-holder .mfp-content{background:#fff;color:#333;max-width:min(900px,100%);max-height:calc(100vh - 80px);overflow:auto}
+.mfp-preloader{padding:20px;color:#ccc}
+.mfp-close{position:absolute;top:-34px;right:0;width:44px;height:44px;padding:0;border:0;background:transparent;color:#fff;font-size:28px;line-height:44px;text-align:center;cursor:pointer;opacity:.75;z-index:1046}
+.mfp-close:hover,.mfp-close:focus{opacity:1}
+.mfp-ajax-holder .mfp-close,.mfp-inline-holder .mfp-close{top:0;color:#333}
+.mfp-arrow{position:absolute;top:50%;margin-top:-28px;width:56px;height:56px;padding:0;border:0;background:transparent;color:#fff;opacity:.75;cursor:pointer;z-index:1046}
+.mfp-arrow:hover,.mfp-arrow:focus{opacity:1}
+.mfp-arrow:before{content:"";display:block;width:16px;height:16px;margin:0 auto;border:solid #fff;border-width:0 0 3px 3px}
+.mfp-arrow-left{left:0}
+.mfp-arrow-left:before{transform:rotate(45deg)}
+.mfp-arrow-right{right:0}
+.mfp-arrow-right:before{transform:rotate(-135deg)}
+html.mfp-helper{overflow:hidden}
+.mfp-wrap.mfp-removing,.mfp-bg.mfp-removing{opacity:0}
+@media (prefers-reduced-motion:reduce){.mfp-bg,.mfp-wrap{transition:none}}
