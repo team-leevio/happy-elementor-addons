@@ -9,6 +9,7 @@ Requires at least: 6.9
 Tested up to: 7.2
 Stable tag: 3.54.2
 Requires PHP: 8.1
+Requires Plugins: elementor
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -302,7 +303,7 @@ If you miss anything [Submit ideas.](https://happyaddons.com/roadmaps/#ideas)
 ### Happy-With-Our-Work?
 
 
-We are thankful to you. If it brings smile, please share happiness by giving us [5***** rating](https://wordpress.org/support/plugin/happy-elementor-addons/reviews/?filter=5).
+We are thankful to you. If it brings smile, please share happiness by leaving us [a review](https://wordpress.org/support/plugin/happy-elementor-addons/reviews/#new-post).
 
 
 == Frequently Asked Questions ==

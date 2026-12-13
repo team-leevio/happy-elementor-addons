@@ -307,7 +307,7 @@
                 // var_dump($getActive);
             ?>
         <div id="happyaddon-template-library-tabs-wrapper" class="nav-tab-wrapper">
-            <a class="nav-tab <?=! (  $getActive ) ? 'nav-tab-active' : '';?>" href="<?php echo esc_url( admin_url( self::TAB_BASE ) ); ?>">All</a>
+            <a class="nav-tab <?php echo esc_attr( ! $getActive ? 'nav-tab-active' : '' ); ?>" href="<?php echo esc_url( admin_url( self::TAB_BASE ) ); ?>">All</a>
             <?php
                 foreach ( self::get_template_types() as $key => $value ) {
                             $active           = ( $getActive == $key ) ? 'nav-tab-active' : '';

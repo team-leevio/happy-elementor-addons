@@ -7,6 +7,7 @@
  * Version: 3.54.2
  * Author: Leevio
  * Author URI: https://happyaddons.com/
+ * Requires Plugins: elementor
  * Elementor tested up to: 4.4
  * Elementor Pro tested up to: 4.4
  * License: GPLv2

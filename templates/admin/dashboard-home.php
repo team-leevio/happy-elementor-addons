@@ -174,8 +174,8 @@ defined( 'ABSPATH' ) || die();
                         </div>
                         <div class="ha-col ha-col-8">
                             <h3 class="ha-feature-title ha-text-secondary ha-mt-0"><?php esc_html_e('Happy with Our Work?', 'happy-elementor-addons'); ?></h3>
-                            <p class="f16 ha-mb-2"><?php esc_html_e('We are really thankful to you that you have chosen our plugin. If our plugin brings a smile in your face while working, please share your happiness by giving us a 5***** rating in WordPress Org. It will make us happy and won’t take more than 2 mins.', 'happy-elementor-addons'); ?></p>
-                            <a class="ha-btn ha-btn-secondary" target="_blank" rel="noopener" href="https://wordpress.org/support/plugin/happy-elementor-addons/reviews/?filter=5"><?php esc_html_e('I’m Happy to Give You 5*', 'happy-elementor-addons'); ?></a>
+                            <p class="f16 ha-mb-2"><?php esc_html_e('We are really thankful to you that you have chosen our plugin. If our plugin brings a smile in your face while working, please share your experience by leaving us a review on WordPress.org. It will make us happy and won’t take more than 2 mins.', 'happy-elementor-addons'); ?></p>
+                            <a class="ha-btn ha-btn-secondary" target="_blank" rel="noopener" href="https://wordpress.org/support/plugin/happy-elementor-addons/reviews/#new-post"><?php esc_html_e('Leave a Review', 'happy-elementor-addons'); ?></a>
                         </div>
                     </div>
                 </div>

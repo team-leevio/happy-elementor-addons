@@ -42,7 +42,7 @@ class Review {
             $dont_disturb = esc_url( wp_nonce_url( add_query_arg( 'spare_me', '1', self::ha_current_admin_url() ), 'ha_review_notice' ) );
             $remind_me    = esc_url( wp_nonce_url( add_query_arg( 'remind_me', '1', self::ha_current_admin_url() ), 'ha_review_notice' ) );
             $rated        = esc_url( wp_nonce_url( add_query_arg( 'ha_rated', '1', self::ha_current_admin_url() ), 'ha_review_notice' ) );
-            $reviewurl    = esc_url( 'https://wordpress.org/support/plugin/happy-elementor-addons/reviews/?rate=5#new-post' );
+            $reviewurl    = esc_url( 'https://wordpress.org/support/plugin/happy-elementor-addons/reviews/#new-post' );
 
             printf( __( '<div class="notice ha-review-notice ha-review-notice--extended">
                 <div class="ha-review-notice__aside">
@@ -50,7 +50,7 @@ class Review {
                 </div>
                 <div class="ha-review-notice__content">
                     <h3>Enjoying Happy Addons?</h3>
-                    <p>Thank you for choosing Happy Addons. If you have found our plugin useful and makes you smile, please consider giving us a 5-star rating on WordPress.org. It would mean the world to us.</p>
+                    <p>Thank you for choosing Happy Addons. If you have found our plugin useful and makes you smile, please consider leaving us a review on WordPress.org. It would mean the world to us.</p>
                     <div class="ha-review-notice__actions">
                         <a href="%s" class="ha-review-button ha-review-button--cta" target="_blank"><span>👍 Yes, You Deserve It!</span></a>
                         <a href="%s" class="ha-review-button ha-review-button--cta ha-review-button--outline"><span>🙌 Already Rated!</span></a>
