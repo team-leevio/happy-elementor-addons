@@ -96,9 +96,9 @@ class Appearing_Image_Animation {
 				'type'        => Controls_Manager::NOTICE,
 				'notice_type' => 'info',
 				'content'     => sprintf(
-					esc_html__( 'Need help? %s', 'happy-addons-pro' ),
+					esc_html__( 'Need help? %s', 'happy-elementor-addons' ),
 					'<a href="https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/appearing-image-animation/" target="_blank" rel="noopener noreferrer">'
-					. esc_html__( 'Read Documentation', 'happy-addons-pro' )
+					. esc_html__( 'Read Documentation', 'happy-elementor-addons' )
 					. '</a>'
 				),
 			]

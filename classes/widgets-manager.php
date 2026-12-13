@@ -357,7 +357,7 @@ class Widgets_Manager {
 			],
 			'happy-nested-hover-list' => [
 				'cat'       => 'general',
-				'title'     => __('Hover Accordion', 'happy-addons-pro'),
+				'title'     => __('Hover Accordion', 'happy-elementor-addons'),
 				'icon'      => 'hm hm-list',
 				'demo'      => 'https://demo.happyaddons.com/#/',
 				'is_pro' => true,
@@ -659,7 +659,7 @@ class Widgets_Manager {
 			],
 			'team-hover-grid' => [
 				'cat' => 'creative',
-				'title' => __('Team Hover Grid', 'happy-addons-pro'),
+				'title' => __('Team Hover Grid', 'happy-elementor-addons'),
 				'icon' => 'hm hm-User-Circle',
 				'demo'      => 'https://demo.happyaddons.com/#/',
 				'is_pro' => true,
@@ -708,7 +708,7 @@ class Widgets_Manager {
 			],
 			'visual-tabs' => [
 				'cat'       => 'general',
-				'title'     => __('Visual Tabs', 'happy-addons-pro'),
+				'title'     => __('Visual Tabs', 'happy-elementor-addons'),
 				'icon'      => 'hm hm-cta',
 				'demo'      => 'https://demo.happyaddons.com/#/',
 				'is_pro'    => true,	

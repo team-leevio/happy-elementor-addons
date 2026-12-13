@@ -97,7 +97,7 @@ class Extensions_Manager {
 
 		$pro_extensions_map = [
             'image-masking'=> [
-                'title'  => __( 'Image Masking', 'happy-addons-pro' ),
+                'title'  => __( 'Image Masking', 'happy-elementor-addons' ),
                 'icon'   => 'hm hm-image-masking',
                 'demo'   => 'https://happyaddons.com/image-masking-demo/',
                 'is_pro' => true
@@ -204,7 +204,7 @@ class Extensions_Manager {
 				'is_pro' => true,
 			],
 			'live-copy' => [
-				'title' => __( 'Live Copy', 'happy-addons-pro' ),
+				'title' => __( 'Live Copy', 'happy-elementor-addons' ),
 				'icon' => 'hm hm-copy',
 				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/#/',
 				'is_pro' => true,
@@ -231,37 +231,37 @@ class Extensions_Manager {
 
 			// GSAP Features Mapping 
 			'horizontal-scroll' => [
-				'title' => __( 'Horizontal Scroll', 'happy-addons-pro' ),
+				'title' => __( 'Horizontal Scroll', 'happy-elementor-addons' ),
 				'icon' => 'huge huge-horizonal-scroll-point-round',
 				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/#/',
 				'is_pro' => true,
 			],
 			'infinite-marquee' => [
-				'title' => __( 'Marquee', 'happy-addons-pro' ),
+				'title' => __( 'Marquee', 'happy-elementor-addons' ),
 				'icon' => 'huge huge-infinity-02',
 				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/#/',
 				'is_pro' => true,
 			],
 			'global-animation' => [
-                'title'  => __( 'Animation', 'happy-addons-pro' ),
+                'title'  => __( 'Animation', 'happy-elementor-addons' ),
                 'icon'   => 'hm hm-alien',
                 'demo'   => 'https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/#/',
                 'is_pro' => true
             ],
 			'sticky-pin-element' => [
-				'title'  => __( 'Sticky Pin Element', 'happy-addons-pro' ),
+				'title'  => __( 'Sticky Pin Element', 'happy-elementor-addons' ),
 				'icon'   => 'hm hm-sticky',
 				'demo'   => 'https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/#/',
 				'is_pro' => true
 			],
 			'multi-layer-parallax' => [
-				'title' => __( 'Multi Layer Parallax', 'happy-addons-pro' ),
+				'title' => __( 'Multi Layer Parallax', 'happy-elementor-addons' ),
 				'icon' => 'huge huge-layers-02',
 				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/multi-layer-parallax/',
 				'is_pro' => true,
 			],
 			'happy-image-trails' => [
-				'title' => __( 'Image Trails', 'happy-addons-pro' ),
+				'title' => __( 'Image Trails', 'happy-elementor-addons' ),
 				'icon' => 'hm hm-media-all',
 				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/#',
 				'is_pro' => true,
@@ -378,7 +378,7 @@ class Extensions_Manager {
 				'is_gsap' => true,
 			],
 			'liquid-glass' => [
-				'title' => __( 'Liquid Glass', 'happy-addons-pro' ),
+				'title' => __( 'Liquid Glass', 'happy-elementor-addons' ),
 				'icon' => 'hm hm-reading-glass',
 				'demo' => 'https://happyaddons.com/',
 				'is_pro' => false,

@@ -96,9 +96,9 @@ class Heading_Text_Animation {
 				'type'        => Controls_Manager::NOTICE,
 				'notice_type' => 'info',
 				'content'     => sprintf(
-					esc_html__( 'Need help? %s', 'happy-addons-pro' ),
+					esc_html__( 'Need help? %s', 'happy-elementor-addons' ),
 					'<a href="https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/text-animation/" target="_blank" rel="noopener noreferrer">'
-					. esc_html__( 'Read Documentation', 'happy-addons-pro' )
+					. esc_html__( 'Read Documentation', 'happy-elementor-addons' )
 					. '</a>'
 				),
 			]
@@ -339,12 +339,12 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_tv_rotation_direction',
             [
-                'label'              => __( 'Rotation Direction', 'happy-addons-pro' ),
+                'label'              => __( 'Rotation Direction', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::SELECT,
                 'default'            => 'vertical',
                 'options'            => [
-                    'horizontal' => __( 'Horizontal', 'happy-addons-pro' ),
-                    'vertical'   => __( 'Vertical', 'happy-addons-pro' )
+                    'horizontal' => __( 'Horizontal', 'happy-elementor-addons' ),
+                    'vertical'   => __( 'Vertical', 'happy-elementor-addons' )
                 ],
                 'render_type'        => 'template',
                 'toggle'             => false,
@@ -382,16 +382,16 @@ class Heading_Text_Animation {
                 'type'               => Controls_Manager::SELECT,
                 'default'            => '50% 100%',
                 'options'            => [
-                    '0% 0%'     => __( 'Left - Top', 'happy-addons-pro' ),
-                    '50% 0%'    => __( 'Center - Top', 'happy-addons-pro' ),
-                    '100% 0%'   => __( 'Right - Top', 'happy-addons-pro' ),
-                    '0% 50%'    => __( 'Left - Center', 'happy-addons-pro' ),
-                    '50% 50%'   => __( 'Center - Center', 'happy-addons-pro' ),
-                    '100% 50%'  => __( 'Right - Center', 'happy-addons-pro' ),
-                    '0% 100%'   => __( 'Left - Bottom', 'happy-addons-pro' ),
-                    '50% 100%'  => __( 'Center - Bottom', 'happy-addons-pro' ),
-                    '100% 100%' => __( 'Right - Bottom', 'happy-addons-pro' ),
-                    'custom'        => __( 'Custom', 'happy-addons-pro' )
+                    '0% 0%'     => __( 'Left - Top', 'happy-elementor-addons' ),
+                    '50% 0%'    => __( 'Center - Top', 'happy-elementor-addons' ),
+                    '100% 0%'   => __( 'Right - Top', 'happy-elementor-addons' ),
+                    '0% 50%'    => __( 'Left - Center', 'happy-elementor-addons' ),
+                    '50% 50%'   => __( 'Center - Center', 'happy-elementor-addons' ),
+                    '100% 50%'  => __( 'Right - Center', 'happy-elementor-addons' ),
+                    '0% 100%'   => __( 'Left - Bottom', 'happy-elementor-addons' ),
+                    '50% 100%'  => __( 'Center - Bottom', 'happy-elementor-addons' ),
+                    '100% 100%' => __( 'Right - Bottom', 'happy-elementor-addons' ),
+                    'custom'        => __( 'Custom', 'happy-elementor-addons' )
                 ],
                 'render_type'        => 'template',
                 'frontend_available' => true,
@@ -428,16 +428,16 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_tr_orientation',
             [
-                'label'              => __( 'Orientation', 'happy-addons-pro' ),
+                'label'              => __( 'Orientation', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::CHOOSE,
                 'default'            => 'bottom',
                 'options'            => [
                     'top'    => [
-                        'title' => __( 'From Top', 'happy-addons-pro' ),
+                        'title' => __( 'From Top', 'happy-elementor-addons' ),
                         'icon'  => 'eicon-v-align-bottom'
                     ],
                     'bottom' => [
-                        'title' => __( 'From Bottom', 'happy-addons-pro' ),
+                        'title' => __( 'From Bottom', 'happy-elementor-addons' ),
                         'icon'  => 'eicon-v-align-top'
                     ]
                 ],
@@ -457,7 +457,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_smoky_y_offset',
             [
-                'label'              => __( 'Vertical Offset', 'happy-addons-pro' ),
+                'label'              => __( 'Vertical Offset', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => -200,
                 'max'                => 200,
@@ -476,7 +476,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_smoky_scale',
             [
-                'label'              => __( 'Scale From', 'happy-addons-pro' ),
+                'label'              => __( 'Scale From', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => 0,
                 'max'                => 10,
@@ -495,7 +495,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_smoky_blur',
             [
-                'label'              => __( 'Blur', 'happy-addons-pro' ),
+                'label'              => __( 'Blur', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => 0,
                 'max'                => 100,
@@ -518,7 +518,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_alt_even_reveal_y_offset',
             [
-                'label'              => __( 'Even Vertical Offset', 'happy-addons-pro' ),
+                'label'              => __( 'Even Vertical Offset', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => -200,
                 'max'                => 200,
@@ -537,7 +537,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_alt_odd_reveal_y_offset',
             [
-                'label'              => __( 'Odd Vertical Offset', 'happy-addons-pro' ),
+                'label'              => __( 'Odd Vertical Offset', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => -200,
                 'max'                => 200,
@@ -559,7 +559,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_popup_y_offset',
             [
-                'label'              => __( 'Vertical Offset', 'happy-addons-pro' ),
+                'label'              => __( 'Vertical Offset', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => -200,
                 'max'                => 200,
@@ -578,7 +578,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_popup_rotation_deg',
             [
-                'label'              => __( 'Rotation (deg)', 'happy-addons-pro' ),
+                'label'              => __( 'Rotation (deg)', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => -360,
                 'max'                => 360,
@@ -601,7 +601,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_mixing_blur',
             [
-                'label'              => __( 'Blur', 'happy-addons-pro' ),
+                'label'              => __( 'Blur', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => 0,
                 'max'                => 100,
@@ -649,7 +649,7 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_scale',
             [
-                'label'              => __( 'Scale', 'happy-addons-pro' ),
+                'label'              => __( 'Scale', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::NUMBER,
                 'min'                => 0,
                 'max'                => 10,
@@ -668,13 +668,13 @@ class Heading_Text_Animation {
         $element->add_control(
             'ha_hta_scale_text_break',
             [
-                'label'              => __( 'Text Break', 'happy-addons-pro' ),
+                'label'              => __( 'Text Break', 'happy-elementor-addons' ),
                 'type'               => Controls_Manager::SELECT,
                 'default'            => 'lines',
                 'options'            => [
-                    'lines' => __( 'Lines', 'happy-addons-pro' ),
-                    'words' => __( 'Words', 'happy-addons-pro' ),
-                    'chars' => __( 'Chars', 'happy-addons-pro' )
+                    'lines' => __( 'Lines', 'happy-elementor-addons' ),
+                    'words' => __( 'Words', 'happy-elementor-addons' ),
+                    'chars' => __( 'Chars', 'happy-elementor-addons' )
                 ],
                 'render_type'        => 'template',
                 'toggle'             => false,

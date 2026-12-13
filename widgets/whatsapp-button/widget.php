@@ -852,14 +852,14 @@ class Whatsapp_Button extends Base
 		$this->start_controls_tab(
 			'_tab_close_button_normal',
 			[
-				'label' => __('Normal', 'happy-addons-pro'),
+				'label' => __('Normal', 'happy-elementor-addons'),
 			]
 		);
 
 		$this->add_control(
 			'close_button_color',
 			[
-				'label'     => __('Color', 'happy-addons-pro'),
+				'label'     => __('Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close' => 'color: {{VALUE}}',
@@ -870,7 +870,7 @@ class Whatsapp_Button extends Base
 		$this->add_control(
 			'close_button_bg_color',
 			[
-				'label'     => __('Background Color', 'happy-addons-pro'),
+				'label'     => __('Background Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close' => 'background: {{VALUE}}',
@@ -882,14 +882,14 @@ class Whatsapp_Button extends Base
 		$this->start_controls_tab(
 			'_tab_close_button_hover',
 			[
-				'label' => __('Hover', 'happy-addons-pro'),
+				'label' => __('Hover', 'happy-elementor-addons'),
 			]
 		);
 
 		$this->add_control(
 			'close_button_hover_color',
 			[
-				'label'     => __('Color', 'happy-addons-pro'),
+				'label'     => __('Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close:hover' => 'color: {{VALUE}}',
@@ -900,7 +900,7 @@ class Whatsapp_Button extends Base
 		$this->add_control(
 			'nav_active_bg_color',
 			[
-				'label'     => __('Background Color', 'happy-addons-pro'),
+				'label'     => __('Background Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close:hover' => 'background: {{VALUE}}',
