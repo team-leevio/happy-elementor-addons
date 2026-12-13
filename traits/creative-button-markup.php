@@ -23,11 +23,9 @@ trait Creative_Button_Markup {
 		$btn_txt = esc_html( $settings['button_text'] );
 		// $magnatic_datajk = $this->$magnatic_data;
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt</a>
-		</div>
-EOF;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '</a>
+		</div>';
         echo $markup;
     }
 
@@ -42,11 +40,9 @@ EOF;
 		$btn_txt = esc_html( $settings['button_text'] );
 		$icon = $settings['icon']['value'] ? esc_attr( $settings['icon']['value'] ) : 'hm hm-happyaddons';
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt<i aria-hidden="true" class="$icon"></i></a>
-		</div>
-EOF;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '<i aria-hidden="true" class="' . $icon . '"></i></a>
+		</div>';
         echo $markup;
     }
 
@@ -61,11 +57,9 @@ EOF;
 		$btn_txt = esc_html( $settings['button_text'] );
 		$icon = $settings['icon']['value'] ? esc_attr( $settings['icon']['value'] ) : 'hm hm-happyaddons';
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr><span>$btn_txt</span><i aria-hidden="true" class="$icon"></i></a>
-		</div>
-EOF;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '><span>' . $btn_txt . '</span><i aria-hidden="true" class="' . $icon . '"></i></a>
+		</div>';
         echo $markup;
     }
 
@@ -90,11 +84,9 @@ EOF;
 			$btn_txt = esc_html($btn_txt);
 		}
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt</a>
-		</div>
-EOF;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '</a>
+		</div>';
         echo $markup;
     }
 
@@ -122,11 +114,9 @@ EOF;
 			$btn_txt = esc_html($btn_txt);
 		}
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt</a>
-		</div>
-EOF;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '</a>
+		</div>';
         echo $markup;
     }
 

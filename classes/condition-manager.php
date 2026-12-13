@@ -553,39 +553,36 @@ class Condition_Manager {
             $sub_id_html = ($sub_id) ? '<option value="' . esc_attr($sub_id) . '" selected="selected">' . esc_html(get_the_title($sub_id)) . '</option>' : '';
 
             $uuid = uniqid();
-            $if = function ($condition, $true, $false) {
-                return $condition ? $true : $false;
-            };
-
             $sub_name_visibility = ($sub_name) ? '' : 'style="display:none"';
             $sub_id_visibility = ($sub_id) ? '' : 'style="display:none"';
 
-            $html .= <<<EOF
-<div id="ha-template-condition-item-$uuid" class="ha-template-condition-item">
+            ob_start();
+            ?>
+<div id="ha-template-condition-item-<?php echo $uuid; ?>" class="ha-template-condition-item">
     <div class="ha-template-condition-item-row">
         <div class="ha-tce-type">
-            <select data-id="type-$uuid" data-parent="$uuid" data-setting="type" data-selected="$type_attr">
-                <option value="include" {$if($include == 'include', "selected", "")}>Include</option>
-                <option value="exclude" {$if($include == 'exclude', "selected", "")}>Exclude</option>
+            <select data-id="type-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="type" data-selected="<?php echo $type_attr; ?>">
+                <option value="include" <?php echo $include === 'include' ? 'selected' : ''; ?>>Include</option>
+                <option value="exclude" <?php echo $include === 'exclude' ? 'selected' : ''; ?>>Exclude</option>
             </select>
         </div>
         <div class="ha-tce-name">
-            <select data-id="name-$uuid" data-parent="$uuid" data-setting="name" data-selected="$name_attr">
+            <select data-id="name-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="name" data-selected="<?php echo $name_attr; ?>">
                 <optgroup label="General">
-                    <option value="general" {$if($name == 'general', "selected", "")}>Entire Site</option>
-                    <option value="archive" {$if($name == 'archive', "selected", "")}>Archives</option>
-                    <option value="singular" {$if($name == 'singular', "selected", "")}>Singular</option>
+                    <option value="general" <?php echo $name === 'general' ? 'selected' : ''; ?>>Entire Site</option>
+                    <option value="archive" <?php echo $name === 'archive' ? 'selected' : ''; ?>>Archives</option>
+                    <option value="singular" <?php echo $name === 'singular' ? 'selected' : ''; ?>>Singular</option>
                 </optgroup>
             </select>
         </div>
-        <div class="ha-tce-sub_name" $sub_name_visibility>
-            <select data-id="sub_name-$uuid" data-parent="$uuid" data-setting="sub_name" data-selected="$sub_name_attr">
-            $sub_name_html
+        <div class="ha-tce-sub_name" <?php echo $sub_name_visibility; ?>>
+            <select data-id="sub_name-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="sub_name" data-selected="<?php echo $sub_name_attr; ?>">
+            <?php echo $sub_name_html; ?>
             </select>
         </div>
-        <div class="ha-tce-sub_id" $sub_id_visibility>
-            <select data-id="sub_id-$uuid" data-parent="$uuid" data-setting="sub_id" data-selected="$sub_id_attr">
-            $sub_id_html
+        <div class="ha-tce-sub_id" <?php echo $sub_id_visibility; ?>>
+            <select data-id="sub_id-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="sub_id" data-selected="<?php echo $sub_id_attr; ?>">
+            <?php echo $sub_id_html; ?>
             </select>
         </div>
     </div>
@@ -594,9 +591,10 @@ class Condition_Manager {
         <span class="elementor-screen-only">Remove this item</span>
     </div>
 </div>
-EOF;
+            <?php
+            $html .= ob_get_clean();
         }
-        echo $html;
+        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- every dynamic part is escaped above.
     }
 
     public function process_autocomplete() {
