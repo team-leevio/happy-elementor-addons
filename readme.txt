@@ -1,4 +1,4 @@
-=== HappyAddons for Elementor – 160 Elementor Widgets, GSAP Animations & Templates ===
+=== HappyAddons for Elementor – 160 Elementor Widgets, Motion Animations & Templates ===
 Plugin Name: HappyAddons for Elementor – 160 Elementor Widgets & Templates
 Version: 3.54.2
 Author: Leevio
@@ -18,7 +18,7 @@ HappyAddons packs Header Footer Builder, Megamenu, Single Post, Archive Page, & 
 
 == Description ==
 
-[HappyAddons](https://happyaddons.com/) is a comprehensive Elementor addons with **160 Free & Pro Elementor Widgets, 40+ advanced Features, GSAP animations**, a **Free Theme Builder**, **500+ Section Blocks, 100+ Full Page Templates**, and **650+ Design Presets**. You can build websites faster with everything you need in one place.
+[HappyAddons](https://happyaddons.com/) is a comprehensive Elementor addons with **160 Free & Pro Elementor Widgets, 40+ advanced Features, scroll animations**, a **Free Theme Builder**, **500+ Section Blocks, 100+ Full Page Templates**, and **650+ Design Presets**. You can build websites faster with everything you need in one place.
 
 [youtube https://youtu.be/EBlm9nMYu58?si=833ZxwE5II3eLw82]
 
@@ -30,7 +30,7 @@ HappyAddons includes a full Theme Builder by which you can build Header, Footer,
 
 ##🔑 Key Highlights
 –   12 Million+ Downloads 
-–   GSAP Animation Pack
+–   Motion Animation Pack
 –   160 Free & Pro Widgets - More widgets than any competitor at this price tier
 –   40+ top-notch features
 –   Free Theme Builder
@@ -40,28 +40,28 @@ HappyAddons includes a full Theme Builder by which you can build Header, Footer,
 –   Works with any WordPress theme
 –   Expert support available 24/7
 
-## GSAP Animation Pack - Cinematic Motion for Elementor
-With the GSAP Pack, you can create various complex animations natively in Elementor without any coding.
+## Motion Animation Pack - Cinematic Motion for Elementor
+With the Motion Pack, you can create various complex animations natively in Elementor without any coding.
 
 [youtube https://youtu.be/CTdIorOTcSY?si=dUt_5jwHxzHH8XI_]
 
-##🎞️ GSAP Animation Features
+##🎞️ Motion Animation Features
 * **[Global Animation](https://demo-x.happyaddons.com/global-animation/)**: Animate opacity, position, scale, rotation, blur, skew, flip, perspective, and 25+ more properties on any widget — with scroll trigger and scrubbing support
 * **[Marquee](https://demo-x.happyaddons.com/marquee/)**: Add infinite scrolling ticker sections — control direction, speed, and pause on hover
 * **[Image Trail](https://demo-x.happyaddons.com/image-trail/)**: Make images follow the user's cursor in a captivating trail effect
-* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it — powered by GSAP ScrollTrigger
+* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it with smooth scroll-driven motion ScrollTrigger
 * **[Appearing Image Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Reveal images on scroll with cinematic Reveal, Tiles Reveal, and Corner Reveal effects
-* **[Text Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Animate headings letter-by-letter or word-by-word using GSAP SplitText
+* **[Text Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Animate headings letter-by-letter or word-by-word using text splitting
 * **[Horizontal Scroll](https://demo-x.happyaddons.com/horizzontal-scroll/)**: Break the vertical barrier with sideways scroll sections, like the best agency sites
 * **[Happy Mouse Cursor](https://demo-x.happyaddons.com/custom-mouse-cursor-feature-demo/)**: Add custom cursor effects with blur mode and liquid flow features.
 
 [youtube https://youtu.be/4TBcmLl0e9A?si=ozouzUnC9Zq6ymZ2]
 
-##🎞️ GSAP Animation Widgets
+##🎞️ Motion Animation Widgets
 * **[Stacked Card](https://demo-x.happyaddons.com/stacked-card/)**: Layer cards on top of each other and peel them away as users scroll down
 * **[Dropping Elements](https://demo-x.happyaddons.com/dropping-elements/)**: Drop images, icons, and shapes from above with real gravity and bounce physics
 * **[Image Cycle](https://demo-x.happyaddons.com/image-cycle/)**: Display images rotating in a circular orbit with animated headings and entrance effects
-* **[GSAP SVG Draw](https://demo-x.happyaddons.com/gsap-svg-draw/)**: Animate SVG paths to draw themselves stroke-by-stroke on scroll
+* **[SVG Line Draw](https://demo-x.happyaddons.com/gsap-svg-draw/)**: Animate SVG paths to draw themselves stroke-by-stroke on scroll
 * **[SVG Morphing](https://demo-x.happyaddons.com/svg-morphing/)**: Smoothly morph one SVG shape into another using GSAP MorphSVG
 * **[Text Scroll](https://demo-x.happyaddons.com/text-scroll-widget-demo/)**: Horizontally scrolling marquee-style text
 * **[SVG Line Draw](https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/)**: Horizontally scrolling marquee-style text
