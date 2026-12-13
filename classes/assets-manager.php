@@ -246,9 +246,9 @@ class Assets_Manager {
 		// Happy addons PDF JS
 		wp_register_script(
 			'pdf-js',
-			'//cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.7/pdfobject.min.js',
+			HAPPY_ADDONS_ASSETS . 'vendor/pdfobject/pdfobject.min.js',
 			[],
-			HAPPY_ADDONS_VERSION,
+			'2.3.0',
 			false
 		);
 

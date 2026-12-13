@@ -58,16 +58,16 @@ class Admin_Bar {
 
 		wp_enqueue_style(
 			'select2',
-			'//cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css',
+			HAPPY_ADDONS_ASSETS . 'vendor/select2/select2.min.css',
 			null,
-			HAPPY_ADDONS_VERSION
+			'4.1.0-rc.0'
 		);
 
 		wp_enqueue_script(
 			'select2',
-			'//cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js',
+			HAPPY_ADDONS_ASSETS . 'vendor/select2/select2.min.js',
 			['jquery'],
-			HAPPY_ADDONS_VERSION,
+			'4.1.0-rc.0',
 			true
 		);
 
@@ -75,9 +75,9 @@ class Admin_Bar {
 
 		wp_enqueue_script(
 			'alpine',
-			'//unpkg.com/alpinejs',
+			HAPPY_ADDONS_ASSETS . 'vendor/alpinejs/alpine.min.js',
 			[],
-			HAPPY_ADDONS_VERSION,
+			'3.17.6',
 			true
 		);
 
