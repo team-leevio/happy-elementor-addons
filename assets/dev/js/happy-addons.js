@@ -1800,9 +1800,12 @@
 				let lastScrollTop = 0;
 				let typeSplit;
 
-				if ( typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' ) return;
+				if ( typeof HAMotion === 'undefined' || typeof SplitType === 'undefined' ) return;
 
-				gsap.registerPlugin( ScrollTrigger );
+				// Clean up a previous run (editor changes).
+				( this._haTriggers || [] ).forEach( function ( t ) { t.kill(); } );
+				this._haTriggers = [];
+				let triggers = this._haTriggers;
 
 				function runSplit () {
 					if ( elementsToSplit.length <= 0 ) return;
@@ -1846,22 +1849,18 @@
 
 							$( targetElement ).addClass( 'mask-active' );
 
-							let scrollTriggerProps = {
+							let prop = textScrollType === 'horizontal_line_mask' ? 'width' : 'height';
+
+							triggers.push( HAMotion.trigger( {
+								trigger: targetElement,
 								start: textScrollType === 'horizontal_line_mask' ? 'bottom 50%' : 'bottom center',
 								end: 'bottom center',
-								scrub: 3
-							};
-
-							let animationProps = textScrollType === 'horizontal_line_mask' ? { width: '0%' } : { height: '0%' };
-
-							let tl = gsap.timeline( {
-								scrollTrigger: {
-									trigger: targetElement,
-									...scrollTriggerProps
+								scrub: 3,
+								onUpdate: function ( p ) {
+									let eased = HAMotion.easeFn( 'power1.out' )( p );
+									mask.each( function () { this.style[ prop ] = ( 100 - 100 * eased ) + '%'; } );
 								}
-							} );
-
-							tl.to( mask, { ...animationProps, duration: 1 } );
+							} ) );
 
 						} );
 
@@ -1870,37 +1869,42 @@
 						let charsTargetElement = $element.find( '.word .char' );
 						let triggerElement = $element.find( '.ha-split-lines' );
 
-						if ( charsTargetElement.length >= 0 && triggerElement.length >= 0 ) {
-							gsap.to( charsTargetElement, {
-								scrollTrigger: {
-									trigger: triggerElement,
-									start: 'top 40%',
-									end: 'bottom center',
-									scrub: 1,
-								},
-								opacity: 1,
-								duration: 2,
-								stagger: 1,
-							} );
+						if ( charsTargetElement.length > 0 && triggerElement.length > 0 ) {
+							// One timeline: each character fades in over 2 units, starting 1 unit after the previous one.
+							let chars = charsTargetElement.toArray(),
+								total = 2 + ( chars.length - 1 ),
+								ease = HAMotion.easeFn( 'power1.out' );
+
+							triggers.push( HAMotion.trigger( {
+								trigger: triggerElement[ 0 ],
+								start: 'top 40%',
+								end: 'bottom center',
+								scrub: 1,
+								onUpdate: function ( p ) {
+									chars.forEach( function ( ch, i ) {
+										let local = Math.max( 0, Math.min( 1, ( p * total - i ) / 2 ) );
+										ch.style.opacity = ease( local );
+									} );
+								}
+							} ) );
 						}
 
 					} else {
 
 						$element.find( '.line' ).each( function () {
+							let $line = $( this );
 
-							gsap.to( this, {
-								scrollTrigger: {
-									trigger: this,
-									start: 'top 50%',
-									end: 'bottom 50%',
-									onEnter: () => {
-										$( this ).addClass( 'highlight' );
-									},
-									onLeaveBack: () => {
-										$( this ).removeClass( 'highlight' );
-									},
+							triggers.push( HAMotion.trigger( {
+								trigger: this,
+								start: 'top 50%',
+								end: 'bottom 50%',
+								onEnter: () => {
+									$line.addClass( 'highlight' );
 								},
-							} );
+								onLeaveBack: () => {
+									$line.removeClass( 'highlight' );
+								},
+							} ) );
 
 						} );
 					}
@@ -1921,16 +1925,24 @@
 				this.run();
 			},
 
-			bindEvents: function () {
-
-				ScrollTrigger.config( {
-					limitCallbacks: true,
-					ignoreMobileResize: true
-				} );
+			onDestroy: function () {
+				if ( this._drawCleanup ) {
+					this._drawCleanup();
+					this._drawCleanup = null;
+				}
 			},
 
+			onElementChange: debounce( function () {
+				this.run();
+			}, 300 ),
+
 			run: function () {
-				gsap.registerPlugin( ScrollTrigger );
+				if ( typeof HAMotion === 'undefined' ) return;
+
+				if ( this._drawCleanup ) {
+					this._drawCleanup();
+					this._drawCleanup = null;
+				}
 
 				let $scope = this.$element;
 
@@ -1939,38 +1951,24 @@
 				if ( !$scope.hasClass( "ha-svg-animated-yes" ) )
 					return;
 
-				let elemID = haSafeId( $scope.data( "id" ) ),
-					settings = this.getElementSettings(),
+				let settings = this.getElementSettings(),
 					scrollAction = settings.scroll_action,
 					scrollTrigger = null,
 					repeatDelay = parseFloat( settings.repeat_delay ) || 0.5,
-					timeLine = new TimelineMax( {
-						repeat: 0,
-						yoyo: false,
-						repeatDelay: 0.5
-					} );
+					repeat = 0,
+					yoyo = false,
+					cleanups = [];
 
 				if ( 'automatic' === scrollAction ) {
 					scrollTrigger = 'custom' !== settings.animate_trigger ? settings.animate_trigger : settings.animate_offset.size + "%";
-					let animRev = settings.anim_rev ? 'pause play reverse' : 'none';
-
-					// Configure the timeline
-					timeLine.repeat( settings.loop ? -1 : 0 )
-						.yoyo( settings.yoyo )
-						.repeatDelay( settings.loop ? repeatDelay : 0 );
-
-					ScrollTrigger.create( {
-						trigger: '.elementor-element-' + elemID,
-						toggleActions: "play " + animRev,
-						start: "top " + scrollTrigger,
-						animation: timeLine
-					} );
-
+					repeat = settings.loop ? -1 : 0;
+					yoyo = !!settings.yoyo;
+					repeatDelay = settings.loop ? repeatDelay : 0;
 				} else {
-					// Configure timeline for non-automatic cases
-					timeLine.repeat( ( 'hover' === scrollAction && settings.loop ) ? -1 : 0 )
-						.yoyo( ( 'hover' === scrollAction && settings.yoyo ) )
-						.repeatDelay( ( 'hover' === scrollAction && settings.loop ) ? repeatDelay : 0 );
+					let isHoverLoop = ( 'hover' === scrollAction && settings.loop );
+					repeat = isHoverLoop ? -1 : 0;
+					yoyo = ( 'hover' === scrollAction && !!settings.yoyo );
+					repeatDelay = isHoverLoop ? repeatDelay : 0;
 
 					if ( 'viewport' === scrollAction ) {
 						scrollTrigger = settings.animate_offset.size / 100;
@@ -1980,7 +1978,10 @@
 				let fromOrTo = !$scope.hasClass( "ha-svg-animation-rev-yes" ) ? 'from' : 'to',
 					$paths = $scope.find( "path, circle, rect, square, ellipse, polyline, polygon, line" ),
 					lastPathIndex = 0,
-					startOrEndPoint = 'from' === fromOrTo ? settings.animate_start_point.size : settings.animate_end_point.size;
+					startOrEndPoint = ( 'from' === fromOrTo ? settings.animate_start_point.size : settings.animate_end_point.size ) || 0,
+					edge = Math.max( 0, Math.min( 100, parseFloat( startOrEndPoint ) ) ) / 100,
+					ease = HAMotion.easeFn( 'power1.out' ),
+					items = [];
 
 				$paths.each( function ( pathIndex, path ) {
 					let $path = $( path );
@@ -1992,56 +1993,144 @@
 
 					lastPathIndex = pathIndex;
 
-					// Use the timeline's from/to methods
-					if ( fromOrTo === 'from' ) {
-						timeLine.from( $path, 1, {
-							PaSvgDrawer: ( startOrEndPoint || 0 ) + "% 0",
-						}, pathIndex );
-					} else {
-						timeLine.to( $path, 1, {
-							PaSvgDrawer: ( startOrEndPoint || 0 ) + "% 0",
-						}, pathIndex );
-					}
+					let length = 0;
+					try { length = path.getTotalLength(); } catch ( e ) { length = 0; }
+
+					items.push( { el: path, at: pathIndex, length: length } );
 				} );
 
-				if ( 'yes' === settings.svg_fill ) {
-					if ( lastPathIndex == 0 )
-						lastPathIndex = 1;
-
-					timeLine.to( $paths, 1, {
-						fill: settings.svg_color,
-						stroke: settings.svg_stroke
-					}, lastPathIndex );
+				let fill = 'yes' === settings.svg_fill, fillAt = lastPathIndex;
+				if ( fill ) {
+					if ( fillAt == 0 ) fillAt = 1;
+					items.forEach( function ( it ) {
+						it.stroke0 = window.getComputedStyle( it.el ).stroke;
+					} );
 				}
 
-				if ( 'viewport' === scrollAction ) {
-					let controller = new ScrollMagic.Controller(),
-						scene = new ScrollMagic.Scene( {
-							triggerElement: '.elementor-element-' + elemID,
-							triggerHook: scrollTrigger,
-							duration: settings.draw_speed ? settings.draw_speed.size * 1000 : "150%"
-						} );
+				let total = Math.max( 1, ( fill ? fillAt : lastPathIndex ) + 1 );
 
-					scene.setTween( timeLine ).addTo( controller );
+				// Visible part of the stroke, as a fraction of its length: from the start to "hi".
+				function draw ( el, length, hi ) {
+					if ( !length ) return;
+					let visible = length * hi;
+					el.style.strokeDashoffset = visible > 0 ? '0' : '0.001';
+					el.style.strokeDasharray = hi >= 0.9995 ? 'none' : ( visible > 0 ? visible + 'px,' + ( length - visible + 0.1 ) + 'px' : '0px,999999px' );
+				}
+
+				// Draws the whole timeline at time t (0..total, in "path units").
+				function render ( t ) {
+					items.forEach( function ( it ) {
+						let p = ease( Math.max( 0, Math.min( 1, t - it.at ) ) ),
+							hi = 'from' === fromOrTo ? edge + ( 1 - edge ) * p : 1 + ( edge - 1 ) * p;
+						draw( it.el, it.length, hi );
+
+						if ( fill ) {
+							let q = ease( Math.max( 0, Math.min( 1, t - fillAt ) ) ) * 100;
+							it.el.style.fill = 'color-mix(in srgb, ' + settings.svg_color + ' ' + q + '%, transparent)';
+							if ( settings.svg_stroke ) {
+								it.el.style.stroke = 'color-mix(in srgb, ' + settings.svg_stroke + ' ' + q + '%, ' + it.stroke0 + ')';
+							}
+						}
+					} );
+				}
+
+				// Minimal timeline: play / pause / reverse, repeat, yoyo and repeat delay.
+				let tl = {
+					t: 0, dir: 1, playing: false, wait: 0, raf: 0, last: 0,
+					scale: settings.frames ? total / parseFloat( settings.frames ) : 1,
+					tick: function ( now ) {
+						let dt = Math.min( ( now - tl.last ) / 1000, 0.1 );
+						tl.last = now;
+
+						if ( tl.wait > 0 ) {
+							tl.wait -= dt;
+						} else {
+							tl.t += dt * tl.dir * tl.scale;
+
+							if ( tl.dir > 0 && tl.t >= total ) {
+								tl.t = total;
+								if ( 0 !== repeat ) {
+									if ( yoyo ) { tl.dir = -1; } else { tl.t = 0; }
+									tl.wait = repeatDelay;
+								} else {
+									tl.playing = false;
+								}
+							} else if ( tl.dir < 0 && tl.t <= 0 ) {
+								tl.t = 0;
+								if ( 0 !== repeat && yoyo ) {
+									tl.dir = 1;
+									tl.wait = repeatDelay;
+								} else {
+									tl.playing = false;
+								}
+							}
+							render( tl.t );
+						}
+
+						tl.raf = tl.playing ? requestAnimationFrame( tl.tick ) : 0;
+					},
+					start: function () {
+						if ( tl.playing ) return;
+						tl.playing = true;
+						tl.last = performance.now();
+						tl.raf = requestAnimationFrame( tl.tick );
+					},
+					play: function () { tl.dir = 1; if ( tl.t >= total && 0 === repeat ) tl.t = 0; tl.start(); },
+					reverse: function () { tl.dir = -1; tl.start(); },
+					pause: function () { tl.playing = false; if ( tl.raf ) cancelAnimationFrame( tl.raf ); tl.raf = 0; },
+					progress: function ( p ) { tl.t = Math.max( 0, Math.min( 1, p ) ) * total; render( tl.t ); }
+				};
+
+				render( 0 );
+				cleanups.push( function () { tl.pause(); } );
+
+				if ( 'automatic' === scrollAction ) {
+					let animRev = !!settings.anim_rev;
+
+					let trig = HAMotion.trigger( {
+						trigger: $scope[ 0 ],
+						start: "top " + scrollTrigger,
+						end: 'bottom top',
+						onEnter: function () { tl.play(); },
+						onLeave: function () { if ( animRev ) tl.pause(); },
+						onEnterBack: function () { if ( animRev ) tl.play(); },
+						onLeaveBack: function () { if ( animRev ) tl.reverse(); }
+					} );
+					cleanups.push( function () { trig.kill(); } );
+
+				} else if ( 'viewport' === scrollAction ) {
+					let hook = scrollTrigger,
+						duration = settings.draw_speed ? settings.draw_speed.size * 1000 : null;
+
+					let trig = HAMotion.trigger( {
+						trigger: $scope[ 0 ],
+						start: function ( el ) {
+							return el.getBoundingClientRect().top + ( window.pageYOffset || 0 ) - hook * window.innerHeight;
+						},
+						end: function ( el ) {
+							let top = el.getBoundingClientRect().top + ( window.pageYOffset || 0 ) - hook * window.innerHeight;
+							return top + ( duration || 1.5 * window.innerHeight );
+						},
+						scrub: true,
+						onUpdate: function ( p ) { tl.progress( p ); }
+					} );
+					cleanups.push( function () { trig.kill(); } );
+
+				} else if ( 'hover' === scrollAction ) {
+					let $svg = $scope.find( "svg" ),
+						over = function () { tl.play(); },
+						leave = function () { tl.pause(); };
+
+					$svg.on( 'mouseenter.haSvgDraw', over ).on( 'mouseleave.haSvgDraw', leave );
+					cleanups.push( function () { $svg.off( '.haSvgDraw' ); } );
+
 				} else {
-
-					if ( settings.frames ) {
-						timeLine.duration(settings.frames);
-						timeLine.repeatDelay(repeatDelay);
-					}
-
-					if ( 'hover' === scrollAction ) {
-						timeLine.pause();
-
-						$scope.find( "svg" ).hover(
-							function () {
-								timeLine.play();
-							},
-							function () {
-								timeLine.pause();
-							} );
-					}
+					tl.play();
 				}
+
+				this._drawCleanup = function () {
+					cleanups.forEach( function ( fn ) { fn(); } );
+				};
 			}
 
 		} );
@@ -2161,11 +2250,11 @@
 				let $scope = this.$element;
 				let self = this;
 
-				if ( typeof gsap === 'undefined' ) {
-					return;
-				}
+				if ( typeof HAMotion === 'undefined' ) {
+return;
+}
 
-				let $wrapper = $scope.find( '.ha-ic-wrapper' );
+let $wrapper = $scope.find( '.ha-ic-wrapper' );
 				let $group = $scope.find( '.ha-ic-group' );
 				let $container = $scope.find( '.ha-ic-container' );
 				let $headings = $scope.find( '.ha-ic-headings' );
@@ -2181,23 +2270,24 @@
 					self._icMm = null;
 				}
 			self._icClearPlayOnAppear();
-			gsap.killTweensOf( $cards.get() );
-			gsap.killTweensOf( $group.get() );
-			gsap.killTweensOf( $container.get() );
-			gsap.killTweensOf( $headings.get() );
+if ( self._icSeq ) {
+self._icSeq.kill();
+self._icSeq = null;
+}
+
 
 			// A timeline killed mid-entrance leaves its inline styles behind
 			// (oversized scale, offset, opacity) which the loading class cannot
 			// override — reset them synchronously so that state is never painted
 			$wrapper.addClass( 'ha-ic--loading' );
-			gsap.set( $cards.get(), { clearProps: 'all' } );
-			gsap.set( $group.get(), { clearProps: 'all' } );
-			if ( $container.length ) {
-				gsap.set( $container.get(), { clearProps: 'all' } );
-			}
-			gsap.set( $headings.get(), { clearProps: 'all' } );
+			HAMotion.clearProps( $cards.get() );
+HAMotion.clearProps( $group.get() );
+if ( $container.length ) {
+HAMotion.clearProps( $container.get() );
+}
+HAMotion.clearProps( $headings.get() );
 
-			// Invalidate any pending async init from an earlier run() call,
+// Invalidate any pending async init from an earlier run() call,
 			// otherwise overlapping runs build two live timelines at once
 			self._icRunToken = ( self._icRunToken || 0 ) + 1;
 			let runToken = self._icRunToken;
@@ -2335,30 +2425,47 @@
 
 				// Variation-3 group rotates container, others rotate group
 				let breakPoint = '53em';
-				let mm = gsap.matchMedia();
-				self._icMm = mm;
 				self._icRotationTweens = [];
 
-				mm.add(
-					{
-						isDesktop: '(min-width: ' + breakPoint + ')',
-						isMobile: '(max-width: ' + breakPoint + ')',
-					},
-					function ( context ) {
-					let isDesktop = context.conditions.isDesktop;
-					let image = $scope.find( '.ha-ic-card__img' ).get( 0 );
-					let sliceAngle = ( 2 * Math.PI ) / count;
+// Rebuild when the viewport crosses the breakpoint (replaces the old matchMedia context).
+let mql = window.matchMedia( '(min-width: ' + breakPoint + ')' ),
+	lastMatch = mql.matches,
+	onMediaChange = function () {
+		if ( mql.matches === lastMatch ) { return; }
+		lastMatch = mql.matches;
+		self.run();
+	},
+	cycleCleanup = null;
 
-						// Ensure previous tweens cleared inside context
-						gsap.set( cardEls, { clearProps: 'all' } );
-						gsap.set( $group.get(0), { clearProps: 'all' } );
-						if ( $container.length ) {
-							gsap.set( $container.get(0), { clearProps: 'all' } );
-						}
-						gsap.set( $headings.get(), { clearProps: 'all' } );
+if ( mql.addEventListener ) { mql.addEventListener( 'change', onMediaChange ); } else { mql.addListener( onMediaChange ); }
+
+self._icMm = {
+	revert: function () {
+		if ( mql.removeEventListener ) { mql.removeEventListener( 'change', onMediaChange ); } else { mql.removeListener( onMediaChange ); }
+		if ( cycleCleanup ) { cycleCleanup(); cycleCleanup = null; }
+	}
+};
+
+cycleCleanup = ( function () {
+let image = $scope.find( '.ha-ic-card__img' ).get( 0 );
+let sliceAngle = ( 2 * Math.PI ) / count;
+
+HAMotion.clearProps( cardEls );
+HAMotion.clearProps( $group.get(0) );
+if ( $container.length ) {
+HAMotion.clearProps( $container.get(0) );
+}
+HAMotion.clearProps( $headings.get() );
+
 
 					let entranceEnd = 0;
 					let tl;
+
+// A random card flips (a free-standing tween that stops with the sequence).
+let flipRandomCard = function () {
+	let handle = HAMotion.tweenTo( cardEls[ Math.floor( Math.random() * count ) ], { rotateY: '+=180' } );
+	if ( tl ) { tl._children.push( handle ); }
+};
 
 					if ( mode === 'variation-1' ) {
 						let radius1 = radius1Base + ( image ? image.clientHeight / 2 : 60 );
@@ -2392,8 +2499,9 @@
 							entranceFrom.rotateX = -180 * rotationDir;
 						}
 
-						tl = gsap.timeline();
-						tl.from( cardEls, entranceFrom )
+						tl = HAMotion.seq();
+self._icSeq = tl;
+tl.from( cardEls, entranceFrom )
 								.set( cardEls, {
 									transformOrigin: 'center ' + ( radius1 + ( image ? image.clientHeight / 2 : 60 ) ) + 'px',
 								} )
@@ -2453,13 +2561,11 @@
 							repeat: -1,
 							duration: flipInterval,
 							onRepeat: function () {
-								gsap.to( cardEls[ Math.floor( Math.random() * count ) ], {
-									rotateY: '+=180',
-								} );
+								flipRandomCard();
 							},
 						} );
 
-						let rotationTween = gsap.to( $group.get( 0 ), {
+						let rotationTween = HAMotion.tweenTo( $group.get( 0 ), {
 							rotation: 360 * rotationDir,
 							duration: groupDuration,
 							repeat: -1,
@@ -2468,10 +2574,11 @@
 						tl.add( rotationTween, '<-=' + flipInterval );
 						self._icRotationTweens.push( rotationTween );
 					} else if ( mode === 'variation-2' ) {
-							tl = gsap.timeline();
-							tl.from( cardEls, {
-								x: function ( index ) {
-									let w = image ? image.clientWidth : 80;
+							tl = HAMotion.seq();
+self._icSeq = tl;
+tl.from( cardEls, {
+x: function ( index ) {
+let w = image ? image.clientWidth : 80;
 									return index % 2 ? -window.innerWidth / 2 - w * 4 : window.innerWidth / 2 + w * 4;
 								},
 							rotation: function ( index ) {
@@ -2529,13 +2636,11 @@
 							repeat: -1,
 							duration: flipInterval,
 							onRepeat: function () {
-								gsap.to( cardEls[ Math.floor( Math.random() * count ) ], {
-									rotateY: '+=180',
-								} );
+								flipRandomCard();
 							},
 						} );
 
-						let rotationTween = gsap.to( $group.get( 0 ), {
+						let rotationTween = HAMotion.tweenTo( $group.get( 0 ), {
 							rotation: 360 * rotationDir,
 							duration: groupDuration,
 							repeat: -1,
@@ -2545,20 +2650,20 @@
 						self._icRotationTweens.push( rotationTween );
 						} else {
 							// variation-3
-						gsap.set( cardEls, {
-							x: function ( index ) {
-								return Math.round( radius * Math.cos( sliceAngle * index - Math.PI / 4 ) );
-							},
-							y: function ( index ) {
-								return Math.round( radius * Math.sin( sliceAngle * index - Math.PI / 4 ) );
-							},
-							rotation: function ( index ) {
-								return ( index + 1 ) * ( 360 / count );
-							},
-						} );
-
-							tl = gsap.timeline();
-							tl.set( cardEls, {
+						tl = HAMotion.seq();
+self._icSeq = tl;
+tl.set( cardEls, {
+x: function ( index ) {
+return Math.round( radius * Math.cos( sliceAngle * index - Math.PI / 4 ) );
+},
+y: function ( index ) {
+return Math.round( radius * Math.sin( sliceAngle * index - Math.PI / 4 ) );
+},
+rotation: function ( index ) {
+return ( index + 1 ) * ( 360 / count );
+},
+}, 0 );
+tl.set( cardEls, {
 								opacity: 0,
 								scale: 0,
 								x: 0,
@@ -2605,14 +2710,12 @@
 								repeat: -1,
 								duration: flipInterval,
 								onRepeat: function () {
-									gsap.to( cardEls[ Math.floor( Math.random() * count ) ], {
-										rotateY: '+=180',
-									} );
+									flipRandomCard();
 								}
 							} );
 
 					let containerTarget = $container.length ? $container.get( 0 ) : $group.get( 0 );
-					let rotationTween = gsap.to( containerTarget, {
+					let rotationTween = HAMotion.tweenTo( containerTarget, {
 						rotation: 1 === rotationDir ? '+=360' : '-=360',
 						duration: groupDuration,
 						ease: 'none',
@@ -2631,19 +2734,19 @@
 						self._icObservePlayOnAppear( $wrapper[ 0 ] );
 					} else {
 						if ( self._icHasEntered && ! self._icReplayEntrance && entranceEnd > 0 ) {
-							tl.time( entranceEnd + 0.001 );
+							tl.seek( entranceEnd + 0.001 );
 						}
 						self._icHasEntered = true;
 					}
 					self._icReplayEntrance = false;
 
 					return function () {
-							if ( tl ) {
-								tl.kill();
-							}
-						};
-					}
-				);
+if ( tl ) {
+tl.kill();
+}
+};
+}() );
+
 
 				// Pause the rotation while the mouse is over an image, resume on mouse out
 				$wrapper.off( '.icRotationPause' );

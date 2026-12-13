@@ -54,7 +54,7 @@ class Appearing_Image_Animation {
         wp_register_script(
             'happy-appearing-image-animation',
             HAPPY_ADDONS_ASSETS . 'js/appearing-image-animation' . $suffix . 'js',
-            ['jquery', 'happy-elementor-addons'],
+            ['jquery', 'happy-elementor-addons', 'ha-motion'],
             HAPPY_ADDONS_VERSION,
             true
         );
@@ -73,8 +73,7 @@ class Appearing_Image_Animation {
 
     // Enqueue Preview Scripts
     public function enqueue_preview_scripts() {
-        wp_enqueue_script( 'gsap' );
-        wp_enqueue_script( 'scroll-trigger' );
+        wp_enqueue_script( 'ha-motion' );
         wp_enqueue_script( 'happy-appearing-image-animation' );
 
         wp_enqueue_style( 'happy-appearing-image-animation' );
@@ -136,19 +135,7 @@ class Appearing_Image_Animation {
                             ]
                         ],
                         [
-                            'name'       => 'gsap',
-                            'conditions' => [
-                                'terms' => [
-                                    [
-                                        'name'     => 'ha_aia_switcher',
-                                        'operator' => '===',
-                                        'value'    => 'yes'
-                                    ]
-                                ]
-                            ]
-                        ],
-                        [
-                            'name'       => 'scroll-trigger',
+                            'name'       => 'ha-motion',
                             'conditions' => [
                                 'terms' => [
                                     [

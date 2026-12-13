@@ -1649,7 +1649,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['gsap','scroll-trigger','split-type'],
+					'js' => ['ha-motion','split-type'],
 				],
 				'is_gsap' => true,
 			],
@@ -1663,7 +1663,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['tweenmax','scroll-trigger','gsap','scroll-magic','motionpath'],
+					'js' => ['ha-motion'],
 				],
 				'is_gsap' => true,
 			],
@@ -1690,7 +1690,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['gsap','imagesloaded'],
+					'js' => ['ha-motion','imagesloaded'],
 				],
 				'is_gsap' => true,
 			],

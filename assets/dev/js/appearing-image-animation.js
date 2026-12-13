@@ -3,14 +3,7 @@
 
 	$(w).on("elementor/frontend/init", function () {
 
-		if (typeof gsap === "undefined") return;
-
-		if (typeof ScrollTrigger === "undefined") {
-			console.warn("ScrollTrigger not loaded");
-			return;
-		}
-
-		gsap.registerPlugin(ScrollTrigger);
+		if (typeof HAMotion === "undefined") return;
 
 		const HappyAIA = elementorModules.frontend.handlers.Base.extend({
 
@@ -47,14 +40,14 @@
 				var image = this.$element.find("img")[0];
 
 				if (container) {
-					gsap.set(container, { clearProps: "clipPath,overflow,transition" });
+					container.style.clipPath = ""; container.style.overflow = ""; container.style.transition = ""; container.style.transform = "";
 				}
 
 				if (image) {
-					gsap.set(image, { clearProps: "all", opacity: 1 });
+					image.removeAttribute("style"); image.style.opacity = 1;
 					var wrap = image.parentElement;
 					if (wrap) {
-						gsap.set(wrap, { clearProps: "transition,paddingBottom" });
+						wrap.style.transition = ""; wrap.style.paddingBottom = ""; wrap.style.transform = "";
 					}
 				}
 			},
@@ -64,7 +57,7 @@
 			if (settings.ha_aia_switcher !== "yes") return;
 
 			if ('mobile' === elementorFrontend.getCurrentDeviceMode() && settings.ha_aia_enable_on_mobile !== 'yes') {
-				gsap.set(this.$element[0], { autoAlpha: 1 });
+				HAMotion.set(this.$element[0], { autoAlpha: 1 });
 				return;
 			}
 
@@ -226,28 +219,26 @@
 			applyStretchAnimation: function (container, image, config) {
 				var wrap = image.parentElement;
 
-				gsap.set(container, { autoAlpha: 1 });
-				wrap.style.transition = "none";
-				wrap.style.paddingBottom = "395px";
+				HAMotion.set(container, { autoAlpha: 1 });
+wrap.style.transition = "none";
+wrap.style.paddingBottom = "395px";
 
-				var tl = gsap.timeline({
-					scrollTrigger: {
-						trigger: wrap,
-						start: "top top",
-						pin: true,
-						scrub: 1,
-						pinSpacing: false,
-						end: "bottom bottom+=100"
-					}
-				});
+// The image grows to the full width while the wrapper stays pinned at the top.
+var tl = HAMotion.timeline();
+tl.to(image, { width: "100%", borderRadius: "0px", duration: 1, ease: "none" });
+tl.progress(0);
 
-				tl.to(image, {
-					width: "100%",
-					borderRadius: "0px"
-				});
+var st = HAMotion.trigger({
+trigger: wrap,
+start: "top top",
+end: "bottom bottom+=100",
+pin: wrap,
+scrub: 1,
+onUpdate: function (p) { tl.progress(p); }
+});
 
-				this.timelines.push(tl);
-				if (tl.scrollTrigger) this.scrollTriggers.push(tl.scrollTrigger);
+this.timelines.push(tl);
+this.scrollTriggers.push(st);
 			},
 
 			applyAnimation: function (container, image, config) {
@@ -255,26 +246,17 @@
 				if (config.mode === "stretch") {
 					if (!elementorFrontend.isEditMode()) {
 						this.applyStretchAnimation(container, image, config);
-						setTimeout(() => {
-							if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
-						}, 50);
-					} else {
-						gsap.set(container, { autoAlpha: 1 });
-					}
-					return;
-				}
+						setTimeout(() => HAMotion.refresh(), 50);
+} else {
+HAMotion.set(container, { autoAlpha: 1 });
+}
+return;
+}
 
-				const tl = gsap.timeline({
-					delay: config.delay,
-					scrollTrigger: {
-						trigger: container,
-						start: config.trigger,
-						toggleActions: "play none none none"
-					}
-				});
+const tl = HAMotion.timeline({ delay: config.delay });
 
-				this.timelines.push(tl);
-				if (tl.scrollTrigger) this.scrollTriggers.push(tl.scrollTrigger);
+this.timelines.push(tl);
+
 
 				tl.set(container, { autoAlpha: 1 }, 0);
 
@@ -284,9 +266,9 @@
 
 						if (elementorFrontend.isEditMode()) {
 							// Editor safe fallback like reveal
-							gsap.set(container, { clipPath: "inset(0 0 0 0)" });
-							gsap.fromTo(image,
-								{ scale: 1.2 },
+							HAMotion.set(container, { clipPath: "inset(0 0 0 0)" });
+HAMotion.fromTo(image,
+{ scale: 1.2 },
 								{ scale: 1, duration: config.duration, delay: config.delay, ease: "power2.out" }
 							);
 						}
@@ -308,9 +290,9 @@
 
 						if (elementorFrontend.isEditMode()) {
 							// Editor safe fallback like reveal
-							gsap.set(container, { clipPath: "inset(0 0 0 0)" });
-							gsap.fromTo(image,
-								{ scale: 1.15 },
+							HAMotion.set(container, { clipPath: "inset(0 0 0 0)" });
+HAMotion.fromTo(image,
+{ scale: 1.15 },
 								{ scale: 1, duration: config.duration, delay: config.delay, ease: "power2.out" }
 							);
 						}
@@ -356,10 +338,23 @@
 						break;
 				}
 
-				setTimeout(() => {
-					if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
-				}, 50);
-			}
+				// Render the first frame now, then play once when the trigger point is reached.
+tl.progress(0);
+
+let played = false;
+this.scrollTriggers.push(HAMotion.trigger({
+trigger: container,
+start: config.trigger,
+onEnter: () => {
+if (played) return;
+played = true;
+tl.play();
+}
+}));
+
+setTimeout(() => HAMotion.refresh(), 50);
+}
+
 
 		});
 

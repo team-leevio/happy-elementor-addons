@@ -261,7 +261,7 @@ class Atomic_Manager {
 			wp_register_script(
 				self::SCRIPT_HANDLE,
 				HAPPY_ADDONS_ASSETS . 'js/happy-addons-atomic' . $suffix . 'js',
-				[ 'gsap', 'scroll-trigger', 'split-text', 'imagesloaded' ],
+				[ 'ha-motion', 'split-type', 'imagesloaded' ],
 				HAPPY_ADDONS_VERSION,
 				true
 			);
@@ -296,7 +296,7 @@ class Atomic_Manager {
 		}
 
 		if ( ! wp_script_is( 'mouse-follower', 'registered' ) ) {
-			wp_register_script( 'mouse-follower', HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js', [ 'gsap', 'dom-purify' ], HAPPY_ADDONS_VERSION, true );
+			wp_register_script( 'mouse-follower', HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js', [ 'dom-purify' ], HAPPY_ADDONS_VERSION, true );
 		}
 
 		if ( ! wp_style_is( 'mouse-follower', 'registered' ) ) {

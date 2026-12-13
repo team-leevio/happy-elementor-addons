@@ -36,7 +36,7 @@
 		var img = this.img;
 		var config = this.config;
 
-		if (reducedMotion() || (isMobile() && !config.enable_on_mobile) || typeof ScrollTrigger === 'undefined') {
+		if (reducedMotion() || (isMobile() && !config.enable_on_mobile) || typeof HAMotion === 'undefined') {
 			img.style.visibility = 'visible';
 			return;
 		}
@@ -49,7 +49,7 @@
 		img.style.visibility = 'visible';
 		this.wrap = wrap;
 
-		gsap.set(wrap, {autoAlpha: 0});
+		HAMotion.set(wrap, {autoAlpha: 0});
 
 		if ('stretch' === config.mode) {
 			this.stretch();
@@ -58,23 +58,23 @@
 		}
 
 		setTimeout(function () {
-			ScrollTrigger.refresh();
-		}, 50);
+HAMotion.refresh();
+}, 50);
 	};
 
-	AppearingImage.prototype.track = function (tl) {
-		this.timelines.push(tl);
+	AppearingImage.prototype.track = function (tl, trigger) {
+this.timelines.push(tl);
 
-		if (tl.scrollTrigger) {
-			this.triggers.push(tl.scrollTrigger);
-		}
-	};
+if (trigger) {
+this.triggers.push(trigger);
+}
+};
 
 	AppearingImage.prototype.stretch = function () {
 		var wrap = this.wrap;
 		var img = this.img;
 
-		gsap.set(wrap, {autoAlpha: 1});
+		HAMotion.set(wrap, {autoAlpha: 1});
 
 		if (isEditor()) {
 			return;
@@ -83,19 +83,19 @@
 		wrap.style.transition = 'none';
 		wrap.style.paddingBottom = '395px';
 
-		var tl = gsap.timeline({
-			scrollTrigger: {
-				trigger: wrap,
-				start: 'top top',
-				pin: true,
-				scrub: 1,
-				pinSpacing: false,
-				end: 'bottom bottom+=100'
-			}
-		});
+		var tl = HAMotion.timeline();
 
-		tl.to(img, {width: '100%', borderRadius: '0px'});
-		this.track(tl);
+tl.to(img, {width: '100%', borderRadius: '0px', duration: 1, ease: 'none'});
+tl.progress(0);
+
+this.track(tl, HAMotion.trigger({
+trigger: wrap,
+start: 'top top',
+end: 'bottom bottom+=100',
+pin: wrap,
+scrub: 1,
+onUpdate: function (p) { tl.progress(p); }
+}));
 	};
 
 	AppearingImage.prototype.animate = function () {
@@ -104,17 +104,9 @@
 		var config = this.config;
 		var duration = num(config.animation_duration, 1.2);
 		var easing = config.easing_function || 'power4.inOut';
-		var tl = gsap.timeline({
-			delay: num(config.delay, 0),
-			scrollTrigger: {
-				trigger: wrap,
-				start: triggerStart(config),
-				toggleActions: 'play none none none'
-			}
-		});
+		var tl = HAMotion.timeline({delay: num(config.delay, 0)});
 
-		this.track(tl);
-		tl.set(wrap, {autoAlpha: 1}, 0);
+tl.set(wrap, {autoAlpha: 1}, 0);
 
 		switch (config.mode) {
 			case 'corner-reveal':
@@ -134,10 +126,28 @@
 				break;
 
 			default:
-				tl.from(wrap, {clipPath: AppearingImage.CLIP[config.rs_direction] || AppearingImage.CLIP.left, duration: duration, ease: easing}, 0);
-				tl.fromTo(img, {scale: 1.2}, {scale: 1, duration: duration, ease: 'power2.out'}, 0);
-		}
-	};
+tl.from(wrap, {clipPath: AppearingImage.CLIP[config.rs_direction] || AppearingImage.CLIP.left, duration: duration, ease: easing}, 0);
+tl.fromTo(img, {scale: 1.2}, {scale: 1, duration: duration, ease: 'power2.out'}, 0);
+}
+
+// Render the first frame now, then play once when the trigger point is reached.
+tl.progress(0);
+
+var played = false;
+
+this.track(tl, HAMotion.trigger({
+trigger: wrap,
+start: triggerStart(config),
+onEnter: function () {
+if (played) {
+return;
+}
+
+played = true;
+tl.play();
+}
+}));
+};
 
 	AppearingImage.prototype.tiles = function (tl, duration, easing) {
 		var wrap = this.wrap;
@@ -221,7 +231,7 @@
 		var img = this.img;
 		var wrap = this.wrap;
 
-		gsap.set(img, {clearProps: 'all'});
+		img.removeAttribute('style');
 
 		if (wrap && wrap.parentNode) {
 			wrap.parentNode.insertBefore(img, wrap);

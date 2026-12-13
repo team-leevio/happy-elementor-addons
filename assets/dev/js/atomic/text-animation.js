@@ -16,8 +16,8 @@
 		var el = this.el;
 		var config = this.config;
 
-		if (reducedMotion() || (isMobile() && !config.enable_on_mobile) || typeof ScrollTrigger === 'undefined') {
-			el.style.visibility = 'visible';
+		if (reducedMotion() || (isMobile() && !config.enable_on_mobile) || typeof HAMotion === 'undefined') {
+el.style.visibility = 'visible';
 			return;
 		}
 
@@ -57,7 +57,7 @@
 		var easing = config.easing_function || 'power2.out';
 		var from = config.stagger_from || 'random';
 		var targets;
-		var tl = gsap.timeline({paused: true});
+		var tl = HAMotion.timeline();
 
 		switch (mode) {
 			case 'chars':
@@ -73,7 +73,7 @@
 
 			case 'text_flip':
 				targets = this.splitLines(el, false);
-				gsap.set(el, {perspective: 400});
+				HAMotion.set(el, {perspective: 400});
 
 				var flip = {
 					duration: duration,
@@ -106,27 +106,27 @@
 
 			case 'smoky_reveal':
 				targets = this.split(el, 'letter');
-				gsap.set(targets, {y: num(config.smoky_y_offset, 80), scale: num(config.smoky_scale, 2.5), filter: 'blur(' + num(config.smoky_blur, 15) + 'px)', opacity: 0});
+				HAMotion.set(targets, {y: num(config.smoky_y_offset, 80), scale: num(config.smoky_scale, 2.5), filter: 'blur(' + num(config.smoky_blur, 15) + 'px)', opacity: 0});
 				tl.to(targets, {y: 0, scale: 1, filter: 'blur(0px)', opacity: 1, duration: duration, ease: easing, stagger: {each: stagger, from: from}});
 				break;
 
 			case 'alt_reveal':
 				targets = this.split(el, 'letter');
 				targets.forEach(function (letter, i) {
-					gsap.set(letter, {y: i % 2 === 0 ? num(config.alt_even_reveal_y_offset, -60) : num(config.alt_odd_reveal_y_offset, 60), opacity: 0});
+					HAMotion.set(letter, {y: i % 2 === 0 ? num(config.alt_even_reveal_y_offset, -60) : num(config.alt_odd_reveal_y_offset, 60), opacity: 0});
 				});
 				tl.to(targets, {y: 0, opacity: 1, duration: duration, ease: easing, stagger: stagger});
 				break;
 
 			case 'popup_reveal':
 				targets = this.split(el, 'letter');
-				gsap.set(targets, {y: num(config.popup_y_offset, 50), rotation: num(config.popup_rotation_deg, 40), scale: 0, opacity: 0, transformOrigin: '50% 50%'});
+				HAMotion.set(targets, {y: num(config.popup_y_offset, 50), rotation: num(config.popup_rotation_deg, 40), scale: 0, opacity: 0, transformOrigin: '50% 50%'});
 				tl.to(targets, {y: 0, rotation: 0, scale: 1, opacity: 1, duration: duration, ease: 'back.out(1.7)', stagger: {each: stagger, from: from}});
 				break;
 
 			case 'mixing_reveal':
 				targets = this.splitWords(el, 'ha-word word');
-				gsap.set(targets, {opacity: 0, scale: 0, filter: 'blur(' + num(config.mixing_blur, 4) + 'px)'});
+				HAMotion.set(targets, {opacity: 0, scale: 0, filter: 'blur(' + num(config.mixing_blur, 4) + 'px)'});
 				tl.to(targets, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: duration, ease: easing, stagger: {each: stagger, from: from}});
 				break;
 
@@ -142,29 +142,39 @@
 		var config = this.config;
 		var el = this.el;
 
-		if ('playwithscroll' === config.trigger_mode) {
-			this.triggers.push(ScrollTrigger.create({trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1, animation: tl}));
-			return;
-		}
+		// Render the first frame now, so the text starts in its hidden state.
+tl.progress(0);
 
-		this.triggers.push(ScrollTrigger.create({
-			trigger: el,
-			start: triggerStart(config),
-			onEnter: function () {
-				gsap.delayedCall(num(config.delay, 0.15), function () {
-					tl.play();
-				});
-			}
-		}));
+if ('playwithscroll' === config.trigger_mode) {
+this.triggers.push(HAMotion.trigger({trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1, onUpdate: function (p) { tl.progress(p); }}));
+return;
+}
+
+var played = false;
+
+this.triggers.push(HAMotion.trigger({
+trigger: el,
+start: triggerStart(config),
+onEnter: function () {
+if (played) {
+return;
+}
+
+played = true;
+HAMotion.delayedCall(num(config.delay, 0.15), function () {
+tl.play();
+});
+}
+}));
 	};
 
 	TextAnimation.prototype.invert = function () {
 		var el = this.el;
 		var config = this.config;
 
-		if (typeof SplitText === 'undefined') {
-			return;
-		}
+		if (typeof SplitType === 'undefined') {
+return;
+}
 
 		var rgb = (w.getComputedStyle(el).color.match(/(\d+)/g) || [0, 0, 0]).map(Number);
 		var r = rgb[0] / 255;
@@ -180,24 +190,24 @@
 		el.style.setProperty('--text-color', hue.toFixed(1) + ', ' + sat.toFixed(1) + '%, ' + light.toFixed(1) + '%');
 		el.style.setProperty('--ha-opacity', String(num(config.invert_opacity, 0.45)));
 
-		this.splitText = new SplitText(el, {type: 'lines', linesClass: 'invert-line'});
+		this.splitText = new SplitType(el, {types: 'lines', lineClass: 'invert-line', tagName: 'div'});
 
 		var start = triggerStart(config);
 		var self = this;
 
 		this.splitText.lines.forEach(function (line) {
-			var tween = gsap.to(line, {
-				backgroundPositionX: '-100%',
-				ease: 'none',
-				scrollTrigger: {trigger: line, scrub: 1, start: start, end: 'bottom center'}
-			});
+var startX = parseFloat(w.getComputedStyle(line).backgroundPositionX) || 0;
 
-			self.timelines.push(tween);
-
-			if (tween.scrollTrigger) {
-				self.triggers.push(tween.scrollTrigger);
-			}
-		});
+self.triggers.push(HAMotion.trigger({
+trigger: line,
+scrub: 1,
+start: start,
+end: 'bottom center',
+onUpdate: function (p) {
+line.style.backgroundPositionX = (startX + (-100 - startX) * p) + '%';
+}
+}));
+});
 	};
 
 	// Split the text of a node into per-character spans, keeping highlight spans.
@@ -360,6 +370,6 @@
 			el.classList.remove(this.modeClass);
 		}
 
-		gsap.set(el, {clearProps: 'perspective'});
+		el.style.perspective = '';
 		el.style.visibility = 'visible';
 	};
