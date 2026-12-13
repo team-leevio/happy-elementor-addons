@@ -433,9 +433,8 @@ class Insights {
 
         $policy_url = 'https://appsero.com/privacy-policy/';
 
-        $notice .= ' (<a class="' . $this->client->slug . '-insights-data-we-collect" href="#">' . $this->client->__trans( 'what we collect' ) . '</a>)';
-        $notice .= '<p class="description" style="display:none;">' . implode( ', ', $this->data_we_collect() ) . '. ';
-        $notice .= 'We are using Appsero to collect your data. <a href="' . $policy_url . '" target="_blank">Learn more</a> about how Appsero collects and handle your data.</p>';
+        $notice .= '<p class="description">' . esc_html( $this->client->__trans( 'If you allow it, the following is sent to Appsero and to us:' ) ) . ' ' . esc_html( implode( ', ', $this->data_we_collect() ) ) . '. ';
+        $notice .= 'We are using Appsero to collect your data. <a href="' . esc_url( $policy_url ) . '" target="_blank" rel="noopener">Learn more</a> about how Appsero collects and handle your data.</p>';
 
         echo '<div class="updated"><p>';
         echo wp_kses_post( $notice );
@@ -443,12 +442,6 @@ class Insights {
         echo '&nbsp;<a href="' . esc_url( $optin_url ) . '" class="button-primary button-large">' . esc_html( $this->client->__trans( 'Allow' ) ) . '</a>';
         echo '&nbsp;<a href="' . esc_url( $optout_url ) . '" class="button-secondary button-large">' . esc_html( $this->client->__trans( 'No thanks' ) ) . '</a>';
         echo '</p></div>';
-
-        echo "<script type='text/javascript'>jQuery('." . esc_js( $this->client->slug ) . "-insights-data-we-collect').on('click', function(e) {
-                e.preventDefault();
-                jQuery(this).parents('.updated').find('p.description').slideToggle('fast');
-            });
-            </script>";
     }
 
     /**
