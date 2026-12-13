@@ -62,7 +62,7 @@ With the Motion Pack, you can create various complex animations natively in Elem
 * **[Dropping Elements](https://demo-x.happyaddons.com/dropping-elements/)**: Drop images, icons, and shapes from above with real gravity and bounce physics
 * **[Image Cycle](https://demo-x.happyaddons.com/image-cycle/)**: Display images rotating in a circular orbit with animated headings and entrance effects
 * **[SVG Line Draw](https://demo-x.happyaddons.com/gsap-svg-draw/)**: Animate SVG paths to draw themselves stroke-by-stroke on scroll
-* **[SVG Morphing](https://demo-x.happyaddons.com/svg-morphing/)**: Smoothly morph one SVG shape into another using GSAP MorphSVG
+* **[SVG Morphing](https://demo-x.happyaddons.com/svg-morphing/)**: Smoothly morph one SVG shape into another
 * **[Text Scroll](https://demo-x.happyaddons.com/text-scroll-widget-demo/)**: Horizontally scrolling marquee-style text
 * **[SVG Line Draw](https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/)**: Horizontally scrolling marquee-style text
 
@@ -444,7 +444,7 @@ For a more detailed explanation check out the following documentation
 
 = 3.53.0 - 24 November 2026 =
 
-- New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & GSAP features.
+- New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & Motion features.
 - Update: Updated Slick & Chart.js libraries.
 - Update: Improved Happy Addons Dashboard with feature search and counts.
 - Fix: Resolved stored XSS and broken access control vulnerabilities.
