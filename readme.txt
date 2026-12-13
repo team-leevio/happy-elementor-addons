@@ -306,6 +306,46 @@ If you miss anything [Submit ideas.](https://happyaddons.com/roadmaps/#ideas)
 We are thankful to you. If it brings smile, please share happiness by leaving us [a review](https://wordpress.org/support/plugin/happy-elementor-addons/reviews/#new-post).
 
 
+== External services ==
+
+This plugin connects to the following external services. Most are used only when you add the related widget to a page, or when you choose to enable an option.
+
+= Happy Addons template library (happyaddons.com) =
+
+Used by the template library in the Elementor editor, and to show a promotional banner in the WordPress dashboard widget. The plugin requests the list of available templates and the data of a template when you insert it, and requests the banner information. No personal data is sent beyond the request itself (your site's IP address, as with any web request).
+This service is provided by Happy Addons / Leevio: [Terms of service](https://happyaddons.com/terms-and-conditions/), [Privacy policy](https://happyaddons.com/privacy-policy/).
+
+= Appsero (optional diagnostic data sharing) =
+
+Only if you choose "Allow and share data" (in the setup wizard or on the plugin dashboard). Nothing is sent otherwise, and you can opt out at any time. When enabled, the plugin periodically sends to Appsero: server environment details (PHP, MySQL, server and WordPress versions), number of users, site language, active and inactive plugins, site name and URL, the administrator's name and email address, and which Happy Addons widgets and extensions are used.
+This service is provided by Appsero: [Privacy policy](https://appsero.com/privacy-policy/).
+
+= Twitter / X API (Twitter Feed widget) =
+
+When a page with the Twitter Feed widget is displayed (and its cached data has expired), the plugin sends the API keys you entered in the widget and the Twitter/X username you set to api.twitter.com, in order to fetch the account's posts.
+This service is provided by X Corp.: [Developer terms](https://developer.x.com/en/developer-terms/agreement-and-policy), [Privacy policy](https://x.com/en/privacy).
+
+= Google Calendar API (Event Calendar widget) =
+
+When the Event Calendar widget is set to use Google Calendar, the plugin sends the Google Calendar ID and API key you entered to www.googleapis.com to fetch the calendar's events.
+This service is provided by Google: [Terms of service](https://policies.google.com/terms), [Privacy policy](https://policies.google.com/privacy).
+
+= Calendly (Calendly widget) =
+
+The Calendly widget loads Calendly's scheduling script (assets.calendly.com) and embeds your Calendly page, so visitors' browsers connect to Calendly when the widget is displayed.
+This service is provided by Calendly: [Terms of use](https://calendly.com/terms), [Privacy policy](https://calendly.com/privacy).
+
+= Mailchimp API (Mailchimp widget) =
+
+When you configure the widget, and when a visitor submits the form, the plugin sends the API key you entered and, on submission, the subscriber's email address and any extra fields to the Mailchimp API (the data center in your API key, e.g. us1.api.mailchimp.com), to list your audiences and add the subscriber.
+This service is provided by Intuit Mailchimp: [Terms of use](https://mailchimp.com/legal/terms/), [Privacy policy](https://www.intuit.com/privacy/statement/).
+
+= YouTube and Vimeo (Lightbox and video widgets) =
+
+When you use a video URL from YouTube or Vimeo in the Lightbox widget, the video is embedded from the provider when a visitor opens it, so the visitor's browser connects to that provider.
+YouTube (Google): [Terms of service](https://www.youtube.com/t/terms), [Privacy policy](https://policies.google.com/privacy). Vimeo: [Terms of service](https://vimeo.com/terms), [Privacy policy](https://vimeo.com/privacy).
+
+
 == Frequently Asked Questions ==
 
 
