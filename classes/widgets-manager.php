@@ -1636,7 +1636,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['gsap','three','hover-effect','anime'],
+					'js' => ['three','hover-effect','anime'],
 				],
 			],
 			'text-scroll' => [
