@@ -296,11 +296,6 @@
 			fixedContentPos: false
 		});
 
-		$('.btn-how-to-contribute').on('click', function (event) {
-			event.preventDefault();
-			$(this).next().show();
-		});
-
 
 		// Analytics
 		var $dashboardAnalytics = $('#ha-dashboard-analytics-disable');

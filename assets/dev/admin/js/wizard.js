@@ -6,7 +6,7 @@ const Wizard = {
 			hasCache: false,
 			currentPage: "welcome",
 			userType: "normal",
-			hasConsent: true,
+			hasConsent: false,
 			steps: [
 				{
 					key: "welcome",
@@ -30,7 +30,7 @@ const Wizard = {
 				},
 				{
 					key: "contribute",
-					name: "Contribute",
+					name: "Data sharing",
 					isComplete: false,
 				},
 				{
@@ -155,7 +155,7 @@ const Wizard = {
 			let data = {
 				'widget' : this.disabledWidgets,
 				'features' : this.disabledFeatures,
-				'consent' : (this.consent)?'yes':'no'
+				'consent' : (this.hasConsent)?'yes':'no'
 			}
 
 			if(mode == "cache"){

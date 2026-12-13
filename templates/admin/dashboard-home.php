@@ -114,14 +114,12 @@ defined( 'ABSPATH' ) || die();
                         <div class="ha-cta ha-rounded">
                         <div class="ha-row ha-align-items-center">
                             <div class="ha-col-8">
-                                <h3 class="ha-feature-title"><?php esc_html_e('Call for Contributors', 'happy-elementor-addons'); ?></h3>
-                                <p class="f16"><?php esc_html_e('Are you interested to contribute to making this plugin more awesome?', 'happy-elementor-addons'); ?></p>
-                                <a class="link btn-how-to-contribute" href="#"><?php esc_html_e('How am I going to contribute?', 'happy-elementor-addons'); ?></a>
-                                <p class="ha-mb-0" style="display: none;"><?php esc_html_e('By allowing Happy Elementor Addons to collect non-sensitive diagnostic data and usage information so that we can make sure optimum compatibility.
-                                    Happy Elementor Addons collect - Server environment details (php, mysql, server, WordPress versions), Number of users in your site, Site language, Number of active and inactive plugins, Site name and url, Your name and email address. We are using Appsero to collect your data. ', 'happy-elementor-addons'); ?><a href="https://appsero.com/privacy-policy/" target="_blank" style="color:#fff"><?php esc_html_e('Learn more', 'happy-elementor-addons'); ?></a><?php esc_html_e(' about how Appsero collects and handle your data.', 'happy-elementor-addons'); ?></p>
+                                <h3 class="ha-feature-title"><?php esc_html_e('Share diagnostic data (optional)', 'happy-elementor-addons'); ?></h3>
+                                <p class="f16"><?php esc_html_e('Help us improve Happy Addons by sharing diagnostic data and usage information. Nothing is sent unless you click "Allow and share data".', 'happy-elementor-addons'); ?></p>
+                                <p class="ha-mb-0"><?php esc_html_e('If you allow it, the following is sent to Appsero (our analytics service) and to us: server environment details (PHP, MySQL, server and WordPress versions), number of users, site language, active and inactive plugins, site name and URL, your name and email address, and which Happy Addons widgets and extensions you use. You can opt out at any time.', 'happy-elementor-addons'); ?> <a href="https://appsero.com/privacy-policy/" target="_blank" rel="noopener" style="color:#fff"><?php esc_html_e('Appsero privacy policy', 'happy-elementor-addons'); ?></a> | <a href="https://happyaddons.com/privacy-policy/" target="_blank" rel="noopener" style="color:#fff"><?php esc_html_e('Happy Addons privacy policy', 'happy-elementor-addons'); ?></a></p>
                             </div>
                             <div class="ha-cta-action ha-col-4 ha-align-right">
-                                <a class="btn-contribute" href="<?php echo esc_url( $optin_url ); ?>"><?php esc_html_e('I like to contribute', 'happy-elementor-addons'); ?></a>
+                                <a class="btn-contribute" href="<?php echo esc_url( $optin_url ); ?>"><?php esc_html_e('Allow and share data', 'happy-elementor-addons'); ?></a>
                             </div>
                         </div>
                         </div>
