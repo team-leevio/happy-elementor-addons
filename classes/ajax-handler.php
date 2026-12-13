@@ -13,6 +13,10 @@ class Ajax_Handler {
 
 		check_ajax_referer( 'happy_addons_nonce', 'security' );
 
+		if ( ! ha_rate_limit( 'twitter_feed' ) ) {
+			wp_die( '', '', [ 'response' => 429 ] );
+		}
+
 		if ( ! isset( $_POST['widget_id'] ) ) {
 			wp_die();
 		}
@@ -100,7 +104,8 @@ class Ajax_Handler {
 			}
 		}
 
-		if ( isset( $settings['remove_cache'] ) && 'yes' === $settings['remove_cache'] ) {
+		// A visitor must not be able to force a Twitter API call on every request.
+		if ( isset( $settings['remove_cache'] ) && 'yes' === $settings['remove_cache'] && current_user_can( 'manage_options' ) ) {
 			delete_transient( $transient_key );
 		}
 
@@ -254,6 +259,10 @@ class Ajax_Handler {
 	public static function post_tab() {
 
 		check_ajax_referer( 'happy_addons_nonce', 'security' );
+
+		if ( ! ha_rate_limit( 'post_tab' ) ) {
+			wp_die( '', '', [ 'response' => 429 ] );
+		}
 
 		if ( ! isset( $_POST['widget_id'] ) ) {
 			wp_die();

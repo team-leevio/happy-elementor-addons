@@ -872,6 +872,44 @@ function ha_get_current_document_id() { // phpcs:ignore WordPress.NamingConventi
 }
 
 /**
+ * Fixed window throttle for the public (nopriv) AJAX endpoints. A nonce that
+ * is printed on the front end does not limit who may call them or how often.
+ *
+ * @param string $bucket Endpoint name.
+ * @param int    $max    Requests allowed per visitor in one window.
+ * @param int    $window Seconds.
+ * @return bool False when the visitor is over the limit.
+ */
+function ha_rate_limit( $bucket, $max = 60, $window = MINUTE_IN_SECONDS ) {
+	// 0 turns the throttle off, e.g. when all visitors share a proxy IP.
+	$max = (int) apply_filters( 'happyaddons_rate_limit', $max, $bucket );
+
+	if ( $max < 1 ) {
+		return true;
+	}
+
+	$ip     = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	$packed = filter_var( $ip, FILTER_VALIDATE_IP ) ? inet_pton( $ip ) : '';
+
+	// An IPv6 visitor owns a whole /64.
+	if ( 16 === strlen( (string) $packed ) ) {
+		$packed = substr( $packed, 0, 8 );
+	}
+
+	// The window number is part of the key, so later hits cannot extend a window.
+	$key  = 'ha_rl_' . md5( $bucket . '|' . $packed . '|' . floor( time() / $window ) );
+	$hits = (int) get_transient( $key );
+
+	if ( $hits >= $max ) {
+		return false;
+	}
+
+	set_transient( $key, $hits + 1, $window );
+
+	return true;
+}
+
+/**
  * Server side widget caches are scoped by post, element ids alone are not unique.
  *
  * @param int    $post_id

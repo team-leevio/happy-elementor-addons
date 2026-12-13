@@ -699,6 +699,7 @@
 									content.append( response );
 								},
 								error: function ( error ) {
+									content.find( '.ha-post-tab-loading' ).remove();
 								}
 							} );
 
