@@ -10,7 +10,7 @@
  * Requires Plugins: elementor
  * Elementor tested up to: 4.4
  * Elementor Pro tested up to: 4.4
- * License: GPLv2
+ * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: happy-elementor-addons
  * Domain Path: /i18n/

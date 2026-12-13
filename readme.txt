@@ -10,7 +10,7 @@ Tested up to: 7.2
 Stable tag: 3.54.2
 Requires PHP: 8.1
 Requires Plugins: elementor
-License: GPLv2
+License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 HappyAddons packs Header Footer Builder, Megamenu, Single Post, Archive Page, & 500+ Ready Templates into one powerful Elementor Addons plugin.
