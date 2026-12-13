@@ -212,7 +212,7 @@ class Assets_Manager {
 		wp_register_script(
 			'ha-fullcalendar-locales',
 			HAPPY_ADDONS_ASSETS . 'vendor/fullcalendar/locales-all.min.js',
-			['jquery'],
+			['ha-fullcalendar'],
 			HAPPY_ADDONS_VERSION,
 			true
 		);

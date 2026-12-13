@@ -909,8 +909,7 @@
 							return formattedTime;
 						}
 
-						var todayDateString = info.view.calendar.currentData.currentDate.toString(),
-							allDay = info.event.allDay,
+						var allDay = info.event.allDay,
 							title = info.event.title,
 							startDate = info.event.startStr,
 							endDate = info.event.endStr,
