@@ -345,6 +345,11 @@ This service is provided by Intuit Mailchimp: [Terms of use](https://mailchimp.c
 When you use a video URL from YouTube or Vimeo in the Lightbox widget, the video is embedded from the provider when a visitor opens it, so the visitor's browser connects to that provider.
 YouTube (Google): [Terms of service](https://www.youtube.com/t/terms), [Privacy policy](https://policies.google.com/privacy). Vimeo: [Terms of service](https://vimeo.com/terms), [Privacy policy](https://vimeo.com/privacy).
 
+= Lordicon CDN (Lordicon, Icon Box and Info Box widgets) =
+
+These widgets display an animated icon from a Lottie JSON file. The bundled example icon and the icon player script are included locally with the plugin, and no external request is made for them. The widget control also lets you paste a Lordicon icon URL (for example https://cdn.lordicon.com/lupuorrc.json); if you use one, visitors' browsers download the icon animation JSON from Lordicon's CDN (cdn.lordicon.com) when the widget is displayed, and the CDN processes the technical connection data of that request (IP address, date and time, the requested file, the referring website, browser type and country).
+This service is provided by Lordicon Sp. z o.o.: [Terms of service](https://lordicon.com/terms-of-service), [Privacy policy](https://lordicon.com/privacy-policy).
+
 
 == Frequently Asked Questions ==
 
