@@ -9,6 +9,7 @@ Requires at least: 6.8
 Tested up to: 7.1
 Stable tag: 3.54.1
 Requires PHP: 8.1
+Requires Plugins: elementor
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,7 +69,6 @@ With the GSAP Pack, you can create various complex animations natively in Elemen
 [youtube https://youtu.be/EiRmmfdWu5Q?si=f9wjgkdLDoVZqVYF]
 
 ## 70+ Free Elementor Widgets
-HappyAddons free version includes 70+ Elementor widgets, a full Theme Builder, and more - all at zero cost. We've grouped them into a few categories below to help you quickly find the ones you need.
 
 ##🧩 General - Core building widgets for every type of page
 * **[Visual Tabs](https://demo-x.happyaddons.com/visual-tabs-demo/)**: Sticky left navigation that highlights the active tab as users scroll through
@@ -150,7 +150,6 @@ Build your complete WordPress site theme - header, footer, single posts, archive
 [youtube https://youtu.be/PWrgzML7h4w?si=r9r2hJOpkVUUAhW7]
 
 ##📥 Free Form Styling Widgets (Integration)
-Style any major WordPress form plugin directly inside Elementor, without writing a single line of CSS. Supported Form Plugins are:
 
 * **[Contact Form 7](https://demo.happyaddons.com/elementor-contact-form-7-widget-demo/)**: Stylize CF7 forms.
 * **[WPForms](https://demo.happyaddons.com/elementor-wpform-widget-demo/)**: Style WPForms.
@@ -160,8 +159,7 @@ Style any major WordPress form plugin directly inside Elementor, without writing
 * **[weForms](https://demo.happyaddons.com/elementor-we-forms-widget-demo/)**: Style weForms forms.
 * **[WP Fluent Forms](https://demo.happyaddons.com/elementor-fluent-form-widget-demo/)**: Beautify Fluent forms.
 
-##🔌 Free Features & Extensions
-24+ free features included from day one. Take a look at them below:
+##🔌 24+ Free Features & Extensions
 
 * **[Header Footer Builder](https://happyaddons.com/how-to-create-header-and-footer-in-elementor/)**: Create free Elementor header and footer.
 * **[Single Page/post Template Builder](https://happyaddons.com/how-to-create-a-blog-post-template-in-elementor/)**: Design and create single blog post’s template for free.
@@ -185,7 +183,6 @@ Style any major WordPress form plugin directly inside Elementor, without writing
 * **[Liquid Glass](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/liquid-glass/)**: Design modern frosted-glass layouts with fluidly morphing background shapes
 
 ## 75+ Pro Elementor Widgets
-HappyAddons Pro unlocks 75+ additional Elementor widgets for professional sites, agencies, and developers.
 
 ##🧩 General - Advanced building blocks for complex layouts and interactions
 * **[Advanced Heading](https://demo.happyaddons.com/elementor-advanced-heading-widget-demo/)**: Multi-layered heading designs with custom styling per word
@@ -263,7 +260,6 @@ Design your WooCommerce store pages inside Elementor with dedicated widgets.
 [youtube https://youtu.be/5SNVUJumQWE?si=5iQwy_7G2gTGH7tc]
 
 ##📦 Easy Digital Downloads (EDD) Widgets
-HappyAddons includes complete EDD store support with 9 dedicated widgets - products, categories, cart, checkout, login, registration.
 
 * **[EDD Single Product](https://demo.happyaddons.com/elementor-edd-single-product-widget-demo/)**: Showcase featured EDD item.
 * **[EDD Product Grid](https://demo.happyaddons.com/elementor-edd-product-grid-widget-demo/)**: Add Easy Digital Downlaods product grid.
@@ -290,7 +286,7 @@ HappyAddons includes complete EDD store support with 9 dedicated widgets - produ
 
 ### Privacy Policy
 
-**HappyAddons** uses **Appsero-SDK** to collect some telemetry data upon the user’s confirmation. [Read-Policy](https://appsero.com/privacy-policy/).
+**HappyAddons** can optionally send usage data to Appsero, but only after the site administrator gives consent. Please see the **External services** section below for full details about this and every other third-party service the plugin uses.
 
 
 ### Missing-Anything?
@@ -302,8 +298,51 @@ If you miss anything [Submit ideas.](https://happyaddons.com/roadmaps/#ideas)
 ### Happy-With-Our-Work?
 
 
-We are thankful to you. If it brings smile, please share happiness by giving us [5***** rating](https://wordpress.org/support/plugin/happy-elementor-addons/reviews/?filter=5).
+We are thankful to you. If it brings smile, please share happiness by giving us [5***** rating](https://wordpress.org/support/plugin/happy-elementor-addons/reviews/).
 
+== External services ==
+ 
+This plugin connects to the third-party services listed below. A service is contacted only when the related widget or feature is used, unless stated otherwise.
+ 
+= X (formerly Twitter) API =
+ 
+Used by the Twitter Feed widget to fetch and display the recent posts of an X account.
+ 
+When the widget loads or refreshes its feed, the site's server sends the API key and API secret entered by the site owner to api.twitter.com to obtain an access token, and then sends the X username set in the widget to request that account's recent posts. No visitor data is sent.
+ 
+This service is provided by X Corp.: [Terms of Service](https://x.com/en/tos), [Privacy Policy](https://x.com/privacy).
+ 
+= Google Calendar API =
+ 
+Used by the Event Calendar widget to fetch and display events from a public Google Calendar.
+ 
+When the widget loads its events, the site's server sends the Google Calendar ID and the Google API key entered by the site owner to www.googleapis.com. No visitor data is sent.
+ 
+This service is provided by Google LLC: [Terms of Service](https://developers.google.com/terms), [Privacy Policy](https://policies.google.com/privacy).
+ 
+= Calendly =
+ 
+Used by the Calendly widget to embed a Calendly scheduling page on a page of the site.
+ 
+When a page containing the widget is viewed, the visitor's browser loads a script from assets.calendly.com. As a result, Calendly receives the visitor's IP address and standard browser request information. Any details a visitor enters in the scheduling form are sent directly to Calendly.
+ 
+This service is provided by Calendly LLC: [Terms of Service](https://calendly.com/legal/customer-terms-conditions), [Privacy Policy](https://calendly.com/legal/privacy-notice).
+ 
+= Mailchimp API =
+ 
+Used by the Mailchimp widget to load the site owner's Mailchimp audiences and to subscribe visitors to the selected audience.
+ 
+The Mailchimp API key entered by the site owner is sent to Mailchimp (api.mailchimp.com) when audiences are loaded in the editor. When a visitor submits a signup form, the email address and any other fields filled in by the visitor are sent to Mailchimp to create the subscription.
+ 
+This service is provided by The Rocket Science Group LLC d/b/a Mailchimp: [Terms of Service](https://mailchimp.com/legal/terms/), [Privacy Policy](https://www.intuit.com/privacy/statement/).
+ 
+= Appsero (optional usage tracking) =
+ 
+Used to collect optional diagnostic data that helps the developers improve the plugin.
+ 
+Nothing is sent unless the site administrator opts in by clicking "I like to contribute" in the WordPress admin. After opting in, the plugin sends the following to Appsero: the site URL, the WordPress, PHP and MySQL versions, the server software, the site's locale and whether it is a multisite installation, the administrator's name, email address and public IP address, the plugin's version and whether it is active, and the active theme's name, version and author. If the administrator chooses to give a reason when deactivating the plugin, that reason is also sent. The administrator can opt out at any time.
+ 
+This service is provided by Appsero: [Privacy Policy](https://appsero.com/privacy-policy/).
 
 == Frequently Asked Questions ==
 
