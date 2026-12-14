@@ -1,13 +1,13 @@
 === HappyAddons for Elementor – 160 Elementor Widgets, Motion Animations & Templates ===
 Plugin Name: HappyAddons for Elementor – 160 Elementor Widgets & Templates
-Version: 3.54.3
+Version: 3.54.2
 Author: Leevio
 Author URI: https://happyaddons.com/
 Contributors: leevio, happyaddons, thehappymonster, wedevs
 Tags: Elementor, Elementor Addons, Mega Menu, Header Footer Builder, Elementor Widget
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 3.54.3
+Stable tag: 3.54.2
 Requires PHP: 8.1
 Requires Plugins: elementor
 License: GPLv2 or later
@@ -431,19 +431,17 @@ For a more detailed explanation check out the following documentation
 
 == Changelog ==
 
-= 3.54.3 -  ## ## 2026 =
+= 3.54.2 -  ## ## 2026 =
 
+- Update: Updated build dependencies.
 - Update: Improved WordPress.org directory guideline compliance, security, compatibility, and overall plugin standards.
 - Update: Removed GPL-incompatible GSAP animation libraries and replaced them with in-house motion, tween, and lightbox implementations.
 - Update: Updated bundled libraries (FullCalendar 6, Chart.js, Isotope, three.js, anime.js, Appsero client) and bundled all previously CDN-loaded assets locally.
 - Update: Documented the external services the plugin connects to.
 - Fix: Review links now open the full reviews page, and the setup wizard clearly lists the shared diagnostic data before opt-in.
 - Fix: Resolved internationalization, heredoc, PHP short tag, and cross-filesystem filename issues.
-
-= 3.54.2 -  13 December 2026 =
-
-- Update: Updated build dependencies.
 - Fix: Resolved additional stored XSS vulnerabilities across widgets.
+- Fix: Fixed an unauthenticated arbitrary shortcode execution vulnerability in the Post Comments Widget.
 
 = 3.54.1 - 07 December 2026 =
 

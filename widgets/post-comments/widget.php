@@ -588,6 +588,16 @@ class Post_Comments extends Base {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Replace square brackets with HTML entities so shortcodes are not executed.
+	 *
+	 * @param string $text
+	 * @return string
+	 */
+	public function neutralize_shortcodes( $text ) {
+		return is_string( $text ) ? str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $text ) : $text;
+	}
+
 	protected function render() {
 		$settings = $this->get_settings();
 
@@ -625,7 +635,20 @@ class Post_Comments extends Base {
 			</section>
 <?php
 		else :
+			// Commenter-supplied text must never be parsed as shortcodes by do_shortcode() on the_content.
+			add_filter( 'get_comment_author', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'comment_text', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'get_comment_excerpt', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'get_comment_author_url', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'get_comment_author_link', [ $this, 'neutralize_shortcodes' ], 99 );
+
 			comments_template();
+
+			remove_filter( 'get_comment_author', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'comment_text', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'get_comment_excerpt', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'get_comment_author_url', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'get_comment_author_link', [ $this, 'neutralize_shortcodes' ], 99 );
 		endif;
 
 		if ('custom' === $settings['source_type']) {

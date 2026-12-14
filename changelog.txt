@@ -1,16 +1,14 @@
-= 3.54.3 -  ## ## 2026 =
+= 3.54.2 -  ## ## 2026 =
 
+- Update: Updated build dependencies.
 - Update: Improved WordPress.org directory guideline compliance, security, compatibility, and overall plugin standards.
 - Update: Removed GPL-incompatible GSAP animation libraries and replaced them with in-house motion, tween, and lightbox implementations.
 - Update: Updated bundled libraries (FullCalendar 6, Chart.js, Isotope, three.js, anime.js, Appsero client) and bundled all previously CDN-loaded assets locally.
 - Update: Documented the external services the plugin connects to.
 - Fix: Review links now open the full reviews page, and the setup wizard clearly lists the shared diagnostic data before opt-in.
 - Fix: Resolved internationalization, heredoc, PHP short tag, and cross-filesystem filename issues.
-
-= 3.54.2 -  13 December 2026 =
-
-- Update: Updated build dependencies.
 - Fix: Resolved additional stored XSS vulnerabilities across widgets.
+- Fix: Fixed an unauthenticated arbitrary shortcode execution vulnerability in the Post Comments Widget.
 
 = 3.54.1 - 07 December 2026 =
 
