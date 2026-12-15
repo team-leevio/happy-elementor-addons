@@ -226,7 +226,8 @@ class Assets_Cache {
 			$file_path = ha_safe_apply_filters( 'happyaddons_get_styles_file_path', $file_path, $file_name, $is_pro );
 
 			if ( is_readable( $file_path ) ) {
-				$css .= file_get_contents( $file_path );
+				// Merged CSS lives in uploads, so relative plugin image paths must be absolute.
+				$css .= str_replace( 'url(../../imgs/', 'url(' . HAPPY_ADDONS_ASSETS . 'imgs/', file_get_contents( $file_path ) );
 			};
 		}
 

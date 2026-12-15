@@ -58,7 +58,7 @@ class Review {
                         <a href="%s" class="ha-review-button ha-review-button--cta ha-review-button--error ha-review-button--outline"><span>💔 No Thanks</span></a>
                     </div>
                 </div>
-            </div>' ), $reviewurl, $rated, $remind_me, $dont_disturb );
+            </div>', 'happy-elementor-addons' ), $reviewurl, $rated, $remind_me, $dont_disturb );
         }
     }
 

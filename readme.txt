@@ -49,7 +49,7 @@ With the Motion Pack, you can create various complex animations natively in Elem
 * **[Global Animation](https://demo-x.happyaddons.com/global-animation/)**: Animate opacity, position, scale, rotation, blur, skew, flip, perspective, and 25+ more properties on any widget — with scroll trigger and scrubbing support
 * **[Marquee](https://demo-x.happyaddons.com/marquee/)**: Add infinite scrolling ticker sections — control direction, speed, and pause on hover
 * **[Image Trail](https://demo-x.happyaddons.com/image-trail/)**: Make images follow the user's cursor in a captivating trail effect
-* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it with smooth scroll-driven motion ScrollTrigger
+* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it with smooth scroll-driven motion
 * **[Appearing Image Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Reveal images on scroll with cinematic Reveal, Tiles Reveal, and Corner Reveal effects
 * **[Text Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Animate headings letter-by-letter or word-by-word using text splitting
 * **[Horizontal Scroll](https://demo-x.happyaddons.com/horizzontal-scroll/)**: Break the vertical barrier with sideways scroll sections, like the best agency sites
@@ -431,7 +431,7 @@ For a more detailed explanation check out the following documentation
 
 == Changelog ==
 
-= 3.54.2 -  ## ## 2026 =
+= 3.54.2 - ## December 2026 =
 
 - Update: Updated build dependencies.
 - Update: Improved WordPress.org directory guideline compliance, security, compatibility, and overall plugin standards.

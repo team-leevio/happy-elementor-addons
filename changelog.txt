@@ -1,4 +1,4 @@
-= 3.54.2 -  ## ## 2026 =
+= 3.54.2 - ## December 2026 =
 
 - Update: Updated build dependencies.
 - Update: Improved WordPress.org directory guideline compliance, security, compatibility, and overall plugin standards.

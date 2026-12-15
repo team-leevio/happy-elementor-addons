@@ -595,7 +595,7 @@ class Post_Comments extends Base {
 	 * @return string
 	 */
 	public function neutralize_shortcodes( $text ) {
-		return is_string( $text ) ? str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $text ) : $text;
+		return is_string( $text ) ? str_replace( [ '[', ']' ], [ '&#x5B;', '&#x5D;' ], $text ) : $text;
 	}
 
 	protected function render() {

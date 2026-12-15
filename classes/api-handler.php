@@ -251,6 +251,7 @@ class Api_Handler {
         unset( $widgets[ Widgets_Manager::get_base_widget_key() ] );
 
         array_walk($widgets, function($item, $key){
+		    $item["cat"] = isset($item["cat"]) ? $item["cat"] : 'general';
 		    self::$catwise_free_widget_map[$item["cat"]][$key] = [
 		        'slug' => $key,
 		        'demo' => isset($item["demo"])? $item["demo"]: '',

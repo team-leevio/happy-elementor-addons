@@ -1383,7 +1383,11 @@ class Twitter_Feed extends Base {
 		}
 
 		if ( !empty( $twitter_data ) && !array_key_exists( 'errors', $twitter_data ) && count( $twitter_data ) < $settings['tweets_limit'] ) {
-			$messages[] = __( ' "Number of Tweets to show"  is more than your actual total Tweets\'s number. You have only ' . count( $twitter_data ) . ' Tweets', 'happy-elementor-addons' );
+			$messages[] = sprintf(
+				/* translators: %d: total number of tweets available */
+				__( ' "Number of Tweets to show"  is more than your actual total Tweets\'s number. You have only %d Tweets', 'happy-elementor-addons' ),
+				count( $twitter_data )
+			);
 		}
 		if ( !empty( $twitter_data ) ) {
 			if ( array_key_exists( 'errors', $twitter_data ) ) {
