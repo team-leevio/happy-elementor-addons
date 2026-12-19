@@ -204,6 +204,8 @@ class Dashboard {
                 true
             );
 
+            $appsero = \Happy_Addons\Elementor\Base::instance()->appsero;
+
             wp_localize_script(
                 'happy-elementor-addons-wizard',
                 'HappyWizard',
@@ -212,6 +214,7 @@ class Dashboard {
                     'ajaxUrl' => admin_url( 'admin-ajax.php' ),
                     'apiBase' => get_rest_url( null, 'happy/v1' ),
                     'haAdmin' => admin_url( 'admin.php?page=happy-addons#pro' ),
+                    'consent' => ( $appsero && $appsero->insights()->tracking_allowed() ) ? 'yes' : 'no',
                 ]
             );
 

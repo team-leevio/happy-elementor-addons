@@ -210,12 +210,12 @@ This plugin connects to the following external services. Most are used only when
 
 = Happy Addons template library (happyaddons.com) =
 
-Used by the template library in the Elementor editor, and to show a promotional banner in the WordPress dashboard widget. The plugin requests the list of available templates and the data of a template when you insert it, and requests the banner information. No personal data is sent beyond the request itself (your site's IP address, as with any web request).
+Used by the template library in the Elementor editor, and to show a promotional banner in the WordPress dashboard widget. The plugin requests the list of available templates and the data of a template when you insert it, and requests the banner information. When you insert a template, your site URL and the plugin version are also sent, plus the Pro version if Happy Addons Pro is active. No personal data is sent; as with any web request, the server receives your site's IP address and WordPress's standard user agent, which includes your site URL.
 This service is provided by Happy Addons / Leevio: [Terms of service](https://happyaddons.com/terms-and-conditions/), [Privacy policy](https://happyaddons.com/privacy-policy/).
 
 = Appsero (optional diagnostic data sharing and deactivation feedback) =
 
-Appsero (appsero.com) is the analytics service used to understand how the plugin is used and why it is deactivated. **It is off by default.** Nothing is sent until an administrator chooses "Allow and share data" (in the setup wizard, on the plugin dashboard, or in the admin notice). You can opt out at any time; opting out stops all future transmissions and cancels the scheduled weekly event.
+Appsero (appsero.com) is the analytics service used to understand how the plugin is used and why it is deactivated. **It is off by default.** Apart from deactivation feedback that you choose to submit (described below), nothing is sent until an administrator chooses "Allow and share data" (in the setup wizard, on the plugin dashboard, or in the admin notice). You can opt out at any time; opting out stops all future transmissions and cancels the scheduled weekly event.
 
 **When consent is given**, the plugin sends the following to Appsero when you opt in and then about once a week:
 
@@ -228,7 +228,7 @@ Appsero (appsero.com) is the analytics service used to understand how the plugin
 * The site's public IP address. To obtain it, the plugin first makes a request to icanhazip.com (a service operated by Cloudflare, Inc.), which returns the IP address of your server; that request sends no other data. The returned IP address is then included in the data sent to Appsero. Appsero is itself served through Cloudflare, so these requests pass through Cloudflare's network.
 * Whether Happy Addons Pro is installed and its version.
 
-**Deactivation feedback:** when you deactivate the plugin from the Plugins screen, a short form asks why. If you choose "Submit & Deactivate", the reason you select and any text you type are sent to Appsero. If tracking consent has been given, the data listed above is sent with it; if not, only the reason and the text you typed are sent. "Skip & Deactivate" sends nothing.
+**Deactivation feedback:** when you deactivate the plugin from the Plugins screen, a short form asks why. If you choose "Submit & Deactivate", the reason you select and any text you type are sent to Appsero. If tracking consent has been given, the data listed above is sent with it; if not, only the reason, the text you typed, the plugin's Appsero project ID and the Appsero SDK version are sent, with a request user agent containing a one-way hash of your site URL. "Skip & Deactivate" sends nothing.
 
 Appsero services: [Privacy policy](https://appsero.com/privacy-policy/). Appsero does not publish a separate terms of service for this SDK; its [privacy policy](https://appsero.com/privacy-policy/) and the [Appsero developer documentation](https://appsero.com/docs/) describe how the data is handled.
 Cloudflare (icanhazip.com and network): [Terms of service](https://www.cloudflare.com/website-terms/), [Privacy policy](https://www.cloudflare.com/privacypolicy/).

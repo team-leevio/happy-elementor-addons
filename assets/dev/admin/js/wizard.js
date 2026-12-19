@@ -6,7 +6,7 @@ const Wizard = {
 			hasCache: false,
 			currentPage: "welcome",
 			userType: "normal",
-			hasConsent: false,
+			hasConsent: window.HappyWizard.consent === "yes",
 			steps: [
 				{
 					key: "welcome",
@@ -113,6 +113,9 @@ const Wizard = {
 						}
 						if(data.data.features_disabled){
 							this.disabledFeatures = data.data.features_disabled;
+						}
+						if(data.data.consent){
+							this.hasConsent = data.data.consent === "yes";
 						}
 						this.loaded = true;
 					}else{
