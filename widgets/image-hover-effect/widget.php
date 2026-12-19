@@ -81,7 +81,6 @@ class Image_Hover_Effect extends Base {
 			[
 				'label' => __('Image ALT Tag', 'happy-elementor-addons'),
 				'type' => Controls_Manager::TEXT,
-				'default' => __('Image hover effect image', 'happy-elementor-addons'),
 				'placeholder' => __('Type here image alt tag value', 'happy-elementor-addons'),
 				'dynamic' => ['active' => true,],
 			]
@@ -453,10 +452,15 @@ class Image_Hover_Effect extends Base {
 			$url_rel[] = 'nofollow';
 		}
 		$url_rel_attr = $url_rel ? ' rel="' . esc_attr( implode( ' ', $url_rel ) ) . '"' : '';
+
+		$image_alt = isset( $settings['hover_image_alt_tag'] ) ? trim( $settings['hover_image_alt_tag'] ) : '';
+		if ( '' === $image_alt && ! empty( $settings['hover_image']['id'] ) ) {
+			$image_alt = trim( (string) get_post_meta( $settings['hover_image']['id'], '_wp_attachment_image_alt', true ) );
+		}
 ?>
 		<div class="ha-ihe-wrapper grid">
 			<figure class="ha-ihe-fig <?php echo esc_attr($settings['hover_effect']); ?>">
-				<img class="ha-ihe-img" src="<?php echo esc_url($settings['hover_image']['url']); ?>" alt="<?php echo esc_attr($settings['hover_image_alt_tag']); ?>" />
+				<img class="ha-ihe-img" src="<?php echo esc_url($settings['hover_image']['url']); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" />
 				<figcaption class="ha-ihe-caption">
 					<?php if ($settings['hover_effect'] == 'ha-effect-lily') : ?>
 						<div>
