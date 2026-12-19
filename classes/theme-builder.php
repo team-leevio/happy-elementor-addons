@@ -338,7 +338,7 @@
         ob_start();
         include HAPPY_ADDONS_DIR_PATH . 'templates/admin/new-template.php';
         $template = ob_get_clean();
-        echo $template;
+        echo $template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- buffered plugin template, escaped in the template.
     }
 
     // public function edit_template_template() {
@@ -353,7 +353,7 @@
             ob_start();
             include HAPPY_ADDONS_DIR_PATH . 'templates/admin/edit-template-condition.php';
             $template = ob_get_clean();
-            echo $template;
+            echo $template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- buffered plugin template, escaped in the template.
         }
     }
 
@@ -805,7 +805,7 @@
         $templates = $this->singular_template;
         // $firstKey = key($templates);
         if ( !empty( $templates ) ) {
-            echo self::render_builder_data( $templates );
+            echo self::render_builder_data( $templates ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered or kses-sanitized markup.
         } else {
             the_content();
         }
@@ -821,7 +821,7 @@
 
                 // WPML Language Check
                 if ( defined( 'ICL_LANGUAGE_CODE' ) ):
-                    $current_lang = apply_filters( 'wpml_post_language_details', null, $template['ID'] );
+                    $current_lang = apply_filters( 'wpml_post_language_details', null, $template['ID'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
                     if ( !empty( $current_lang ) && !$current_lang['different_language'] && ( ICL_LANGUAGE_CODE == $current_lang['language_code'] ) ):
                         $template_id[$template['type']] = $template['ID'];
@@ -898,7 +898,7 @@
         if ( ( 'internal' === get_option( 'elementor_css_print_method' ) ) || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
             $has_css = true;
         }
-        $content_id = apply_filters( 'wpml_object_id', $content_id, 'elementor_library' );
+        $content_id = apply_filters( 'wpml_object_id', $content_id, 'elementor_library' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
         return $_elementor->frontend->get_builder_content_for_display( $content_id, $has_css );
     }

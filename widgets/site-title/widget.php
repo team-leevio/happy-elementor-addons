@@ -216,8 +216,8 @@ class Site_Title extends Base {
 
 		echo '<a href="' . esc_url(home_url('/')) . '">';
         printf('<%1$s %2$s>%3$s</%1$s>',
-			ha_escape_tags( $settings['site_title_tag'] ),
-			$this->get_render_attribute_string('title'),
+			ha_escape_tags( $settings['site_title_tag'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+			$this->get_render_attribute_string('title'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
 			esc_html( get_bloginfo('name') )
 		);
 		echo '</a>';

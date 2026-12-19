@@ -1,4 +1,4 @@
-=== HappyAddons for Elementor – 160 Elementor Widgets, Motion Animations & Templates ===
+=== Happy Elementor Addons ===
 Plugin Name: HappyAddons for Elementor – 160 Elementor Widgets & Templates
 Version: 3.54.2
 Author: Leevio
@@ -132,162 +132,60 @@ HappyAddons free version includes 70+ Elementor widgets, a full Theme Builder, a
 ##🏗️ Free Theme Builder Widgets
 Build your complete WordPress site theme - header, footer, single posts, archive pages - at zero cost. No Elementor Pro needed.
 
-* **[Site Logo](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-logo/)**: Customize site’s logo.
-* **[Site Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-title/)**: Design site’s title.
-* **[Site Tagline](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-tagline/)**: Manage site’s tagline.
-* **[Nav Menu](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/nav-menu/)**: Create and style navigation menus.
-* **[Page Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/page-title/)**: Stylize page titles.
-* **[Post Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-title/)**: Add and style post’s title.
-* **[Post Excerpt](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-excerpt/)**: Customize post excerpts.
-* **[Post Content](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-content/)**: Manage and style single post’s content.
-* **[Featured Image](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-featured-image/)**: Add and customize post’s featured image.
-* **[Author Box(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/author-boxmeta/)**: Add & style author’s meta descriptions.
-* **[Post Comments](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-comments/)**: Customize comment section.
-* **[Post Navigation](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-navigation/)**: Add & stylize post navigation.
-* **[Post Info(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-info/)**: Add post’s meta information.
-* **[Archive Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-title/)**: Add and style archive page’s title.
-* **[Archive Posts](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-post/)**: Create & style archive posts.
+[Site Logo](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-logo/), [Site Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-title/), [Site Tagline](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-tagline/), [Nav Menu](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/nav-menu/), [Page Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/page-title/), [Post Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-title/), [Post Excerpt](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-excerpt/), [Post Content](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-content/), [Featured Image](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-featured-image/), [Author Box(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/author-boxmeta/), [Post Comments](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-comments/), [Post Navigation](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-navigation/), [Post Info(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-info/), [Archive Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-title/), [Archive Posts](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-post/)
 
 [youtube https://youtu.be/PWrgzML7h4w?si=r9r2hJOpkVUUAhW7]
 
 ##📥 Free Form Styling Widgets (Integration)
 Style any major WordPress form plugin directly inside Elementor, without writing a single line of CSS. Supported Form Plugins are:
 
-* **[Contact Form 7](https://demo.happyaddons.com/elementor-contact-form-7-widget-demo/)**: Stylize CF7 forms.
-* **[WPForms](https://demo.happyaddons.com/elementor-wpform-widget-demo/)**: Style WPForms.
-* **[Gravity Forms](https://demo.happyaddons.com/elementor-gravity-form-widget-demo/)**: Customize Gravity Forms.
-* **[Ninja Forms](https://demo.happyaddons.com/elementor-ninja-form-widget-demo/)**: Beautify Nina forms.
-* **[Caldera Forms](https://demo.happyaddons.com/elementor-caldera-forms-widget-demo/)**: Style Caldera forms.
-* **[weForms](https://demo.happyaddons.com/elementor-we-forms-widget-demo/)**: Style weForms forms.
-* **[WP Fluent Forms](https://demo.happyaddons.com/elementor-fluent-form-widget-demo/)**: Beautify Fluent forms.
+[Contact Form 7](https://demo.happyaddons.com/elementor-contact-form-7-widget-demo/), [WPForms](https://demo.happyaddons.com/elementor-wpform-widget-demo/), [Gravity Forms](https://demo.happyaddons.com/elementor-gravity-form-widget-demo/), [Ninja Forms](https://demo.happyaddons.com/elementor-ninja-form-widget-demo/), [Caldera Forms](https://demo.happyaddons.com/elementor-caldera-forms-widget-demo/), [weForms](https://demo.happyaddons.com/elementor-we-forms-widget-demo/), [WP Fluent Forms](https://demo.happyaddons.com/elementor-fluent-form-widget-demo/)
 
 ##🔌 Free Features & Extensions
 24+ free features included from day one. Take a look at them below:
 
-* **[Header Footer Builder](https://happyaddons.com/how-to-create-header-and-footer-in-elementor/)**: Create free Elementor header and footer.
-* **[Single Page/post Template Builder](https://happyaddons.com/how-to-create-a-blog-post-template-in-elementor/)**: Design and create single blog post’s template for free.
-* **[Archive Page Template Builder](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-post/)**: Design archive page.
-* **[Theme Builder](https://happyaddons.com/docs/happy-theme-builder/how-to-set-conditions-to-display-templates-pro/)**: Set display conditions across your entire site
-* **[Floating Effects](https://happyaddons.com/elementor-floating-effect-demo-2/):** Add Translate, rotate & scale animations on any widget
-* **[Background Overlay](https://happyaddons.com/background-overlay-demo/)**: Allow to add images, colors, & icons behind any widget.
-* **[Column Control](https://happyaddons.com/happy-column-control/)**: Rearrange the order of the column in small devices.
-* **[Happy Clone](https://happyaddons.com/happy-clone-demo/)**: Duplicate any post, page, or template instantly
-* **[Grid Layout](https://happyaddons.com/happy-grid-layout-demo/)**: Maintain perfect alignment across layouts
-* **[Happy Templates](https://happyaddons.com/template-importer/)**(**Freemium**): 500+ section templates & 70+ full page templates are available.
-* **[On Demand Asset Loading](https://happyaddons.com/on-demand-asset-loading-demo/)**: Only loads the specific CSS and JavaScript needed for the widgets
-* **[Happy Shape Dividers](https://happyaddons.com/happy-shape-divider/)**: 18+ new shape dividers added within Elementor shape dividers.
-* **[Equal Heights](https://happyaddons.com/equal-height-feature/)**: Set equal heights to columns/sections/containers/widgets.
-* **[Happy Line Icons](https://happyaddons.com/happy-icon/)**: Get line icon library within elementor.
-* **[Happy Tooltip](https://happyaddons.com/happy-tooltip/)**: Add tooltips to any element.
-* **[Scroll To Top](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/scroll-to-top-button/)**: Add scroll to top button.
-* **[Fixed Size Controls in Elementor Button](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/fixed-size-controls-in-elementor-button-widget/)**:  Set a fixed size to Elementor Buttons to make a perfect circular button.
-* **[Background Parallax](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/background-parallax/)**: Adds a dynamic multi-layered scrolling effect to your element backgrounds
-* **[Hugeicons](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/huge-icons-library/)**: Use Hugeicons directly in your editor.
-* **[Liquid Glass](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/liquid-glass/)**: Design modern frosted-glass layouts with fluidly morphing background shapes
+[Header Footer Builder](https://happyaddons.com/how-to-create-header-and-footer-in-elementor/), [Single Page/post Template Builder](https://happyaddons.com/how-to-create-a-blog-post-template-in-elementor/), [Archive Page Template Builder](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-post/), [Theme Builder](https://happyaddons.com/docs/happy-theme-builder/how-to-set-conditions-to-display-templates-pro/), [Floating Effects](https://happyaddons.com/elementor-floating-effect-demo-2/), [Background Overlay](https://happyaddons.com/background-overlay-demo/), [Column Control](https://happyaddons.com/happy-column-control/), [Happy Clone](https://happyaddons.com/happy-clone-demo/), [Grid Layout](https://happyaddons.com/happy-grid-layout-demo/), [Happy Templates](https://happyaddons.com/template-importer/) (**Freemium**), [On Demand Asset Loading](https://happyaddons.com/on-demand-asset-loading-demo/), [Happy Shape Dividers](https://happyaddons.com/happy-shape-divider/), [Equal Heights](https://happyaddons.com/equal-height-feature/), [Happy Line Icons](https://happyaddons.com/happy-icon/), [Happy Tooltip](https://happyaddons.com/happy-tooltip/), [Scroll To Top](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/scroll-to-top-button/), [Fixed Size Controls in Elementor Button](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/fixed-size-controls-in-elementor-button-widget/), [Background Parallax](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/background-parallax/), [Hugeicons](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/huge-icons-library/), [Liquid Glass](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/liquid-glass/)
 
 ## 75+ Pro Elementor Widgets
 HappyAddons Pro unlocks 75+ additional Elementor widgets for professional sites, agencies, and developers.
 
 ##🧩 General - Advanced building blocks for complex layouts and interactions
-* **[Advanced Heading](https://demo.happyaddons.com/elementor-advanced-heading-widget-demo/)**: Multi-layered heading designs with custom styling per word
-* **[Advanced Tab](https://demo.happyaddons.com/elementor-advanced-tab-widget-demo/)**: Tabbed content builder with nested element support
-* **[Advanced Accordion](https://demo.happyaddons.com/elementor-advanced-accordion-widget-demo/)**: Accordion builder with nested widget support
-* **[Modal Popup](https://demo.happyaddons.com/elementor-modal-popup-widget-demo/)**: Click-triggered popup builder for any content type
-* **[Countdown](https://demo.happyaddons.com/elementor-countdown-widget-demo/)**: Countdown timers with multiple display styles
-* **[Timeline](https://demo.happyaddons.com/elementor-timeline-widget-demo/)**: Visual vertical timeline content builder
-* **[Sticky Video](https://demo.happyaddons.com/elementor-sticky-video-widget-demo/)**: Picture-in-picture video player that follows the user
-* **[Table of content](https://demo-x.happyaddons.com/elementor-table-of-content-widget-demo/)**: Auto-generated table of contents for any post
-* **[Advanced Comparison Table](https://demo.happyaddons.com/elementor-advanced-comparison-table-widget-demo-mosaddek/)**: Feature-rich comparison tables for products or plans
-* **[Featured Post](https://happyaddons.com/docs/happy-addons-for-elementor-pro/happy-effects-pro/featured-post/)**: Showcase your most important blog posts in grids, lists, or masonry layouts
-* **[Feature List](https://demo.happyaddons.com/elementor-feature-list-widget-demo/)**: Create beautiful lists items.
-* **[Advanced Toggle](https://demo.happyaddons.com/elementor-advanced-toggle-widget-demo/)**: Show/hide items on toggle.
-* **[List Group](https://demo.happyaddons.com/elementor-list-group-widget-demo/)**: Add multiple lists beautifully.
-* **[Breadcrumbs](https://demo.happyaddons.com/elementor-breadcrumb-widget-demo/)**: Visualize site’s breadcrumbs.
+[Advanced Heading](https://demo.happyaddons.com/elementor-advanced-heading-widget-demo/), [Advanced Tab](https://demo.happyaddons.com/elementor-advanced-tab-widget-demo/), [Advanced Accordion](https://demo.happyaddons.com/elementor-advanced-accordion-widget-demo/), [Modal Popup](https://demo.happyaddons.com/elementor-modal-popup-widget-demo/), [Countdown](https://demo.happyaddons.com/elementor-countdown-widget-demo/), [Timeline](https://demo.happyaddons.com/elementor-timeline-widget-demo/), [Sticky Video](https://demo.happyaddons.com/elementor-sticky-video-widget-demo/), [Table of content](https://demo-x.happyaddons.com/elementor-table-of-content-widget-demo/), [Advanced Comparison Table](https://demo.happyaddons.com/elementor-advanced-comparison-table-widget-demo-mosaddek/), [Featured Post](https://happyaddons.com/docs/happy-addons-for-elementor-pro/happy-effects-pro/featured-post/), [Feature List](https://demo.happyaddons.com/elementor-feature-list-widget-demo/), [Advanced Toggle](https://demo.happyaddons.com/elementor-advanced-toggle-widget-demo/), [List Group](https://demo.happyaddons.com/elementor-list-group-widget-demo/), [Breadcrumbs](https://demo.happyaddons.com/elementor-breadcrumb-widget-demo/)
 
 ##🎨 Creative - Next-level visual effects for agency-grade websites
-* **[One Page Navigation](https://demo.happyaddons.com/elementor-one-page-navigation-widget-demo/)**: Smooth one-page scroll with dot navigation
-* **[Off-Canvas Content/Menu](https://demo.happyaddons.com/elementor-off-canvas-content-demo/)**: Slide-in menus and off-canvas content panels
-* **[Hot Spot](https://demo.happyaddons.com/elementor-hot-spot-widgets-demo/)**: Hotspot images with interactive tooltip overlays
-* **[Image Swap](https://demo.happyaddons.com/elementor-image-swap-widget-demo/)**: Alter images on mouse action.
-* **[Animated Text](https://demo.happyaddons.com/elementor-animated-text-widget-demo/)**: Animated headings/texts with it.
-* **[Happy Mega Menu](https://demo.happyaddons.com/elementor-happy-mega-menu-widget-demo/)**: Create MegaMenu with Elementor.
-* **[Flip Box](https://demo.happyaddons.com/elementor-flip-box-widget-demo-2/)**: 3D flip card effects with front and back content panels
-* **[Hover Box](https://demo.happyaddons.com/elementor-image-hover-box-widget-demo/)**: Animated content panels that reveal on hover
-* **[Scrolling Image](https://demo.happyaddons.com/elementor-scrolling-image-widget-demo/)**: Add horizontally scrolling images & more
-* **[Multi Scroll](https://happyaddons.com/docs/happy-addons-for-elementor-pro/happy-effects-pro/multi-scroll/)**: Split your screen into two distinct vertical columns that scroll in opposite directions
-* **[Single Image Scroll](https://demo.happyaddons.com/single-image-scroll-widget-demo/)**: Scroll on hover effect on long image.
-* **[Loop Tab](https://demo.happyaddons.com/loop-tab/)**: dynamically pull your WordPress blog posts, custom post types, or WooCommerce products into smooth-sliding tabbed layouts
+[One Page Navigation](https://demo.happyaddons.com/elementor-one-page-navigation-widget-demo/), [Off-Canvas Content/Menu](https://demo.happyaddons.com/elementor-off-canvas-content-demo/), [Hot Spot](https://demo.happyaddons.com/elementor-hot-spot-widgets-demo/), [Image Swap](https://demo.happyaddons.com/elementor-image-swap-widget-demo/), [Animated Text](https://demo.happyaddons.com/elementor-animated-text-widget-demo/), [Happy Mega Menu](https://demo.happyaddons.com/elementor-happy-mega-menu-widget-demo/), [Flip Box](https://demo.happyaddons.com/elementor-flip-box-widget-demo-2/), [Hover Box](https://demo.happyaddons.com/elementor-image-hover-box-widget-demo/), [Scrolling Image](https://demo.happyaddons.com/elementor-scrolling-image-widget-demo/), [Multi Scroll](https://happyaddons.com/docs/happy-addons-for-elementor-pro/happy-effects-pro/multi-scroll/), [Single Image Scroll](https://demo.happyaddons.com/single-image-scroll-widget-demo/), [Loop Tab](https://demo.happyaddons.com/loop-tab/)
 
 ##🎥 Slider & Carousel - Professional multi-layer sliders and controlled carousels
-* **[Advanced Slider](https://demo.happyaddons.com/elementor-advanced-slider-widget-demo/)**: It’s a slider builder.
-* **[Creative Slider](https://demo.happyaddons.com/elementor-creative-slider-widget-demo/)**: Build eye-catching carousels with advanced transition effects
-* **[Team Carousel](https://demo.happyaddons.com/elementor-team-carousel-widget-demo/)**: Add multiple team members as carousel.
-* **[Testimonial Carousel](https://demo.happyaddons.com/elementor-testimonial-carousel-widget-demo/)**: Showcase testimonials in carousel.
-* **[Logo Carousel](https://demo.happyaddons.com/elementor-logo-carousel-widget-demo/)**: Add logos in carousel styles.
-* **[Post Carousel](https://demo.happyaddons.com/elementor-post-carousel-widget-demo/)**: Create post carousels with it.
+[Advanced Slider](https://demo.happyaddons.com/elementor-advanced-slider-widget-demo/), [Creative Slider](https://demo.happyaddons.com/elementor-creative-slider-widget-demo/), [Team Carousel](https://demo.happyaddons.com/elementor-team-carousel-widget-demo/), [Testimonial Carousel](https://demo.happyaddons.com/elementor-testimonial-carousel-widget-demo/), [Logo Carousel](https://demo.happyaddons.com/elementor-logo-carousel-widget-demo/), [Post Carousel](https://demo.happyaddons.com/elementor-post-carousel-widget-demo/)
 
 ##📣 Social Media - Pull live social content directly into your pages
-* **[Instagram Feed](https://demo.happyaddons.com/elementor-instagram-feed-widget-demo/)**: Showcase instagram’s images directly.
-* **[Twitter Feed Carousel](https://demo.happyaddons.com/elementor-twitter-feed-carousel-widget-demo/)**: Create twitter feed carousels.
-* **[Facebook Feed](https://demo.happyaddons.com/elementor-facebook-feed-widget-demo/)**: Add facebook feed in site.
+[Instagram Feed](https://demo.happyaddons.com/elementor-instagram-feed-widget-demo/), [Twitter Feed Carousel](https://demo.happyaddons.com/elementor-twitter-feed-carousel-widget-demo/), [Facebook Feed](https://demo.happyaddons.com/elementor-facebook-feed-widget-demo/)
 
 [youtube https://youtu.be/kQ_GewRRNsc?si=88wIwHJKm8PgVFvM]
 
 ##📢 Marketing - Widgets that drive action and boost conversions
-* **[Pricing Table](https://demo.happyaddons.com/elementor-pricing-table-widget-demo/)**: Create advanced pricing table.
-* **[Price Menu](https://demo.happyaddons.com/elementor-price-menu-widget-demo/)**: Display restaurant food menu list.
-* **[Advanced Pricing Table](https://demo-x.happyaddons.com/advanced-pricing-table-demo/)**: Allows you to design highly flexible, conversion-optimized pricing grids complete with toggle switches
+[Pricing Table](https://demo.happyaddons.com/elementor-pricing-table-widget-demo/), [Price Menu](https://demo.happyaddons.com/elementor-price-menu-widget-demo/), [Advanced Pricing Table](https://demo-x.happyaddons.com/advanced-pricing-table-demo/)
 
 ##📊 Charts & Data - Dynamic data from any source, displayed beautifully
-* **[Advanced Data table](https://demo.happyaddons.com/elementor-advanced-datatable-widget-demo/)**: Create Data Table with GoogleSheets, TablePress, CSV, & Local Database.
-* **[Line Chart](https://demo.happyaddons.com/elementor-line-chart-widget-demo/)**: Showcase stats in line chart style.
-* **[Pie & Doughnut Chart](https://demo.happyaddons.com/elementor-pie-doughnut-chart-widget-demo/)**: Crate animated pie charts.
-* **[Polar Area Chart](https://demo.happyaddons.com/elementor-polar-area-chart-widget-demo/)**: Create polar area charts.
-* **[Radar Chart](https://demo.happyaddons.com/elementor-radar-chart-widget-demo/)**: Display data in radar chart styles.
+[Advanced Data table](https://demo.happyaddons.com/elementor-advanced-datatable-widget-demo/), [Line Chart](https://demo.happyaddons.com/elementor-line-chart-widget-demo/), [Pie & Doughnut Chart](https://demo.happyaddons.com/elementor-pie-doughnut-chart-widget-demo/), [Polar Area Chart](https://demo.happyaddons.com/elementor-polar-area-chart-widget-demo/), [Radar Chart](https://demo.happyaddons.com/elementor-radar-chart-widget-demo/)
 
 ##📝 Post & Content - Display and organize your blog content with full control
-* **[Post Grid](https://demo.happyaddons.com/elementor-post-grid-widget-demo/)**: Create post grid items.
-* **[Post Tiles](https://demo.happyaddons.com/elementor-post-tiles-widget-demo/)**: Show posts in tiles style.
-* **[Smart Post List](https://demo.happyaddons.com/elementor-smart-post-list-widget-demo/)**: One combo widget for sticky post, filterable post list.
-* **[Author List](https://demo.happyaddons.com/elementor-author-list-widget-demo/)**: Show site’s all authors in list.
+[Post Grid](https://demo.happyaddons.com/elementor-post-grid-widget-demo/), [Post Tiles](https://demo.happyaddons.com/elementor-post-tiles-widget-demo/), [Smart Post List](https://demo.happyaddons.com/elementor-smart-post-list-widget-demo/), [Author List](https://demo.happyaddons.com/elementor-author-list-widget-demo/)
 
 ##💰 WooCommerce Widgets
 Design your WooCommerce store pages inside Elementor with dedicated widgets.
 
-* **[WooCommerce Product Grid](https://demo.happyaddons.com/elementor-product-grid-widget-demo/)**: Add Woo product grids.
-* **[WooCommerce Product Carousel](https://demo.happyaddons.com/elementor-product-carousel-widget-demo/)**: Create Woo Product carousels.
-* **[WooCommerce Product Category Grid](https://demo.happyaddons.com/elementor-product-category-grid-widget-demo/)**: Create Woo product’s category grids.
-* **[WooCommerce Product Category Carousel](https://demo.happyaddons.com/elementor-product-category-carousel-widget-demo/)**: Create Woo Product category carousel.
-* **[WooCommerce Single Product](https://demo.happyaddons.com/elementor-single-product-demo/)**: Featured a single Woo product.
-* **[WooCommerce Mini Cart](https://demo.happyaddons.com/elementor-mini-cart-widget-demo/)**: Add floating mini cart for Woo stores.
+[WooCommerce Product Grid](https://demo.happyaddons.com/elementor-product-grid-widget-demo/), [WooCommerce Product Carousel](https://demo.happyaddons.com/elementor-product-carousel-widget-demo/), [WooCommerce Product Category Grid](https://demo.happyaddons.com/elementor-product-category-grid-widget-demo/), [WooCommerce Product Category Carousel](https://demo.happyaddons.com/elementor-product-category-carousel-widget-demo/), [WooCommerce Single Product](https://demo.happyaddons.com/elementor-single-product-demo/), [WooCommerce Mini Cart](https://demo.happyaddons.com/elementor-mini-cart-widget-demo/)
 
 [youtube https://youtu.be/5SNVUJumQWE?si=5iQwy_7G2gTGH7tc]
 
 ##📦 Easy Digital Downloads (EDD) Widgets
 HappyAddons includes complete EDD store support with 9 dedicated widgets - products, categories, cart, checkout, login, registration.
 
-* **[EDD Single Product](https://demo.happyaddons.com/elementor-edd-single-product-widget-demo/)**: Showcase featured EDD item.
-* **[EDD Product Grid](https://demo.happyaddons.com/elementor-edd-product-grid-widget-demo/)**: Add Easy Digital Downlaods product grid.
-* **[EDD Product Carousel](https://demo.happyaddons.com/elementor-edd-product-carousel-widget-demo/)**: Create EDD product carousels.
-* **[EDD Category Grid](https://demo.happyaddons.com/elementor-edd-category-grid-widget-demo/)**: Add EDD categories in grid style.
-* **[EDD Category Carousel](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-category-carousel/)**: Add EDD Product’s categories in carousels.
-* **[EDD Cart](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-cart/)**: Design EDD store’s cart page.
-* **[EDD Checkout](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-checkout/)**: Style EDD store’s Checkout page
-* **[EDD login](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-login/)**: Customize EDD store’s login page
-* **[EDD Registration](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-register/)**: Design EDD store’s Registration page
-* **[EDD Purchase](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-purchase/)**: Style EDD store’s Purchase page
-* **[EDD Download](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-download/)**: Customize EDD Download Page.
+[EDD Single Product](https://demo.happyaddons.com/elementor-edd-single-product-widget-demo/), [EDD Product Grid](https://demo.happyaddons.com/elementor-edd-product-grid-widget-demo/), [EDD Product Carousel](https://demo.happyaddons.com/elementor-edd-product-carousel-widget-demo/), [EDD Category Grid](https://demo.happyaddons.com/elementor-edd-category-grid-widget-demo/), [EDD Category Carousel](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-category-carousel/), [EDD Cart](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-cart/), [EDD Checkout](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-checkout/), [EDD login](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-login/), [EDD Registration](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-register/), [EDD Purchase](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-purchase/), [EDD Download](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-download/)
 
 ##💎 Premium Features
-* **[Cross Domain Copy-Paste](https://demo.happyaddons.com/cross-domain-copy-paste/)**: You can copy & paste element from one domain to another.
-* **[Unlimited Section Nesting](https://happyaddons.com/unlimited-section-nesting/)**: Add multiple nested containers & columns within one single columns or containers.
-* **[Live Copy](https://happyaddons.com/live-copy/)**: Copy designs from our demo pages & paste it in your site!
-* **[Image Masking](https://happyaddons.com/image-masking-demo/)**: Give various shapes to images by using premade styles / uploading SVG.
-* **[Theme Builder Advanced Templating Conditions](https://happyaddons.com/docs/happy-theme-builder/how-to-set-conditions-to-display-templates-pro/)**: Advanced template conditioning option, Include & exclude page/posts, or archive pages to set conditions.
-* **[Particle Effect](https://happyaddons.com/happy-particle-effect/)**: Add particle effects - Polygon, NASA, Snow & more.
-* **[Preset](https://happyaddons.com/presets-demo/)**: 400+ preset designs available in HappyAddons.
-* **[Global Badge](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/global-badge/)**: Add  badges to any Elementor widget or containers as per your need
-* **[Multi Layer Parallax](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/multi-layer-parallax/)**: Stack multiple independent images as a background layer, assigning a different scrolling speed
+[Cross Domain Copy-Paste](https://demo.happyaddons.com/cross-domain-copy-paste/), [Unlimited Section Nesting](https://happyaddons.com/unlimited-section-nesting/), [Live Copy](https://happyaddons.com/live-copy/), [Image Masking](https://happyaddons.com/image-masking-demo/), [Theme Builder Advanced Templating Conditions](https://happyaddons.com/docs/happy-theme-builder/how-to-set-conditions-to-display-templates-pro/), [Particle Effect](https://happyaddons.com/happy-particle-effect/), [Preset](https://happyaddons.com/presets-demo/), [Global Badge](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/global-badge/), [Multi Layer Parallax](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/multi-layer-parallax/)
 
 ### Privacy Policy
 

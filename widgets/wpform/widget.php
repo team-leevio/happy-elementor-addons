@@ -252,7 +252,7 @@ class WPForm extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'field_focus_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}} .wpforms-field input:focus, {{WRAPPER}} .wpforms-field-textarea textarea:focus',
@@ -671,7 +671,7 @@ class WPForm extends Base {
         $settings = $this->get_settings_for_display();
 
         if ( ! empty( $settings['form_id'] ) ) {
-            echo ha_do_shortcode( 'wpforms', [
+            echo ha_do_shortcode( 'wpforms', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by the form plugin shortcode.
                 'id' => $settings['form_id'],
             ] );
         }

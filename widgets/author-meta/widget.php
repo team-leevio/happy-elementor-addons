@@ -503,7 +503,7 @@ class Author_Meta extends Base {
                 'name' => 'author_info_button_background',
                 'label' => __('Background', 'happy-elementor-addons'),
                 'types' => ['classic', 'gradient'],
-                'exclude' => ['image'],
+                'exclude' => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                 'selector' => '{{WRAPPER}} .ha-author-posts-btn',
             ]
         );
@@ -535,7 +535,7 @@ class Author_Meta extends Base {
                 'name' => 'author_info_button_hover_background',
                 'label' => __('Background', 'happy-elementor-addons'),
                 'types' => ['classic', 'gradient'],
-                'exclude' => ['image'],
+                'exclude' => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                 'selector' => '{{WRAPPER}} .ha-author-posts-btn:hover',
             ]
         );
@@ -588,7 +588,7 @@ class Author_Meta extends Base {
 		<div <?php $this->print_render_attribute_string('author'); ?>>
 			<?php if('yes' === $settings['show_avatar']) : ?>
 				<div <?php $this->print_render_attribute_string('avatar'); ?>>
-					<?php echo $avatar; ?>
+					<?php echo $avatar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar() returns escaped markup. ?>
 				</div>
 			<?php endif; ?>
 
@@ -596,8 +596,8 @@ class Author_Meta extends Base {
 				<?php
 				if('yes' === $settings['show_author']){
 					printf('<%1$s %2$s>%3$s</%1$s>',
-					ha_escape_tags($settings['author_meta_tag']),
-					$this->get_render_attribute_string('author-title'),
+					ha_escape_tags($settings['author_meta_tag']), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+					$this->get_render_attribute_string('author-title'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
 					esc_html($display_name)
 				);
 				}

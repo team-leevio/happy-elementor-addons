@@ -501,7 +501,7 @@ class Comparison_Table extends Base {
 			Group_Control_Image_Size::get_type(),
 			[
 				'name'      => 'thumbnail',
-				'exclude'   => [ 'custom' ],
+				'exclude'   => [ 'custom' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'include'   => [],
 				'default'   => 'thumbnail',
 				'condition' => [
@@ -968,7 +968,7 @@ class Comparison_Table extends Base {
 			[
 				'name'     => 'head_background_color',
 				'types'    => ['classic', 'gradient'],
-				'exclude'  => ['image'],
+				'exclude'  => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-comparison-table-wrapper .ha-comparison-table__head',
 			]
 		);
@@ -1630,7 +1630,7 @@ class Comparison_Table extends Base {
 						<div class="ha-comparison-table__head-column-cell-title">
 							<?php
 								printf( '<%1$s class="%2$s">%3$s</%1$s>',
-									ha_escape_tags( $head['title_tag'] ),
+									ha_escape_tags( $head['title_tag'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 									'ha-comparison-table__head-column-cell-title-tag',
 									wp_kses_post( $head['column_name'] )
 								);
@@ -1660,7 +1660,7 @@ class Comparison_Table extends Base {
 						<div <?php $this->print_render_attribute_string( 'row_repeater_key' ); ?>>
 							<?php if ( ! empty( $table_cell[ $j ]['title'] ) ) : ?>
 							<div class="ha-comparison-table__row-item-cell-title">
-								<?php echo ha_kses_basic( $table_cell[ $j ]['title'] ); ?>
+								<?php echo ha_kses_basic( $table_cell[ $j ]['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?>
 
 							</div>
 							<?php endif; ?>

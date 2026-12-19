@@ -1496,7 +1496,7 @@ class Twitter_Feed extends Base {
 
 						<div class="ha-tweet-author">
 							<?php if ( $settings['show_user_image'] == 'yes' ) : ?>
-								<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" <?php echo $link_target;?>>
+								<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 									<img
 										src="<?php echo esc_url( $item['user']['profile_image_url_https'] ); ?>"
 										alt="<?php echo esc_attr( $item['user']['name'] ); ?>"
@@ -1507,13 +1507,13 @@ class Twitter_Feed extends Base {
 
 							<div class="ha-tweet-user">
 								<?php if ( $settings['show_name'] == 'yes' ) : ?>
-									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-author-name" <?php echo $link_target;?>>
+									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-author-name" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 										<?php echo esc_html( $item['user']['name'] ); ?>
 									</a>
 								<?php endif; ?>
 
 								<?php if ( $settings['show_user_name'] == 'yes' ) : ?>
-									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-username" <?php echo $link_target;?>>
+									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-username" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 										<?php echo esc_html( $settings['user_name'] ); ?>
 									</a>
 								<?php endif; ?>
@@ -1525,7 +1525,7 @@ class Twitter_Feed extends Base {
 								<?php echo esc_html( $description ); ?>
 
 								<?php if ( $settings['read_more'] == 'yes' ) : ?>
-									<a href="<?php echo esc_url( '//twitter.com/' . $item['user']['screen_name'] . '/status/' . $item['id'] ); ?>" <?php echo $link_target;?>>
+									<a href="<?php echo esc_url( '//twitter.com/' . $item['user']['screen_name'] . '/status/' . $item['id'] ); ?>" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 										<?php echo esc_html( $settings['read_more_text'] ); ?>
 									</a>
 								<?php endif; ?>
@@ -1533,7 +1533,7 @@ class Twitter_Feed extends Base {
 
 							<?php if ( $settings['show_date'] == 'yes' ) : ?>
 								<div class="ha-tweet-date">
-									<?php echo esc_html( date("M d Y, g:i a", strtotime( $item['created_at'] ) ) ); ?>
+									<?php echo esc_html( gmdate("M d Y, g:i a", strtotime( $item['created_at'] ) ) ); ?>
 								</div>
 							<?php endif; ?>
 						</div>

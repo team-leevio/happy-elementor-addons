@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
-	<?php echo Utils::get_meta_viewport( 'theme-builder' ); ?>
+	<?php echo Utils::get_meta_viewport( 'theme-builder' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by Elementor. ?>
     <?php if (!current_theme_supports('title-tag')) : ?>
         <title>
             <?php echo esc_html( wp_get_document_title() ); ?>
@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         // echo \Happy_Addons\Elementor\Classes\Theme_Builder::render_builder_data($template[0]);
 
         // $template = \Happy_Addons\Elementor\Condition_Manager::instance()->get_location_templates('header');
-        echo \Happy_Addons\Elementor\Classes\Theme_Builder::instance()->render_builder_data_location('header');
+        echo \Happy_Addons\Elementor\Classes\Theme_Builder::instance()->render_builder_data_location('header'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
         ?>
     </div>
     <?php do_action('happyaddons/template/after_header'); ?>

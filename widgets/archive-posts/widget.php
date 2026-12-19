@@ -136,7 +136,7 @@ class Archive_Posts extends Base {
             [
                 'name' => 'thumbnail_size',
                 'default' => 'medium',
-                'exclude' => ['custom'],
+                'exclude' => ['custom'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                 'condition' => [
                     'thumbnail!' => 'none',
                 ],
@@ -196,7 +196,7 @@ class Archive_Posts extends Base {
                 'label' => esc_html__('Excerpt Length', 'happy-elementor-addons'),
                 'type' => Controls_Manager::NUMBER,
                 /** This filter is documented in wp-includes/formatting.php */
-                'default' => apply_filters('excerpt_length', 25),
+                'default' => apply_filters('excerpt_length', 25), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
                 'condition' => [
                     'show_excerpt' => 'yes',
                 ],
@@ -1173,7 +1173,7 @@ class Archive_Posts extends Base {
 
                     $this->get_pagination($this->query);
                 } else {
-                    echo ha_kses_intermediate( $this->settings['nothing_found_message'] );
+                    echo ha_kses_intermediate( $this->settings['nothing_found_message'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses().
                 }
             }
 
@@ -1316,7 +1316,7 @@ class Archive_Posts extends Base {
         if ('yes' === $show_title && get_the_title()) {
             printf(
                 '<%1$s %2$s><a href="%3$s">%4$s</a></%1$s>',
-                ha_escape_tags( $title_tag, 'h2' ),
+                ha_escape_tags( $title_tag, 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
                 'class="ha-archive-posts-title"',
                 esc_url(get_the_permalink(get_the_ID())),
                 esc_html(get_the_title())
@@ -1392,7 +1392,7 @@ class Archive_Posts extends Base {
         }
     ?>
         <div class="ha-archive-posts-excerpt">
-            <?php printf('<p>%1$s</p>', ha_get_excerpt(get_the_ID(), $excerpt_length)); ?>
+            <?php printf('<p>%1$s</p>', esc_html(ha_get_excerpt(get_the_ID(), $excerpt_length))); ?>
         </div>
 	<?php
     }
@@ -1403,7 +1403,7 @@ class Archive_Posts extends Base {
                 '<div class="%1$s"><a href="%2$s" %3$s>%4$s</a></div>',
                 'ha-archive-posts-readmore',
                 esc_url(get_the_permalink(get_the_ID())),
-                $this->get_optional_link_attributes_html(),
+                $this->get_optional_link_attributes_html(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
                 esc_html($read_more_text)
             );
         }

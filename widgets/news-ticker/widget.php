@@ -513,7 +513,7 @@ class News_Ticker extends Base {
 						<li <?php $this->print_render_attribute_string( 'item' ); ?>>
 							<?php
 								printf( '<%1$s class="ha-news-ticker-title"><a href="%2$s">%3$s</a></%1$s>',
-									ha_escape_tags( $settings['title_tag'], 'h2' ),
+									ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 									esc_url( get_the_permalink($key) ),
 									esc_html( $value )
 								);

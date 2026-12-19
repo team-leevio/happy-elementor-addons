@@ -251,9 +251,9 @@ class Gradient_Heading extends Base {
 		}
 
 		printf( '<%1$s %2$s>%3$s</%1$s>',
-			ha_escape_tags( $settings['title_tag'], 'h2' ),
-			$this->get_render_attribute_string( 'title' ),
-			$title
+			ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+			$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+			$title // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered by ha_kses_basic() when built.
 		);
 	}
 

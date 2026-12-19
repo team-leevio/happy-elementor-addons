@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 get_header();
 
 // Keep the following line after `wp_head()` call, to ensure it's not overridden by another templates.
-echo \Elementor\Utils::get_meta_viewport('canvas');
+echo \Elementor\Utils::get_meta_viewport('canvas'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by Elementor.
 
 /**
  * Before canvas page template content.
@@ -21,7 +21,7 @@ echo \Elementor\Utils::get_meta_viewport('canvas');
  *
  * @since 1.0.0
  */
-do_action('elementor/page_templates/canvas/before_content');
+do_action('elementor/page_templates/canvas/before_content'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 if (!\Elementor\Plugin::$instance->preview->is_preview_mode()) {
 	do_action('happyaddons_theme_builder_render');
@@ -36,6 +36,6 @@ if (!\Elementor\Plugin::$instance->preview->is_preview_mode()) {
  *
  * @since 1.0.0
  */
-do_action('elementor/page_templates/canvas/after_content');
+do_action('elementor/page_templates/canvas/after_content'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 get_footer();

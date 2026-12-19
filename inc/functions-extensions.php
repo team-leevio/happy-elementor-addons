@@ -16,7 +16,7 @@ if (! function_exists('ha_is_adminbar_menu_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_adminbar_menu_enabled() {
+	function ha_is_adminbar_menu_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/adminbar_menu', true);
 	}
 }
@@ -27,7 +27,7 @@ if (! function_exists('ha_is_background_overlay_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_background_overlay_enabled() {
+	function ha_is_background_overlay_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/background_overlay', true);
 	}
 }
@@ -38,7 +38,7 @@ if (! function_exists('ha_is_css_transform_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_css_transform_enabled() {
+	function ha_is_css_transform_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/css_transform', true);
 	}
 }
@@ -49,7 +49,7 @@ if (! function_exists('ha_is_floating_effects_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_floating_effects_enabled() {
+	function ha_is_floating_effects_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/floating_effects', true);
 	}
 }
@@ -60,7 +60,7 @@ if (! function_exists('ha_is_grid_layer_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_grid_layer_enabled() {
+	function ha_is_grid_layer_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/grid_layer', true);
 	}
 }
@@ -71,7 +71,7 @@ if (! function_exists('ha_is_wrapper_link_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_wrapper_link_enabled() {
+	function ha_is_wrapper_link_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/wrapper_link', true);
 	}
 }
@@ -82,7 +82,7 @@ if (! function_exists('ha_is_happy_clone_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_happy_clone_enabled() {
+	function ha_is_happy_clone_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/happy_clone', true);
 	}
 }
@@ -93,7 +93,7 @@ if (! function_exists('ha_is_on_demand_cache_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_on_demand_cache_enabled() {
+	function ha_is_on_demand_cache_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/on_demand_cache', true);
 	}
 }
@@ -104,7 +104,7 @@ if (! function_exists('ha_is_equal_height_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_equal_height_enabled() {
+	function ha_is_equal_height_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/equal_height', true);
 	}
 }
@@ -116,7 +116,7 @@ if (! function_exists('ha_is_shape_divider_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_shape_divider_enabled() {
+	function ha_is_shape_divider_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters('happyaddons/extensions/shape_divider', true);
 	}
 }
@@ -127,7 +127,7 @@ if (! function_exists('ha_is_liquid_glass_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_liquid_glass_enabled() {
+	function ha_is_liquid_glass_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters( 'happyaddons/extensions/liquid_glass', true );
 	}
 }
@@ -138,7 +138,7 @@ if (! function_exists('ha_is_background_hover_effect_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_background_hover_effect_enabled() {
+	function ha_is_background_hover_effect_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters( 'happyaddons/extensions/background_hover_effect', true );
 	}
 }
@@ -149,7 +149,7 @@ if (! function_exists('ha_is_foreground_overlay_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_foreground_overlay_enabled() {
+	function ha_is_foreground_overlay_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters( 'happyaddons/extensions/foreground_overlay', true );
 	}
 }
@@ -160,7 +160,7 @@ if (! function_exists('ha_is_button_fixed_size_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_button_fixed_size_enabled() {
+	function ha_is_button_fixed_size_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters( 'happyaddons/extensions/button_fixed_size', true );
 	}
 }
@@ -171,7 +171,7 @@ if (! function_exists('ha_is_widget_background_overlay_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_widget_background_overlay_enabled() {
+	function ha_is_widget_background_overlay_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters( 'happyaddons/extensions/widget_background_overlay', true );
 	}
 }
@@ -182,7 +182,7 @@ if (! function_exists('ha_is_text_stroke_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_text_stroke_enabled() {
+	function ha_is_text_stroke_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters( 'happyaddons/extensions/text_stroke', true );
 	}
 }
@@ -193,7 +193,7 @@ if (! function_exists('ha_is_scroll_flow_enabled')) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_scroll_flow_enabled() {
+	function ha_is_scroll_flow_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return apply_filters( 'happyaddons/extensions/scroll_flow', true );
 	}
 }
@@ -204,7 +204,7 @@ if ( ! function_exists( 'ha_is_atomic_integration_enabled' ) ) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_atomic_integration_enabled() {
+	function ha_is_atomic_integration_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return \Happy_Addons\Elementor\Classes\Atomic_Manager::is_enabled();
 	}
 }
@@ -215,7 +215,7 @@ if ( ! function_exists( 'ha_is_atomic_environment_supported' ) ) {
 	 *
 	 * @return bool
 	 */
-	function ha_is_atomic_environment_supported() {
+	function ha_is_atomic_environment_supported() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return \Happy_Addons\Elementor\Classes\Atomic_Manager::is_environment_supported();
 	}
 }

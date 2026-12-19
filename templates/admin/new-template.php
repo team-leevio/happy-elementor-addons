@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 
 use Happy_Addons\Elementor\Classes\Theme_Builder;
 
@@ -126,7 +127,7 @@ foreach ( $types as $value => $type_title ) {
 										$option = '<option value="' . absint( $page->ID ) . '">';
 										$option .= esc_html( $page->post_title );
 										$option .= '</option>';
-										echo $option;
+										echo $option; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with absint() and esc_html().
 									}
 								?>
 								</select>

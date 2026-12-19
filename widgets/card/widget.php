@@ -585,7 +585,7 @@ class Card extends Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'image_box_shadow',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-card-figure img',
@@ -843,7 +843,7 @@ class Card extends Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'badge_box_shadow',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-badge',
@@ -855,7 +855,7 @@ class Card extends Base {
 			[
 				'name' => 'badge_typography',
 				'label' => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'line_height'
 				],
 				'default' => [
@@ -1155,9 +1155,9 @@ class Card extends Base {
 
 		<?php if ( $settings['image']['url'] || $settings['image']['id'] ) : ?>
 			<figure class="ha-card-figure">
-				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); ?>
+				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
 				<?php if ( $settings['badge_text'] ) : ?>
-					<div <?php echo $this->get_render_attribute_string( 'badge_text' ); ?>><?php echo ha_kses_intermediate( $settings['badge_text'] ); ?></div>
+					<div <?php $this->print_render_attribute_string( 'badge_text' ); ?>><?php echo ha_kses_intermediate( $settings['badge_text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></div>
 				<?php endif; ?>
 			</figure>
 		<?php endif; ?>
@@ -1167,16 +1167,16 @@ class Card extends Base {
 			<?php
 			if ( $settings['title' ] ) :
 				printf( '<%1$s %2$s>%3$s</%1$s>',
-					ha_escape_tags( $settings['title_tag'] ),
-					$this->get_render_attribute_string( 'title' ),
-					ha_kses_basic( $settings['title' ] )
+					ha_escape_tags( $settings['title_tag'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+					$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+					ha_kses_basic( $settings['title' ] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 					);
 			endif;
 			?>
 
 			<?php if ( $settings['description'] ) : ?>
-				<div <?php echo $this->get_render_attribute_string( 'description' ); ?>>
-					<p><?php echo ha_kses_intermediate( $settings['description'] ); ?></p>
+				<div <?php $this->print_render_attribute_string( 'description' ); ?>>
+					<p><?php echo ha_kses_intermediate( $settings['description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 				</div>
 			<?php endif; ?>
 

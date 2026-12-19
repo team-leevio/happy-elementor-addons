@@ -717,10 +717,10 @@
 										]
 									);
 
-									echo $this->ha_get_svg_from_icon(
+									echo $this->ha_get_svg_from_icon( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
 										$settings['ha_font_icon'],
 										[
-											'id'         => 'ha-svg-icon-' . ha_safe_element_id( $this->get_id() ),
+											'id'         => 'ha-svg-icon-' . ha_safe_element_id( $this->get_id() ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_safe_element_id() strips unsafe characters.
 											'class'      => 'ha-svg-icon',
 											'data-start' => 'manual'
 										]
@@ -730,7 +730,7 @@
 
 					<?php } else { ?>
 
-						<?php echo self::sanitize_custom_svg( $settings['ha_custom_svg'] ); ?>
+						<?php echo self::sanitize_custom_svg( $settings['ha_custom_svg'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered or kses-sanitized markup. ?>
 
 					<?php } ?>
 

@@ -1681,8 +1681,8 @@ use Elementor\Group_Control_Typography;
 
 					$(document).ready(function() {
 
-						let isEnable = "<?php echo $enableInitialCursor; ?>";
-						let isEnableLazyMove = "<?php echo $enableLazyMove; ?>";
+						let isEnable = "<?php echo esc_js( $enableInitialCursor ); ?>";
+						let isEnableLazyMove = "<?php echo esc_js( $enableLazyMove ); ?>";
 						let speed = isEnableLazyMove ? '0.7' : '0.2';
 
 						if (typeof haCursor == 'undefined' || haCursor == null) {
@@ -1772,8 +1772,8 @@ use Elementor\Group_Control_Typography;
 
 					$(document).ready(function() {
 
-						let isEnable = "<?php echo $enableInitialCursor; ?>";
-						let isEnableLazyMove = "<?php echo $enableLazyMove; ?>";
+						let isEnable = "<?php echo esc_js( $enableInitialCursor ); ?>";
+						let isEnableLazyMove = "<?php echo esc_js( $enableLazyMove ); ?>";
 						let speed = isEnableLazyMove ? '0.7' : '0.2';
 
 						if( !isEnable ) {

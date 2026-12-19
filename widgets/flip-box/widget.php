@@ -155,7 +155,7 @@ class Flip_Box extends Base {
             [
                 'name' => 'front_icon_thumbnail',
                 'default' => 'thumbnail',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'full',
                     'shop_catalog',
                     'shop_single',
@@ -283,7 +283,7 @@ class Flip_Box extends Base {
             [
                 'name' => 'back_icon_thumbnail',
                 'default' => 'thumbnail',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'full',
                     'shop_catalog',
                     'shop_single',
@@ -1228,9 +1228,9 @@ class Flip_Box extends Base {
         }
         ?>
 
-        <div <?php echo $this->get_render_attribute_string( 'display' ); ?>>
+        <div <?php $this->print_render_attribute_string( 'display' ); ?>>
 
-            <div <?php echo $this->get_render_attribute_string( 'flip-position' ); ?>>
+            <div <?php $this->print_render_attribute_string( 'flip-position' ); ?>>
                 <div class="ha-flip-box-inner-wrapper">
                     <div class="ha-flip-box-front">
                         <div class="ha-flip-box-front-inner">
@@ -1242,18 +1242,18 @@ class Flip_Box extends Base {
                                 <?php endif; ?>
                                 <?php if ( $settings['front_icon_image'] ) : ?>
                                     <div class="ha-flip-icon">
-                                        <?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'front_icon_thumbnail', 'front_icon_image' ); ?>
+                                        <?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'front_icon_thumbnail', 'front_icon_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
                                     </div>
                                 <?php endif; ?>
                             </div>
 
                             <div class="ha-text">
                                 <?php if ( $settings['front_title'] ) : ?>
-                                    <h2 <?php echo $this->get_render_attribute_string( 'front_title' ); ?>><?php echo ha_kses_basic( $settings['front_title'] ); ?></h2>
+                                    <h2 <?php $this->print_render_attribute_string( 'front_title' ); ?>><?php echo ha_kses_basic( $settings['front_title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></h2>
                                 <?php endif; ?>
 
                                 <?php if ( $settings['front_description'] ) : ?>
-                                    <p <?php echo $this->get_render_attribute_string( 'front_description' ); ?>><?php echo ha_kses_basic( $settings['front_description'] ); ?></p>
+                                    <p <?php $this->print_render_attribute_string( 'front_description' ); ?>><?php echo ha_kses_basic( $settings['front_description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -1269,18 +1269,18 @@ class Flip_Box extends Base {
                                 <?php endif; ?>
                                 <?php if ( $settings['back_icon_image'] ) : ?>
                                     <div class="ha-flip-icon">
-                                        <?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'back_icon_thumbnail', 'back_icon_image' ); ?>
+                                        <?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'back_icon_thumbnail', 'back_icon_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
                                     </div>
                                 <?php endif; ?>
                             </div>
 
                             <div class="ha-text">
                                 <?php if ( $settings['back_title'] ) : ?>
-                                    <h2 <?php echo $this->get_render_attribute_string( 'back_title' ); ?>><?php echo ha_kses_basic( $settings['back_title'] ); ?></h2>
+                                    <h2 <?php $this->print_render_attribute_string( 'back_title' ); ?>><?php echo ha_kses_basic( $settings['back_title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></h2>
                                 <?php endif; ?>
 
                                 <?php if ( $settings['back_description'] ) : ?>
-                                    <p <?php echo $this->get_render_attribute_string( 'back_description' ) ?>><?php echo ha_kses_intermediate( $settings['back_description'] ); ?></p>
+                                    <p <?php $this->print_render_attribute_string( 'back_description' ); ?>><?php echo ha_kses_intermediate( $settings['back_description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
                                 <?php endif; ?>
                             </div>
 

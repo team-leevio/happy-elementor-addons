@@ -648,7 +648,7 @@ class Atomic_Manager {
 		}, $ids );
 
 		echo '<style id="happy-atomic-prehide">@media (prefers-reduced-motion:no-preference){'
-			. implode( ',', $selectors )
+			. implode( ',', $selectors ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ids are stripped to [A-Za-z0-9_-] above.
 			. '{visibility:hidden;animation:ha-atomic-reveal 0s 3s forwards}}@keyframes ha-atomic-reveal{to{visibility:visible}}</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 		wp_add_inline_script(

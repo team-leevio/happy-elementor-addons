@@ -361,7 +361,7 @@ class Image_Compare extends Base {
             [
                 'name' => 'box_border',
                 'selector' => '{{WRAPPER}} .twentytwenty-handle',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                      'color'
                 ]
             ]
@@ -556,13 +556,13 @@ class Image_Compare extends Base {
 
         $this->add_render_attribute( 'container', 'data-happy-settings', self::get_data_settings( $settings ) );
         ?>
-        <div <?php echo $this->get_render_attribute_string( 'container' ); ?>>
+        <div <?php $this->print_render_attribute_string( 'container' ); ?>>
             <?php if ( $settings['before_image']['url'] || $settings['before_image']['id'] ) :
                 $this->add_render_attribute( 'before_image', 'src', $settings['before_image']['url'] );
                 $this->add_render_attribute( 'before_image', 'alt', Control_Media::get_image_alt( $settings['before_image'] ) );
                 $this->add_render_attribute( 'before_image', 'title', Control_Media::get_image_title( $settings['before_image'] ) );
                 $settings['hover_animation'] = 'disable-animation'; // hack to prevent image hover animation
-                echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'before_image' );
+                echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'before_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup.
             endif;
 
             if ( $settings['after_image']['url'] || $settings['after_image']['id'] ) :
@@ -570,7 +570,7 @@ class Image_Compare extends Base {
                 $this->add_render_attribute( 'after_image', 'alt', Control_Media::get_image_alt( $settings['after_image'] ) );
                 $this->add_render_attribute( 'after_image', 'title', Control_Media::get_image_title( $settings['after_image'] ) );
                 $settings['hover_animation'] = 'disable-animation'; // hack to prevent image hover animation
-                echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'after_image' );
+                echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'after_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup.
             endif; ?>
         </div>
         <?php

@@ -44,7 +44,7 @@ class Review {
             $rated        = esc_url( wp_nonce_url( add_query_arg( 'ha_rated', '1', self::ha_current_admin_url() ), 'ha_review_notice' ) );
             $reviewurl    = esc_url( 'https://wordpress.org/support/plugin/happy-elementor-addons/reviews/#new-post' );
 
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static admin notice markup; every dynamic value is escaped before it is passed in.
+            // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- static admin notice markup; every dynamic value is escaped before it is passed in.
             /* translators: 1: review URL, 2: already-rated URL, 3: remind-me-later URL, 4: dismiss URL */
             printf( __( '<div class="notice ha-review-notice ha-review-notice--extended">
                 <div class="ha-review-notice__aside">
@@ -61,6 +61,7 @@ class Review {
                     </div>
                 </div>
             </div>', 'happy-elementor-addons' ), $reviewurl, $rated, $remind_me, $dont_disturb );
+            // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
         }
     }
 

@@ -961,7 +961,7 @@ class Post_Tab extends Base {
 		// Translate the saved term IDs to the current language (returns the originals when WPML is inactive)
 		$terms_ids = array_map(
 			static function ( $term_id ) use ( $taxonomy ) {
-				return apply_filters( 'wpml_object_id', $term_id, $taxonomy, true );
+				return apply_filters( 'wpml_object_id', $term_id, $taxonomy, true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 			},
 			(array) $terms_ids
 		);
@@ -1066,7 +1066,7 @@ class Post_Tab extends Base {
 									<?php
 										printf(
 											'<%1$s class="ha-post-tab-title"><a href="%2$s">%3$s</a></%1$s>',
-											ha_escape_tags( $settings['title_tag'], 'h2' ),
+											ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 											esc_url( get_the_permalink( $post->ID ) ),
 											esc_html( $post->post_title )
 										);

@@ -224,7 +224,7 @@ class Logo_Grid extends Base {
                 'name' => 'thumbnail',
                 'default' => 'large',
                 'separator' => 'before',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'custom'
                 ]
             ]
@@ -500,7 +500,7 @@ class Logo_Grid extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'grid_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}}.ha-logo-grid--tictactoe .ha-logo-grid-wrapper, {{WRAPPER}}.ha-logo-grid--border .ha-logo-grid-wrapper, {{WRAPPER}}.ha-logo-grid--box .ha-logo-grid-item'

@@ -405,7 +405,7 @@ class Image_Hover_Effect extends Base {
 				'label' => __('Background', 'happy-elementor-addons'),
 				'show_label' => true,
 				'types' => ['classic', 'gradient'],
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'classic' => 'image'
 				],
 				'selector' => '{{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig, {{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig.ha-effect-sadie .ha-ihe-caption::before',
@@ -429,7 +429,7 @@ class Image_Hover_Effect extends Base {
 				'label' => __('Background', 'happy-elementor-addons'),
 				'show_label' => true,
 				'types' => ['classic', 'gradient'],
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'classic' => 'image'
 				],
 				'selector' => '{{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig:hover, {{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig.ha-effect-sadie:hover .ha-ihe-caption::before',
@@ -463,12 +463,12 @@ class Image_Hover_Effect extends Base {
 						<?php endif; ?>
 						<?php
 						printf( '<%1$s class="ha-ihe-title">%2$s</%1$s>',
-							ha_escape_tags( $settings['title_tag'], 'h2' ),
-							ha_kses_intermediate($settings['hover_title'])
+							ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+							ha_kses_intermediate($settings['hover_title']) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses().
 						);
 						?>
 						<?php if ($settings['hover_effect'] != 'ha-effect-honey') : ?>
-							<p class="ha-ihe-desc"><?php echo ha_kses_intermediate($settings['hover_description']); ?></p>
+							<p class="ha-ihe-desc"><?php echo ha_kses_intermediate($settings['hover_description']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 						<?php endif; ?>
 						<?php if ($settings['hover_effect'] == 'ha-effect-lily') : ?>
 						</div>

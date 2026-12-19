@@ -812,7 +812,7 @@ class Mailchimp extends Base {
 				'label'    => esc_html__( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
 				'selector' => '{{WRAPPER}} .ha-mc-input input',
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'image',
 				],
 			]
@@ -1052,7 +1052,7 @@ class Mailchimp extends Base {
 				'label'    => esc_html__( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
 				'selector' => '{{WRAPPER}} .ha-mc-input .ha-mc-icon-wrapper',
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'image',
 				],
 			]
@@ -1317,7 +1317,7 @@ class Mailchimp extends Base {
 				'label'    => esc_html__( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
 				'selector' => '{{WRAPPER}} .ha-mc-button',
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'image',
 				],
 			]
@@ -1351,7 +1351,7 @@ class Mailchimp extends Base {
 				'label'    => esc_html__( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
 				'selector' => '{{WRAPPER}} .ha-mc-button:hover',
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'image',
 				],
 			]

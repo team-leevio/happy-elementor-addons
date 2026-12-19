@@ -268,7 +268,7 @@ class Event_Calendar extends Base {
 				'label'     => 'Thumbnail Size',
 				'default'   => 'thumbnail',
 				'separator' => 'before',
-				'exclude'   => [
+				'exclude'   => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'custom',
 				],
 			]
@@ -301,7 +301,7 @@ class Event_Calendar extends Base {
 			[
 				'label'     => __( 'Start Date', 'happy-elementor-addons' ),
 				'type'      => Controls_Manager::DATE_TIME,
-				'default'   => date( 'Y-m-d H:i', current_time( 'timestamp', 0 ) ),
+				'default'   => gmdate( 'Y-m-d H:i', current_time( 'timestamp', 0 ) ),
 				'condition' => [
 					'all_day' => '',
 				],
@@ -313,7 +313,7 @@ class Event_Calendar extends Base {
 			[
 				'label'     => __( 'End Date', 'happy-elementor-addons' ),
 				'type'      => Controls_Manager::DATE_TIME,
-				'default'   => date( 'Y-m-d H:i', strtotime( '+59 minute', current_time( 'timestamp', 0 ) ) ),
+				'default'   => gmdate( 'Y-m-d H:i', strtotime( '+59 minute', current_time( 'timestamp', 0 ) ) ),
 				'condition' => [
 					'all_day' => '',
 				],
@@ -326,7 +326,7 @@ class Event_Calendar extends Base {
 				'label'          => __( 'Start Date', 'happy-elementor-addons' ),
 				'type'           => Controls_Manager::DATE_TIME,
 				'picker_options' => ['enableTime' => false],
-				'default'        => date( 'Y-m-d', current_time( 'timestamp', 0 ) ),
+				'default'        => gmdate( 'Y-m-d', current_time( 'timestamp', 0 ) ),
 				'condition'      => [
 					'all_day' => 'yes',
 				],
@@ -339,7 +339,7 @@ class Event_Calendar extends Base {
 				'label'          => __( 'End Date', 'happy-elementor-addons' ),
 				'type'           => Controls_Manager::DATE_TIME,
 				'picker_options' => ['enableTime' => false],
-				'default'        => date( 'Y-m-d', current_time( 'timestamp', 0 ) ),
+				'default'        => gmdate( 'Y-m-d', current_time( 'timestamp', 0 ) ),
 				'condition'      => [
 					'all_day' => 'yes',
 				],
@@ -516,7 +516,7 @@ class Event_Calendar extends Base {
 			[
 				'label'   => __( 'Start Date', 'happy-elementor-addons' ),
 				'type'    => Controls_Manager::DATE_TIME,
-				'default' => date( 'Y-m-d H:i', current_time( 'timestamp', 0 ) ),
+				'default' => gmdate( 'Y-m-d H:i', current_time( 'timestamp', 0 ) ),
 			]
 		);
 
@@ -525,7 +525,7 @@ class Event_Calendar extends Base {
 			[
 				'label'   => __( 'End Date', 'happy-elementor-addons' ),
 				'type'    => Controls_Manager::DATE_TIME,
-				'default' => date( 'Y-m-d H:i', strtotime( '+6 months', current_time( 'timestamp', 0 ) ) ),
+				'default' => gmdate( 'Y-m-d H:i', strtotime( '+6 months', current_time( 'timestamp', 0 ) ) ),
 			]
 		);
 
@@ -1023,7 +1023,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'topbar_title_typography',
 				'label'    => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 				],
 				'selector' => '{{WRAPPER}} .ha-ec-wrapper .fc-toolbar h2.fc-toolbar-title',
@@ -1080,7 +1080,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'topbar_buttons_typography',
 				'label'    => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 				],
 				'selector' => '{{WRAPPER}} .ha-ec-wrapper .fc-toolbar.fc-header-toolbar button.fc-button',
@@ -1092,6 +1092,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'topbar_buttons_border',
 				'label'    => __( 'Border', 'happy-elementor-addons' ),
+				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'exclude'  => ['color'], //remove border color
 				'selector' => '{{WRAPPER}} .ha-ec-wrapper .fc-toolbar.fc-header-toolbar button.fc-button',
 			]
@@ -1450,7 +1451,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'event_popup_title_typography',
 				'label'    => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 				],
 				'selector' => '{{WRAPPER}} .ha-ec-popup-wrapper .ha-ec-popup-content h3',
@@ -1501,7 +1502,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'event_popup_desc_typography',
 				'label'    => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 				],
 				'selector' => '{{WRAPPER}} .ha-ec-popup-wrapper p.ha-ec-popup-desc',
@@ -1535,7 +1536,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'event_popup_readmore_typography',
 				'label'    => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 				],
 				'selector' => '{{WRAPPER}} .ha-ec-popup-wrapper a.ha-ec-popup-readmore-link',
@@ -1717,7 +1718,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'event_popup_meta_title_typography',
 				'label'    => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 				],
 				'selector' => '{{WRAPPER}} .ha-ec-popup-wrapper .ha-ec-popup-content ul li .ha-ec-time-title,{{WRAPPER}} .ha-ec-popup-wrapper .ha-ec-popup-content ul li .ha-ec-guest-title,{{WRAPPER}} .ha-ec-popup-wrapper .ha-ec-popup-content ul li .ha-ec-location-title',
@@ -1751,7 +1752,7 @@ class Event_Calendar extends Base {
 			[
 				'name'     => 'event_popup_meta_content_typography',
 				'label'    => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 				],
 				'selector' => '{{WRAPPER}} .ha-ec-popup-wrapper .ha-ec-popup-content ul li .ha-ec-event-time,{{WRAPPER}} .ha-ec-popup-wrapper .ha-ec-popup-content ul li .ha-ec-event-guest,{{WRAPPER}} .ha-ec-popup-wrapper .ha-ec-popup-content ul li .ha-ec-event-location',
@@ -1811,7 +1812,7 @@ class Event_Calendar extends Base {
 
 		if ( $data ) :?>
 			<div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
-				<script> window['HaECjson<?php echo ha_safe_element_id( $this->get_id() ); ?>'] = <?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>; </script>
+				<script> window['HaECjson<?php echo ha_safe_element_id( $this->get_id() ); ?>'] = <?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_safe_element_id() strips unsafe characters. ?>; </script>
 				<div <?php $this->print_render_attribute_string( 'event-calendar' ); ?>></div>
 			</div>
 
@@ -1833,14 +1834,14 @@ class Event_Calendar extends Base {
 
 				if ( $event['all_day'] == 'yes' ) {
 					$start = $event['start_date_allday'];
-					$end   = date( 'Y-m-d', strtotime( '+1 days', strtotime( $event['end_date_allday'] ) ) );
+					$end   = gmdate( 'Y-m-d', strtotime( '+1 days', strtotime( $event['end_date_allday'] ) ) );
 
 					$colors['textColor']       = ! empty( $event['text_color'] ) ? $event['text_color'] : '';
 					$colors['backgroundColor'] = ! empty( $event['bg_color'] ) ? $event['bg_color'] : '';
 
 				} else {
 					$start = $event['start_date'];
-					$end   = date( 'Y-m-d H:i', strtotime( $event['end_date'] ) ) . ':01';
+					$end   = gmdate( 'Y-m-d H:i', strtotime( $event['end_date'] ) ) . ':01';
 				}
 
 				$image = ! empty( $event['image']['url'] ) ? esc_url( $event['image']['url'] ) : '';
@@ -1892,12 +1893,12 @@ class Event_Calendar extends Base {
 		$arg = [
 			'key'          => $settings['google_calendar_api_key'],
 			'maxResults'   => $settings['google_calendar_max_item'],
-			'timeMin'      => rawurlencode( date( 'c', $start_date ) ),
+			'timeMin'      => rawurlencode( gmdate( 'c', $start_date ) ),
 			'singleEvents' => 'true',
 		];
 
 		if ( ! empty( $end_date ) && $end_date > $start_date ) {
-			$arg['timeMax'] = rawurlencode( date( 'c', $end_date ) );
+			$arg['timeMax'] = rawurlencode( gmdate( 'c', $end_date ) );
 		}
 
 		$transient_key = 'ha_ec_google_calendar_' . md5( rawurlencode( $settings['google_calendar_id'] ) . implode( '', $arg ) );
@@ -2014,7 +2015,7 @@ class Event_Calendar extends Base {
 			$end   = tribe_get_end_date( $event->ID, true, $date_format );
 			if ( $all_day == 'yes' ) {
 				// $end   = date( 'Y-m-d', strtotime( '+1 days', strtotime( $event['end_date_allday'] ) ) );
-				$end   = date( 'Y-m-d', strtotime( '+1 days', strtotime( tribe_get_end_date( $event->ID, true, $date_format ) ) ) );
+				$end   = gmdate( 'Y-m-d', strtotime( '+1 days', strtotime( tribe_get_end_date( $event->ID, true, $date_format ) ) ) );
 			}
 
 			$image = get_the_post_thumbnail_url( $event->ID );
@@ -2088,7 +2089,7 @@ class Event_Calendar extends Base {
 
 					</div>
 				</div>';
-		echo $popup;
+		echo $popup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when built.
 	}
 
 	public function render_svg_icon( $icon_name ) {

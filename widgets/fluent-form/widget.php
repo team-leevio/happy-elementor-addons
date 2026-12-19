@@ -261,7 +261,7 @@ class Fluent_Form extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'field_focus_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}} .ff-el-form-control:not(select):focus',
@@ -724,7 +724,7 @@ class Fluent_Form extends Base {
         $settings = $this->get_settings_for_display();
 
         if ( ! empty( $settings['form_id'] ) ) {
-            echo ha_do_shortcode( 'fluentform', [
+            echo ha_do_shortcode( 'fluentform', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by the form plugin shortcode.
                 'id' => $settings['form_id'],
 			] );
         }

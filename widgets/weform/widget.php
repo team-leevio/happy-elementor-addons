@@ -286,7 +286,7 @@ class WeForm extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'field_focus_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}} .wpuf-form-add.wpuf-style ul.wpuf-form .wpuf-fields input:focus:not(.weforms_submit_btn), {{WRAPPER}} .wpuf-form-add.wpuf-style ul.wpuf-form .wpuf-fields textarea:focus',
@@ -742,7 +742,7 @@ class WeForm extends Base {
         $settings = $this->get_settings_for_display();
 
         if ( ! empty( $settings['form_id'] ) ) {
-            echo ha_do_shortcode( 'weforms', [
+            echo ha_do_shortcode( 'weforms', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by the form plugin shortcode.
                 'id' => $settings['form_id'],
             ] );
 		}

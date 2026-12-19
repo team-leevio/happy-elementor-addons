@@ -201,7 +201,7 @@ class Image_Stack_Group extends Base {
 				'name' => 'icon_bg_color',
 				'label' => __( 'Background', 'happy-elementor-addons' ),
 				'types' => [ 'classic', 'gradient' ],
-				'exclude' => [ 'image' ],
+				'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-cig-item{{CURRENT_ITEM}} i'
 			]
 		);
@@ -418,7 +418,7 @@ class Image_Stack_Group extends Base {
 				'name' => 'icon_bg_color',
 				'label' => __( 'Background', 'happy-elementor-addons' ),
 				'types' => [ 'classic', 'gradient' ],
-				'exclude' => [ 'image' ],
+				'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-cig-item i,{{WRAPPER}} .ha-cig-item .fw-svg-wrap'
 			]
 		);
@@ -638,7 +638,7 @@ class Image_Stack_Group extends Base {
 					$wrap_end   = '</span>';
 				}
 
-				echo $wrap_start, $content, $wrap_end;
+				echo $wrap_start, $content, $wrap_end; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
 
 			endforeach; ?>
 

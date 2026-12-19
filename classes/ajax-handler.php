@@ -213,7 +213,7 @@ class Ajax_Handler {
 
 						<?php if ( 'yes' == $settings['show_date'] ) : ?>
 							<div class="ha-tweet-date">
-								<?php echo esc_html( date( 'M d Y', strtotime( $item['created_at'] ) ) ); ?>
+								<?php echo esc_html( gmdate( 'M d Y', strtotime( $item['created_at'] ) ) ); ?>
 							</div>
 						<?php endif; ?>
 					</div>
@@ -339,7 +339,7 @@ class Ajax_Handler {
 							<?php
 								printf(
 									'<%1$s class="ha-post-tab-title"><a href="%2$s">%3$s</a></%1$s>',
-									ha_escape_tags( $title_tag, 'h2' ),
+									ha_escape_tags( $title_tag, 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 									esc_url( get_the_permalink( $post->ID ) ),
 									esc_html( $post->post_title )
 								);

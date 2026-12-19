@@ -1107,17 +1107,17 @@ class Pricing_Table extends Base {
 				<?php
 					printf(
 						'<%1$s %2$s>%3$s</%1$s>',
-						ha_escape_tags( $settings['title_tag'] ),
-						$this->get_render_attribute_string( 'title' ),
-						ha_kses_basic( $settings['title'] )
+						ha_escape_tags( $settings['title_tag'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+						$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+						ha_kses_basic( $settings['title'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 					);
 				?>
 			<?php endif; ?>
 		</div>
 		<div class="ha-pricing-table-price">
-			<div class="ha-pricing-table-price-tag"><span class="ha-pricing-table-currency"><?php echo esc_html( $currency ); ?></span><span <?php $this->print_render_attribute_string( 'price' ); ?>><?php echo ha_kses_basic( $settings['price'] ); ?></span></div>
+			<div class="ha-pricing-table-price-tag"><span class="ha-pricing-table-currency"><?php echo esc_html( $currency ); ?></span><span <?php $this->print_render_attribute_string( 'price' ); ?>><?php echo ha_kses_basic( $settings['price'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></span></div>
 			<?php if ( $settings['period'] ) : ?>
-				<div <?php $this->print_render_attribute_string( 'period' ); ?>><?php echo ha_kses_basic( $settings['period'] ); ?></div>
+				<div <?php $this->print_render_attribute_string( 'period' ); ?>><?php echo ha_kses_basic( $settings['period'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></div>
 			<?php endif; ?>
 		</div>
 		<div class="ha-pricing-table-body">
@@ -1125,9 +1125,9 @@ class Pricing_Table extends Base {
 				<?php
 					printf(
 						'<%1$s %2$s>%3$s</%1$s>',
-						ha_escape_tags( $settings['features_title_tag'] ),
-						$this->get_render_attribute_string( 'features_title' ),
-						ha_kses_basic( $settings['features_title'] )
+						ha_escape_tags( $settings['features_title_tag'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+						$this->get_render_attribute_string( 'features_title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+						ha_kses_basic( $settings['features_title'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 					);
 				?>
 			<?php endif; ?>
@@ -1143,7 +1143,7 @@ class Pricing_Table extends Base {
 							<?php if ( ! empty( $feature['icon'] ) || ! empty( $feature['selected_icon']['value'] ) ) :
 								ha_render_icon( $feature, 'icon', 'selected_icon' );
 							endif; ?>
-							<div <?php $this->print_render_attribute_string( $name_key ); ?>><?php echo ha_kses_intermediate( $feature['text'] ); ?></div>
+							<div <?php $this->print_render_attribute_string( $name_key ); ?>><?php echo ha_kses_intermediate( $feature['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></div>
 						</li>
 					<?php endforeach; ?>
 				</ul>

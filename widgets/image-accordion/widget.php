@@ -675,7 +675,7 @@ class Image_Accordion extends Base {
 				'name' => 'common_overlay_color',
 				'label' => __( 'Overlay Color', 'happy-elementor-addons' ),
 				'types' => [ 'classic', 'gradient' ],
-                'exclude' => [ 'image' ],
+                'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-ia-item .ha-overlay',
 			]
 		);
@@ -707,7 +707,7 @@ class Image_Accordion extends Base {
 				'name' => 'common_overlay_color_hover',
 				'label' => __( 'Overlay Color', 'happy-elementor-addons' ),
 				'types' => [ 'classic', 'gradient' ],
-                'exclude' => [ 'image' ],
+                'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-ia-item:hover .ha-overlay',
 			]
 		);
@@ -740,7 +740,7 @@ class Image_Accordion extends Base {
 				'name' => 'common_overlay_color_active',
 				'label' => __( 'Overlay Color', 'happy-elementor-addons' ),
 				'types' => [ 'classic', 'gradient' ],
-                'exclude' => [ 'image' ],
+                'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-ia-item.active .ha-overlay',
 			]
 		);
@@ -1135,7 +1135,7 @@ class Image_Accordion extends Base {
                 'name' => 'button_background',
                 'label' => __('Background', 'happy-elementor-addons'),
                 'types' => ['classic', 'gradient'],
-                'exclude' => [ 'image' ],
+                'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                 'selector' => '{{WRAPPER}} .ha-ia-content-wrapper .ha-ia-content-button',
             ]
         );
@@ -1168,7 +1168,7 @@ class Image_Accordion extends Base {
                 'name' => 'button_background_hover',
                 'label' => __('Background', 'happy-elementor-addons'),
                 'types' => ['classic', 'gradient'],
-                'exclude' => [ 'image' ],
+                'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                 'selector' => '{{WRAPPER}} .ha-ia-content-wrapper .ha-ia-content-button:hover',
             ]
         );
@@ -1533,7 +1533,7 @@ class Image_Accordion extends Base {
                                         <span class="ha-ia-content-title"><?php echo esc_html($item['title']); ?></span>
                                     </div>
                                     <?php if (!empty($item['description'])) :
-                                        printf('<div class="ha-ia-content-description">%s</div>', ha_kses_intermediate( $item['description'] ));
+                                        printf('<div class="ha-ia-content-description">%s</div>', ha_kses_intermediate( $item['description'] )); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses().
                                     endif; ?>
                                     <?php if ($item['enable_button'] == 'yes') : ?>
                                         <a class="ha-ia-content-button" href="<?php echo esc_url($item['button_url']['url']); ?>" <?php echo esc_attr($item['button_url']['is_external'] ? 'target=_blank' : ''); ?> <?php echo esc_attr($item['button_url']['nofollow'] ? 'rel=nofollow' : ''); ?>>

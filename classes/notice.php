@@ -63,7 +63,7 @@ class Notice {
 			$no_thanks    = esc_url( wp_nonce_url( add_query_arg( 'ha_not_interested', '1', self::ha_current_admin_url() ), 'ha_notice_dismiss' ) );
 			$participated = esc_url( wp_nonce_url( add_query_arg( 'ha_participated', '1', self::ha_current_admin_url() ), 'ha_notice_dismiss' ) );
 
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static admin notice markup; every dynamic value is escaped before it is passed in.
+			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- static admin notice markup; every dynamic value is escaped before it is passed in.
 			/* translators: 1: discount percentage, 2: upgrade URL, 3: dismiss URL */
 			printf( __( '<div class="notice ha-review-notice ha-review-notice--extended">
                 <div class="ha-review-notice__aside">
@@ -78,6 +78,7 @@ class Notice {
                     </div>
                 </div>
             </div>', 'happy-elementor-addons' ), esc_html( '40%' ), esc_url( 'https://happyaddons.com/pricing/?utm_source=wpbanner&utm_medium=wpdashboard&utm_campaign=anniversary25_sale&utm_id=weAnniversary25Campaign' ), $no_thanks );
+			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}
 

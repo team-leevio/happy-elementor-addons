@@ -854,7 +854,7 @@ class Member extends Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'image_box_shadow',
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-member-figure img',
@@ -1698,9 +1698,9 @@ class Member extends Base {
 			?>
 			<figure class="ha-member-figure">
 				<?php
-					echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' );
+					echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup.
 				if ( $settings['image2']['url'] || $settings['image2']['id'] ) {
-					echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image2' );
+					echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image2' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup.
 				}
 				?>
 			</figure>
@@ -1709,19 +1709,19 @@ class Member extends Base {
 		<div class="ha-member-body">
 			<?php if ( $settings['title'] ) :
 				printf( '<%1$s %2$s>%3$s</%1$s>',
-					ha_escape_tags( $settings['title_tag'], 'h2' ),
-					$this->get_render_attribute_string( 'title' ),
-					ha_kses_basic( $settings['title'] )
+					ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+					$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+					ha_kses_basic( $settings['title'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 				);
 			endif; ?>
 
 			<?php if ( $settings['job_title'] ) : ?>
-				<div <?php $this->print_render_attribute_string( 'job_title' ); ?>><?php echo ha_kses_basic( $settings['job_title'] ); ?></div>
+				<div <?php $this->print_render_attribute_string( 'job_title' ); ?>><?php echo ha_kses_basic( $settings['job_title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></div>
 			<?php endif; ?>
 
 			<?php if ( $settings['bio'] ) : ?>
 				<div <?php $this->print_render_attribute_string( 'bio' ); ?>>
-					<p><?php echo ha_kses_intermediate( $settings['bio'] ); ?></p>
+					<p><?php echo ha_kses_intermediate( $settings['bio'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 				</div>
 			<?php endif; ?>
 
@@ -1790,9 +1790,9 @@ class Member extends Base {
 					<div class="ha-member-lightbox-close"><i aria-hidden="true" class="eicon-editor-close"></i></div>
 					<div class="ha-member-lightbox-inner">
 						<?php
-					$saved_template_list = apply_filters( 'wpml_object_id', $template_id, 'elementor_library' );
+					$saved_template_list = apply_filters( 'wpml_object_id', $template_id, 'elementor_library' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 					if ( ha_is_renderable_template( $saved_template_list ) ) {
-						echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $saved_template_list );
+						echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $saved_template_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by Elementor.
 					}
 						?>
 					</div>

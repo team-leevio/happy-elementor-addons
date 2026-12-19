@@ -123,7 +123,7 @@ class Dashboard_Widgets {
 					<?php elseif ( is_array($rss_items) && ! empty($rss_items) ) : ?>
 						<?php foreach ( $rss_items as $item ) : ?>
 							<li class="ha-overview__post">
-								<a href="<?php echo esc_url( $item->get_permalink() . '?utm_source=userwpdashboard&utm_medium=bannernotice&utm_campaign=usertrack' ); ?>" title="<?php printf( /* translators: %s: dynamic value */ esc_html__( 'Posted %s', 'happy-elementor-addons' ), $item->get_date( 'j F Y | g:i a' ) ); ?>" class="ha-overview__post-link" target="_blank"><?php echo esc_html( $item->get_title() ); ?></a>
+								<a href="<?php echo esc_url( $item->get_permalink() . '?utm_source=userwpdashboard&utm_medium=bannernotice&utm_campaign=usertrack' ); ?>" title="<?php printf( /* translators: %s: dynamic value */ esc_html__( 'Posted %s', 'happy-elementor-addons' ), esc_attr( $item->get_date( 'j F Y | g:i a' ) ) ); ?>" class="ha-overview__post-link" target="_blank"><?php echo esc_html( $item->get_title() ); ?></a>
 							</li>
 						<?php endforeach; ?>
 					<?php endif; ?>

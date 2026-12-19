@@ -1495,9 +1495,9 @@ class Bar_Chart extends Base {
 			]
 		);
 		?>
-		<div <?php echo $this->get_render_attribute_string( 'container' ); ?>>
+		<div <?php $this->print_render_attribute_string( 'container' ); ?>>
 
-			<canvas <?php echo $this->get_render_attribute_string( 'canvas' ); ?>></canvas>
+			<canvas <?php $this->print_render_attribute_string( 'canvas' ); ?>></canvas>
 
 		</div>
 

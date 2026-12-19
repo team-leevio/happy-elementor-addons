@@ -47,7 +47,7 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
          * @param array  $args    An array of {@see wp_nav_menu()} arguments.
          * @param int    $depth   Depth of menu item. Used for padding.
          */
-        $class_names = join(' ', apply_filters('nav_menu_css_class', array_filter($classes), $item, $args, $depth));
+        $class_names = join(' ', apply_filters('nav_menu_css_class', array_filter($classes), $item, $args, $depth)); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
         // New
 
         $mega_menu_li_class = '';
@@ -102,7 +102,7 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
          * @param array  $args    An array of {@see wp_nav_menu()} arguments.
          * @param int    $depth   Depth of menu item. Used for padding.
          */
-        $id = apply_filters('nav_menu_item_id', 'menu-item-' . $item->ID, $item, $args, $depth);
+        $id = apply_filters('nav_menu_item_id', 'menu-item-' . $item->ID, $item, $args, $depth); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
         $id = $id ? ' id="' . esc_attr($id) . '"' : '';
         // New
         // if ($depth === 0) {
@@ -150,7 +150,7 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
          * @param array  $args  An array of {@see wp_nav_menu()} arguments.
          * @param int    $depth Depth of menu item. Used for padding.
          */
-        $atts = apply_filters('nav_menu_link_attributes', $atts, $item, $args, $depth);
+        $atts = apply_filters('nav_menu_link_attributes', $atts, $item, $args, $depth); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
         $attributes = '';
         foreach ($atts as $attr => $value) {
             if (!empty($value)) {
@@ -170,7 +170,7 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
         //
         $item_output .= '<a' . $attributes . '>';
         /** This filter is documented in wp-includes/post-template.php */
-        $item_output .= $args->link_before . apply_filters('the_title', $item->title, $item->ID) . $args->link_after;
+        $item_output .= $args->link_before . apply_filters('the_title', $item->title, $item->ID) . $args->link_after; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
         $item_output .= '</a>';
         $item_output .= $submenu_indicator;
         $item_output .= $args->after;
@@ -188,7 +188,7 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
          * @param int    $depth       Depth of menu item. Used for padding.
          * @param array  $args        An array of {@see wp_nav_menu()} arguments.
          */
-        $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args);
+        $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
     }
 
     public function end_el(&$output, $item, $depth = 0, $args = array()) {

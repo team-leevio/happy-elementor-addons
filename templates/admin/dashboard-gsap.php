@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 /**
  * Dashboard GSAP tab template.
  */
@@ -47,7 +48,7 @@ $has_pro = ha_has_pro();
                 <span class="ha-dashboard-widgets__item-icon"><i class="<?php echo esc_attr( $feature_data['icon'] ); ?>"></i></span>
                 <h3 class="ha-dashboard-widgets__item-title"><label for="ha-gsap-feature-<?php echo esc_attr( $feature_key ); ?>"><?php echo esc_html( $feature_data['title'] ); ?></label></h3>
                 <div class="ha-dashboard-widgets__item-toggle ha-toggle">
-                    <input id="ha-gsap-feature-<?php echo esc_attr( $feature_key ); ?>" <?php echo $checked; ?> type="checkbox" class="ha-toggle__check ha-feature" name="features[]" value="<?php echo esc_attr( $feature_key ); ?>">
+                    <input id="ha-gsap-feature-<?php echo esc_attr( $feature_key ); ?>" <?php echo $checked; ?> type="checkbox" class="ha-toggle__check ha-feature" name="features[]" value="<?php echo esc_attr( $feature_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of hard-coded attribute strings. ?>">
                     <b class="ha-toggle__switch"></b><b class="ha-toggle__track"></b>
                 </div>
             </div>
@@ -66,7 +67,7 @@ $has_pro = ha_has_pro();
                 <span class="ha-dashboard-widgets__item-icon"><i class="<?php echo esc_attr( $widget_data['icon'] ); ?>"></i></span>
                 <h3 class="ha-dashboard-widgets__item-title"><label for="ha-gsap-widget-<?php echo esc_attr( $widget_key ); ?>"><?php echo esc_html( $widget_data['title'] ); ?></label></h3>
                 <div class="ha-dashboard-widgets__item-toggle ha-toggle">
-                    <input id="ha-gsap-widget-<?php echo esc_attr( $widget_key ); ?>" <?php echo $checked; ?> type="checkbox" class="ha-toggle__check ha-widget" name="widgets[]" value="<?php echo esc_attr( $widget_key ); ?>">
+                    <input id="ha-gsap-widget-<?php echo esc_attr( $widget_key ); ?>" <?php echo $checked; ?> type="checkbox" class="ha-toggle__check ha-widget" name="widgets[]" value="<?php echo esc_attr( $widget_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of hard-coded attribute strings. ?>">
                     <b class="ha-toggle__switch"></b><b class="ha-toggle__track"></b>
                 </div>
             </div>

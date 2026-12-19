@@ -787,7 +787,7 @@ class Reading_Progress_Bar_Kit_Setings extends Tab_Base {
 				'name' => 'ha_rpb_horizontal_fill_color',
 				'label' => __('Fill Color', 'happy-elementor-addons'),
 				'types' => [ 'classic', 'gradient' ],
-				'exclude' => ['image'],
+				'exclude' => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .hm-hrp-bar-container .hm-hrp-bar',
                 'condition' => [
                     'ha_rpb_type' => 'horizontal',
@@ -1002,7 +1002,7 @@ class Reading_Progress_Bar_Kit_Setings extends Tab_Base {
 				'name' => 'ha_rpb_vertical_fill_color',
 				'label' => __('Fill Color', 'happy-elementor-addons'),
 				'types' => [ 'classic', 'gradient' ],
-				'exclude' => ['image'],
+				'exclude' => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .hm-vrp-bar-container .hm-vrp-bar',
                 'condition' => [
 					'ha_rpb_enable' => 'yes',

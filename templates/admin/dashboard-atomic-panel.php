@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 /**
  * Dashboard V4 (Atomic) panel, rendered next to the V3 panel of a tab.
  *

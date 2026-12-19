@@ -1352,7 +1352,7 @@ class Whatsapp_Button extends Base
 		$chat_theme = ! empty($settings['chat_theme']) ? $settings['chat_theme'] : 'general';
 		$this->add_render_attribute('wrapper', 'class', 'ha-whatsapp--chat-theme-' . $chat_theme);
 ?>
-		<div <?php echo $this->get_render_attribute_string('wrapper'); ?>>
+		<div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
 			<?php if ('floating_chat' === $button_type) : ?>
 				<div class="ha-whatsapp-popup">
 					<div class="ha-whatsapp-popup__header">

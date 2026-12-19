@@ -248,7 +248,7 @@ class Assets_Manager {
 			'ha-calendly-widget',
 			'https://assets.calendly.com/assets/external/widget.js',
 			[],
-			null, // Remote file: no local version to append.
+			null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- remote script, no local version to append.
 			true
 		);
 

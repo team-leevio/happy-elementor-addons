@@ -554,24 +554,24 @@ class Photo_Stack extends Base
                 }
                 ?>
                 <?php if (isset($item['link']) && !empty($item['link']['url'])) { ?>
-                    <<?php echo ha_escape_tags($anchor_tag, 'span', ['a']) . ' ' . $this->get_render_attribute_string($repeater_key); ?>>
+                    <<?php echo ha_escape_tags($anchor_tag, 'span', ['a']) . ' ' . $this->get_render_attribute_string($repeater_key); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name; attributes escaped by Elementor. ?>>
                     <?php } else { ?>
-                        <<?php echo tag_escape( $tag ) . ' ' . $this->get_render_attribute_string($repeater_key); ?>>
+                        <<?php echo tag_escape( $tag ) . ' ' . $this->get_render_attribute_string($repeater_key); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor. ?>>
                         <?php } ?>
 
                         <?php if ($item['image']['id']) {
                             $this->add_render_attribute('image', 'alt', $item['image']['alt']);
                             printf('<img src="%s" %s/>',
-                                Group_Control_Image_Size::get_attachment_image_src($item['image']['id'], 'thumbnail', $item),
-                                $this->get_render_attribute_string('image')
+                                esc_url( Group_Control_Image_Size::get_attachment_image_src($item['image']['id'], 'thumbnail', $item) ),
+                                $this->get_render_attribute_string('image') // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
                             );
                             $this->remove_render_attribute('image');
                         } else {
-                            echo $this->get_placeholder($item, $this->get_render_attribute_string('image'));
+                            echo $this->get_placeholder($item, $this->get_render_attribute_string('image')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
                         } ?>
 
                         <?php if (isset($item['link']) && !empty($item['link']['url'])) { ?>
-                        </<?php echo ha_escape_tags($anchor_tag, 'span', ['a']); ?>>
+                        </<?php echo ha_escape_tags($anchor_tag, 'span', ['a']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name. ?>>
                     <?php } else { ?>
                     </<?php echo tag_escape( $tag ); ?>>
                 <?php } ?>

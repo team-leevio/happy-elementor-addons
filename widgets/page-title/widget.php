@@ -307,9 +307,9 @@ class Page_Title extends Base {
 			} else if (! empty( $settings['custom_link']['url'] )){
 				$this->add_link_attributes('single_link', $settings['custom_link']);
 			}
-			echo '<a '.$this->get_render_attribute_string( 'single_link' ).'>';
+			echo '<a '.$this->get_render_attribute_string( 'single_link' ).'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
 		}
-		printf('<%1$s %2$s>%3$s</%1$s>', ha_escape_tags($settings['page_title_tag'], 'H2'), $this->get_render_attribute_string('title'), esc_html(get_the_title()));
+		printf('<%1$s %2$s>%3$s</%1$s>', ha_escape_tags($settings['page_title_tag'], 'H2'), $this->get_render_attribute_string('title'), esc_html(get_the_title())); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name; attributes escaped by Elementor.
 		if (!empty($settings['enable_link'])) {
 			echo '</a>';
 		}

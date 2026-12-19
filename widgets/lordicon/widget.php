@@ -344,7 +344,7 @@
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'icon_shadow',
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-lordicon-wrapper',

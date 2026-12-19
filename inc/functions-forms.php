@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || die();
  *
  * @return bool
  */
-function ha_is_cf7_activated() {
+function ha_is_cf7_activated() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return class_exists( '\WPCF7' );
 }
 
@@ -21,7 +21,7 @@ function ha_is_cf7_activated() {
  *
  * @return bool
  */
-function ha_is_wpforms_activated() {
+function ha_is_wpforms_activated() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return class_exists( '\WPForms\WPForms' ) ;
 }
 
@@ -30,7 +30,7 @@ function ha_is_wpforms_activated() {
  *
  * @return bool
  */
-function ha_is_ninjaforms_activated() {
+function ha_is_ninjaforms_activated() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return class_exists( '\Ninja_Forms' );
 }
 
@@ -39,7 +39,7 @@ function ha_is_ninjaforms_activated() {
  *
  * @return bool
  */
-function ha_is_calderaforms_activated() {
+function ha_is_calderaforms_activated() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return class_exists( '\Caldera_Forms' );
 }
 
@@ -48,7 +48,7 @@ function ha_is_calderaforms_activated() {
  *
  * @return bool
  */
-function ha_is_weforms_activated() {
+function ha_is_weforms_activated() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return class_exists( '\WeForms' );
 }
 
@@ -57,7 +57,7 @@ function ha_is_weforms_activated() {
  *
  * @return bool
  */
-function ha_is_gravityforms_activated() {
+function ha_is_gravityforms_activated() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return class_exists( '\GFForms' );
 }
 
@@ -66,7 +66,7 @@ function ha_is_gravityforms_activated() {
  *
  * @return bool
  */
-function ha_is_fluent_form_activated() {
+function ha_is_fluent_form_activated() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return defined( 'FLUENTFORM' );
 }
 
@@ -75,7 +75,7 @@ function ha_is_fluent_form_activated() {
  *
  * @return array
  */
-function ha_get_cf7_forms() {
+function ha_get_cf7_forms() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$forms = [];
 
 	if ( ha_is_cf7_activated() ) {
@@ -100,7 +100,7 @@ function ha_get_cf7_forms() {
  *
  * @return array
  */
-function ha_get_wpforms() {
+function ha_get_wpforms() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$forms = [];
 
 	if ( ha_is_wpforms_activated() ) {
@@ -125,7 +125,7 @@ function ha_get_wpforms() {
  *
  * @return array
  */
-function ha_get_ninjaform() {
+function ha_get_ninjaform() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$forms = [];
 
 	if ( ha_is_ninjaforms_activated() ) {
@@ -146,7 +146,7 @@ function ha_get_ninjaform() {
  *
  * @return array
  */
-function ha_get_caldera_form() {
+function ha_get_caldera_form() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$forms = [];
 
 	if ( ha_is_calderaforms_activated() ) {
@@ -167,7 +167,7 @@ function ha_get_caldera_form() {
  *
  * @return array
  */
-function ha_get_we_forms() {
+function ha_get_we_forms() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$forms = [];
 
 	if ( ha_is_weforms_activated() ) {
@@ -192,7 +192,7 @@ function ha_get_we_forms() {
  *
  * @return array
  */
-function ha_get_gravity_forms() {
+function ha_get_gravity_forms() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$forms = [];
 
 	if ( ha_is_gravityforms_activated() ) {
@@ -213,15 +213,15 @@ function ha_get_gravity_forms() {
  *
  * @return array
  */
-function ha_get_fluent_forms() {
+function ha_get_fluent_forms() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$forms = [];
 
 	if ( ha_is_fluent_form_activated() ) {
 		global $wpdb;
 
 		$table = $wpdb->prefix . 'fluentform_forms';
-		$query = "SELECT * FROM {$table}";
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- reads the third-party Fluent Forms table (name built from $wpdb->prefix, no user input).
+		$query = $wpdb->prepare( 'SELECT * FROM %i', $table );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- reads the third-party Fluent Forms table; the query is prepared above.
 		$fluent_forms = $wpdb->get_results( $query );
 
 		if ( $fluent_forms ) {

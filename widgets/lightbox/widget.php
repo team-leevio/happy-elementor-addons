@@ -797,7 +797,7 @@ class Lightbox extends Base {
 		}
 
 		?>
-		<a <?php echo $this->get_render_attribute_string( 'anchor' );?>>
+		<a <?php $this->print_render_attribute_string( 'anchor' ); ?>>
 			<?php if( 'button' == $settings['trigger_type'] ) : ?>
 			<?php
 				if ( 'before' == $settings['icon_position'] && !empty($settings['button_icon']['value']) ) {
@@ -809,7 +809,7 @@ class Lightbox extends Base {
 				}
 			?>
 			<?php elseif( 'image' == $settings['trigger_type'] ): ?>
-				<img <?php echo $this->get_render_attribute_string( 'image' )?> />
+				<img <?php $this->print_render_attribute_string( 'image' ); ?> />
 			<?php endif; ?>
 		</a>
 		<?php
