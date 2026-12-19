@@ -1024,7 +1024,7 @@ namespace Happy_Addons\Elementor\Widget;
 			$this->add_link_attributes( 'icon_box', $link );
 		}
 		?>
-		<<?php echo $tag; ?> <?php echo $this->get_render_attribute_string( 'icon_box' ); ?>>
+		<<?php echo tag_escape( $tag ); ?> <?php echo $this->get_render_attribute_string( 'icon_box' ); ?>>
 			<?php
 
 			/**
@@ -1041,7 +1041,7 @@ namespace Happy_Addons\Elementor\Widget;
 
 			echo $widget_content; // XSS ok.
 			?>
-		</<?php echo $tag; ?>>
+		</<?php echo tag_escape( $tag ); ?>>
 		<?php
 	}
 

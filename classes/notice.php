@@ -63,16 +63,18 @@ class Notice {
 			$no_thanks    = esc_url( wp_nonce_url( add_query_arg( 'ha_not_interested', '1', self::ha_current_admin_url() ), 'ha_notice_dismiss' ) );
 			$participated = esc_url( wp_nonce_url( add_query_arg( 'ha_participated', '1', self::ha_current_admin_url() ), 'ha_notice_dismiss' ) );
 
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static admin notice markup; every dynamic value is escaped before it is passed in.
+			/* translators: 1: discount percentage, 2: upgrade URL, 3: dismiss URL */
 			printf( __( '<div class="notice ha-review-notice ha-review-notice--extended">
                 <div class="ha-review-notice__aside">
                     <div class="ha-review-notice__icon-wrapper"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0iI0ZGRiI+PHBhdGggZD0iTTI4LjYgNy44aC44Yy41IDAgLjktLjUuOC0xIDAtLjUtLjUtLjktMS0uOC0zLjUuMy02LjgtMS45LTcuOC01LjMtLjEtLjUtLjYtLjctMS4xLS42cy0uNy42LS42IDEuMWMxLjIgMy45IDQuOSA2LjYgOC45IDYuNnoiLz48cGF0aCBkPSJNMzAgMTEuMWMtLjMtLjYtLjktMS0xLjYtMS0uOSAwLTEuOSAwLTIuOC0uMi00LS44LTctMy42LTguNC03LjEtLjMtLjYtLjktMS4xLTEuNi0xQzguMyAxLjkgMS44IDcuNC45IDE1LjEuMSAyMi4yIDQuNSAyOSAxMS4zIDMxLjIgMjAgMzQuMSAyOSAyOC43IDMwLjggMTkuOWMuNy0zLjEuMy02LjEtLjgtOC44em0tMTEuNiAxLjFjLjEtLjUuNi0uOCAxLjEtLjdsMy43LjhjLjUuMS44LjYuNyAxLjFzLS42LjgtMS4xLjdsLTMuNy0uOGMtLjQtLjEtLjgtLjYtLjctMS4xek0xMC4xIDExYy4yLTEuMSAxLjQtMS45IDIuNS0xLjYgMS4xLjIgMS45IDEuNCAxLjYgMi41LS4yIDEuMS0xLjQgMS45LTIuNSAxLjYtMS0uMi0xLjgtMS4zLTEuNi0yLjV6bTE0LjYgMTAuNkMyMi44IDI2IDE3LjggMjguNSAxMyAyN2MtMy42LTEuMi02LjItNC41LTYuNS04LjItLjEtMSAuOC0xLjcgMS43LTEuNmwxNS40IDIuNWMuOSAwIDEuNCAxIDEuMSAxLjl6Ii8+PHBhdGggZD0iTTE3LjEgMjIuOGMtMS45LS40LTMuNy4zLTQuNyAxLjctLjIuMy0uMS43LjIuOS42LjMgMS4yLjUgMS45LjcgMS44LjQgMy43LjEgNS4xLS43LjMtLjIuNC0uNi4yLS45LS43LS45LTEuNi0xLjUtMi43LTEuN3oiLz48L2c+PC9zdmc+"></div>
                 </div>
                 <div class="ha-review-notice__content">
                     <h3>Celebrate weDevs 12th Anniversary with HappyAddons! 🎉</h3>
-                    <p>Upgrade your website design with premium widgets and features, at up to %s discount!</p>
+                    <p>Upgrade your website design with premium widgets and features, at up to %1$s discount!</p>
                     <div class="ha-review-notice__actions">
-                        <a href="%s" class="ha-review-button ha-review-button--cta" target="_blank"><span>👍 Upgrade to Pro</span></a>
-                        <a href="%s" class="ha-review-button ha-review-button--cta ha-review-button--error ha-review-button--outline"><span>💔 No Thanks</span></a>
+                        <a href="%2$s" class="ha-review-button ha-review-button--cta" target="_blank"><span>👍 Upgrade to Pro</span></a>
+                        <a href="%3$s" class="ha-review-button ha-review-button--cta ha-review-button--error ha-review-button--outline"><span>💔 No Thanks</span></a>
                     </div>
                 </div>
             </div>', 'happy-elementor-addons' ), esc_html( '40%' ), esc_url( 'https://happyaddons.com/pricing/?utm_source=wpbanner&utm_medium=wpdashboard&utm_campaign=anniversary25_sale&utm_id=weAnniversary25Campaign' ), $no_thanks );

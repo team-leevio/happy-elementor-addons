@@ -218,7 +218,7 @@ class Site_Title extends Base {
         printf('<%1$s %2$s>%3$s</%1$s>',
 			ha_escape_tags( $settings['site_title_tag'] ),
 			$this->get_render_attribute_string('title'),
-			get_bloginfo('name')
+			esc_html( get_bloginfo('name') )
 		);
 		echo '</a>';
 	}

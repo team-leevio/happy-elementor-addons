@@ -177,7 +177,7 @@ class Assets_Manager {
 			'chart-js',
 			HAPPY_ADDONS_ASSETS . 'vendor/chart/chart.umd.min.js',
 			['jquery'],
-			HAPPY_ADDONS_VERSION,
+			'4.6.3',
 			true
 		);
 
@@ -243,12 +243,21 @@ class Assets_Manager {
 		);
 
 
+		// Calendly embed script (remote service script; documented under "External services" in readme.txt)
+		wp_register_script(
+			'ha-calendly-widget',
+			'https://assets.calendly.com/assets/external/widget.js',
+			[],
+			null, // Remote file: no local version to append.
+			true
+		);
+
 		// Happy addons PDF JS
 		wp_register_script(
 			'pdf-js',
 			HAPPY_ADDONS_ASSETS . 'vendor/pdfobject/pdfobject.min.js',
 			[],
-			'2.3.0',
+			'2.3.1',
 			false
 		);
 
@@ -266,7 +275,7 @@ class Assets_Manager {
 			'dom-purify',
 			HAPPY_ADDONS_ASSETS . 'vendor/dom-purify/purify.min.js',
 			[],
-			'3.4.18',
+			'3.5.1',
 			false
 		);
 
@@ -520,8 +529,8 @@ class Assets_Manager {
 			'editor_nonce'            => wp_create_nonce('ha_editor_nonce'),
 			'dark_stylesheet_url'     => self::get_dark_stylesheet_url(),
 			'i18n' => [
-				'promotionDialogHeader'     => esc_html__('%s Widget', 'happy-elementor-addons'),
-				'promotionDialogMessage'    => esc_html__('Use %s widget with other exclusive pro widgets and 100% unique features to extend your toolbox and build sites faster and better.', 'happy-elementor-addons'),
+				'promotionDialogHeader'     => /* translators: %s: dynamic value */ esc_html__('%s Widget', 'happy-elementor-addons'),
+				'promotionDialogMessage'    => /* translators: %s: dynamic value */ esc_html__('Use %s widget with other exclusive pro widgets and 100% unique features to extend your toolbox and build sites faster and better.', 'happy-elementor-addons'),
 				'promotionDialogBtnTxt'    => esc_html__('Upgrade Now', 'happy-elementor-addons'),
 				'templatesEmptyTitle'       => esc_html__('No Templates Found', 'happy-elementor-addons'),
 				'templatesEmptyMessage'     => esc_html__('Try different category or sync for new templates.', 'happy-elementor-addons'),

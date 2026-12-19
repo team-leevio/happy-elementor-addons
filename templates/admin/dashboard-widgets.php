@@ -12,7 +12,7 @@ $gsap_widgets = self::get_gsap_widgets();
 
 $total_widgets_count = count( $widgets );
 
-if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
+if ( ! ha_has_pro() && ! empty( absint( $total_widgets_count ) ) ) {
 	$total_widgets_count = ( $total_widgets_count - 2 );
 }
 
@@ -21,7 +21,7 @@ if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
     <div class="ha-dashboard-panel__header">
         <div class="ha-dashboard-panel__header-content">
             <h2><?php esc_html_e( 'Happy Widgets', 'happy-elementor-addons' ); ?></h2>
-            <p class="f16"><?php printf( esc_html__( 'Here is the list of our all %s widgets. You can enable or disable widgets from here to optimize loading speed and Elementor editor experience. %sAfter enabling or disabling any widget make sure to click the Save Changes button.%s', 'happy-elementor-addons' ), $total_widgets_count, '<strong>', '</strong>' ); ?></p>
+            <p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( 'Here is the list of our all %1$s widgets. You can enable or disable widgets from here to optimize loading speed and Elementor editor experience. %2$sAfter enabling or disabling any widget make sure to click the Save Changes button.%3$s', 'happy-elementor-addons' ), absint( $total_widgets_count ), '<strong>', '</strong>' ); ?></p>
 
             <div class="ha-action-list">
                 <button type="button" class="ha-action--btn" data-filter="*"><?php esc_html_e( 'All', 'happy-elementor-addons' ); ?></button>
@@ -62,8 +62,8 @@ if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
 				if( $widgets ):
 					printf('<h2 %s>%s %s</h2>',
 						"style='width: 100%; margin-left: 10px;'",
-						ucwords(str_replace('-', ' ', $cat)),
-						__( 'Widgets', 'happy-elementor-addons' )
+						esc_html( ucwords( str_replace( '-', ' ', $cat ) ) ),
+						esc_html__( 'Widgets', 'happy-elementor-addons' )
 					);
 					foreach ( $widgets as $widget_key => $widget_data ) :
 						if ( isset( $gsap_widgets[ $widget_key ] ) ) { continue; }

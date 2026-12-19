@@ -1342,7 +1342,7 @@ class Twitter_Feed extends Base {
 
 		$transient_key = $user_name . $ha_tweets_cash;
 		$twitter_data = get_transient($transient_key);
-		$credentials = base64_encode($consumer_key . ':' . $consumer_secret);
+		$credentials = base64_encode($consumer_key . ':' . $consumer_secret); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- required for the Twitter/X API basic credentials, not obfuscation.
 
 		if ( $twitter_data === false ) {
 			$auth_url = 'https://api.twitter.com/oauth2/token';

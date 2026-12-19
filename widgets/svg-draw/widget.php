@@ -999,7 +999,7 @@
 
 		$path = ELEMENTOR_ASSETS_PATH . 'lib/font-awesome/json/' . $icon_file_name . '.json';
 
-		$data = file_get_contents( $path );
+		$data = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads a local Elementor asset file.
 
 		if( ! $data ) {
 			return;

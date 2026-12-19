@@ -56,7 +56,7 @@ class Wrapper_Link {
 			$element->add_render_attribute(
 				'_wrapper',
 				[
-					'data-ha-element-link' => json_encode( $link_settings ),
+					'data-ha-element-link' => wp_json_encode( $link_settings ),
 					'style' => 'cursor: pointer'
 				]
 			);

@@ -32,7 +32,7 @@ foreach ( $features as $feature_key => $feature_data ) {
     <div class="ha-dashboard-panel__header">
         <div class="ha-dashboard-panel__header-content">
             <h2><?php esc_html_e( 'Happy Features', 'happy-elementor-addons' ); ?></h2>
-            <p class="f16"><?php printf( esc_html__( 'Here is the list of our all %s features. You can enable or disable features from here to optimize loading speed and Elementor editor experience. %sAfter enabling or disabling any feature make sure to click the Save Changes button.%s', 'happy-elementor-addons' ), $total_features_count, '<strong>', '</strong>' ); ?></p>
+            <p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( 'Here is the list of our all %1$s features. You can enable or disable features from here to optimize loading speed and Elementor editor experience. %2$sAfter enabling or disabling any feature make sure to click the Save Changes button.%3$s', 'happy-elementor-addons' ), absint( $total_features_count ), '<strong>', '</strong>' ); ?></p>
 
             <div class="ha-action-list">
                 <button type="button" class="ha-action--btn" data-filter="*"><?php esc_html_e( 'All', 'happy-elementor-addons' ); ?></button>

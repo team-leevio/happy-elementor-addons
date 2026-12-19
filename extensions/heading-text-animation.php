@@ -95,7 +95,7 @@ class Heading_Text_Animation {
 				'type'        => Controls_Manager::NOTICE,
 				'notice_type' => 'info',
 				'content'     => sprintf(
-					esc_html__( 'Need help? %s', 'happy-elementor-addons' ),
+					/* translators: %s: dynamic value */ esc_html__( 'Need help? %s', 'happy-elementor-addons' ),
 					'<a href="https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/text-animation/" target="_blank" rel="noopener noreferrer">'
 					. esc_html__( 'Read Documentation', 'happy-elementor-addons' )
 					. '</a>'

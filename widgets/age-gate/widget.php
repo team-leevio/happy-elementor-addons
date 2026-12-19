@@ -2076,7 +2076,7 @@ class Age_Gate extends Base {
 							<?php endif; ?>
 
 							<?php if($settings['age_gate_style']=='confirm-dob'): ?>
-								<input type="date" class="ha-age-gate-date-input" name="ha-age-gate-birth" value="<?php echo date('Y-m-d');?>" min="1900-01-01" max="2100-01-01">
+								<input type="date" class="ha-age-gate-date-input" name="ha-age-gate-birth" value="<?php echo esc_attr( date( 'Y-m-d' ) ); ?>" min="1900-01-01" max="2100-01-01">
 								<button type="submit" class="ha-age-gate-confirm-dob-btn ha-age-gate-btn-ex">
 									<?php
 										if ( $settings['icon_position'] == 'before' && !empty($settings['button_icon']['value']) ) {

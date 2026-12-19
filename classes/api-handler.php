@@ -172,8 +172,8 @@ class Api_Handler {
                 Extensions_Manager::save_inactive_features( $features );
             }
 
-            if(isset($data->consent) && ! empty( $data->consent ) && 'no' !== $data->consent){
-                update_option(self::CONSENT_DB_KEY,'yes');
+            if ( isset( $data->consent ) ) {
+                self::apply_tracking_consent( 'yes' === $data->consent );
             }
 
             update_option(HAPPY_ADDONS_WIZARD_REDIRECTION_FLAG,1);
@@ -187,6 +187,28 @@ class Api_Handler {
         ];
 
         return $response;
+    }
+
+    /**
+     * Apply the tracking choice made in the setup wizard through Appsero Insights,
+     * so the weekly event is scheduled on opt-in and cancelled on opt-out.
+     *
+     * @param bool $allowed Whether the administrator gave consent.
+     */
+    protected static function apply_tracking_consent( $allowed ) {
+        $appsero = \Happy_Addons\Elementor\Base::instance()->appsero;
+
+        if ( ! $appsero ) {
+            return;
+        }
+
+        $insights = $appsero->insights();
+
+        if ( $allowed && ! $insights->tracking_allowed() ) {
+            $insights->optin();
+        } elseif ( ! $allowed && $insights->tracking_allowed() ) {
+            $insights->optout();
+        }
     }
 
     public static function ha_wizard_skip(\WP_REST_Request $request){

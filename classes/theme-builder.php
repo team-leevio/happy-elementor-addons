@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.Security.NonceVerification -- read-only list-table filter in wp-admin; the value is sanitized and only used in a meta query.
 
     namespace Happy_Addons\Elementor\Classes;
 
@@ -137,7 +138,7 @@
         ];
         $args = [
             'label'               => __( 'Theme Builder', 'happy-elementor-addons' ),
-            'description'         => __( '', 'happy-elementor-addons' ),
+            'description'         => '',
             'labels'              => $labels,
             'supports'            => ['title', 'elementor'],
             'taxonomies'          => [],
@@ -188,7 +189,7 @@
                 $meta_query = [
                     [
                         'key'     => '_ha_library_type',
-                        'value'   => sanitize_text_field( $_GET['ha_library_type'] ),
+                        'value'   => sanitize_text_field( wp_unslash( $_GET['ha_library_type'] ) ),
                         'compare' => '=='
                     ]
                 ];
@@ -225,7 +226,7 @@
                         <h1 class="ha-admin-top-bar__heading-title">Theme Builder</h1>
                     </div>
                     <div class="ha-admin-top-bar__main-area-buttons">
-                        <a class="page-title-action" id="ha-template-library-add-new" href="<?php echo admin_url(); ?>post-new.php?post_type=ha_library">Add New</a>
+                        <a class="page-title-action" id="ha-template-library-add-new" href="<?php echo esc_url( admin_url() ); ?>post-new.php?post_type=ha_library">Add New</a>
                     </div>
                 </div>
             </div>
@@ -295,7 +296,7 @@
                     }
                         }
 
-                        echo '<b>Include : </b> ' . implode( ', ', $includeConditions ) . '<br/>' . '<b>Exclude : </b> ' . implode( ', ', $excludeConditions );
+                        echo '<b>Include : </b> ' . esc_html( implode( ', ', $includeConditions ) ) . '<br/>' . '<b>Exclude : </b> ' . esc_html( implode( ', ', $excludeConditions ) );
                     } else {
                         echo '<b>Not Applicable</b>';
                     }
@@ -438,7 +439,7 @@
             wp_die( $document ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
-        wp_redirect( $this->get_edit_url( $document ) );
+        wp_safe_redirect( $this->get_edit_url( $document ) );
 
         die;
     }

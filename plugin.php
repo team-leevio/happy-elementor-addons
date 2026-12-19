@@ -103,7 +103,7 @@ function ha_required_php_version_missing_notice() {
         HAPPY_ADDONS_MINIMUM_PHP_VERSION
     );
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**
@@ -129,7 +129,7 @@ function ha_elementor_missing_notice() {
         '<a href="' . esc_url($notice_url) . '">' . $notice_title . '</a>'
     ));
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**
@@ -151,7 +151,7 @@ function ha_required_elementor_version_missing_notice() {
         HAPPY_ADDONS_MINIMUM_ELEMENTOR_VERSION
     );
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**
@@ -176,7 +176,7 @@ function ha_pro_chart_compatibility_notice() {
         '<a href="' . esc_url($notice_url) . '">' . esc_html($notice_title) . '</a>'
     );
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**

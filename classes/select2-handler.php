@@ -1,6 +1,8 @@
 <?php
 namespace Happy_Addons\Elementor\Classes;
 
+// phpcs:disable WordPress.Security.NonceVerification -- every request is authenticated by validate_reqeust() (nonce + capability) before any parameter is read.
+
 defined( 'ABSPATH' ) || die();
 
 use Exception;
@@ -8,7 +10,7 @@ use Exception;
 class Select2_Handler {
 
 	protected static function validate_reqeust() {
-		$nonce = ! empty( $_REQUEST['nonce'] ) ? $_REQUEST['nonce'] : '';
+		$nonce = ! empty( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this is the nonce itself, verified on the next line.
 
 		if ( ! wp_verify_nonce( $nonce, 'ha_editor_nonce' ) ) {
 			throw new Exception( 'Invalid request' );
@@ -23,7 +25,7 @@ class Select2_Handler {
 		try {
 			self::validate_reqeust();
 
-			$object_type = ! empty( $_REQUEST['object_type'] ) ? trim( sanitize_text_field($_REQUEST['object_type']) ) : '';
+			$object_type = ! empty( $_REQUEST['object_type'] ) ? trim( sanitize_text_field( wp_unslash( $_REQUEST['object_type'] ) ) ) : '';
 
 			if ( ! in_array( $object_type, [ 'post', 'term', 'user', 'mailchimp_list' ], true ) ) {
 				throw new Exception( 'Invalid object type' );
@@ -50,9 +52,9 @@ class Select2_Handler {
 	}
 
 	public static function process_post() {
-		$post_type    = ! empty( $_REQUEST['post_type'] ) ? sanitize_text_field($_REQUEST['post_type']) : 'any';
-		$query_term   = ! empty( $_REQUEST['query_term'] ) ? sanitize_text_field($_REQUEST['query_term']) : '';
-		$saved_values = ! empty( $_REQUEST['saved_values'] ) ? ha_sanitize_array_recursively($_REQUEST['saved_values']) : 0;
+		$post_type    = ! empty( $_REQUEST['post_type'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['post_type'] ) ) : 'any';
+		$query_term   = ! empty( $_REQUEST['query_term'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['query_term'] ) ) : '';
+		$saved_values = ! empty( $_REQUEST['saved_values'] ) ? ha_sanitize_array_recursively( wp_unslash( $_REQUEST['saved_values'] ) ) : 0; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by ha_sanitize_array_recursively().
 
 		if ( 'any' === $post_type ) {
 			$post_type = array_values( array_filter( get_post_types( [ 'exclude_from_search' => false ] ), 'ha_is_queryable_post_type' ) );
@@ -96,9 +98,9 @@ class Select2_Handler {
 	}
 
 	public static function process_term() {
-		$term_taxonomy = ! empty( $_REQUEST['term_taxonomy'] ) ? $_REQUEST['term_taxonomy'] : '';
-		$query_term    = ! empty( $_REQUEST['query_term'] ) ? sanitize_text_field($_REQUEST['query_term']) : '';
-		$saved_values  = ! empty( $_REQUEST['saved_values'] ) ? ha_sanitize_array_recursively($_REQUEST['saved_values']) : 0;
+		$term_taxonomy = ! empty( $_REQUEST['term_taxonomy'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['term_taxonomy'] ) ) : '';
+		$query_term    = ! empty( $_REQUEST['query_term'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['query_term'] ) ) : '';
+		$saved_values  = ! empty( $_REQUEST['saved_values'] ) ? ha_sanitize_array_recursively( wp_unslash( $_REQUEST['saved_values'] ) ) : 0; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by ha_sanitize_array_recursively().
 
 		$term_taxonomy = sanitize_key( wp_unslash( $term_taxonomy ) );
 
@@ -143,10 +145,10 @@ class Select2_Handler {
 	}
 
 	public static function process_mailchimp_list() {
-		$choose_api = ! empty( $_REQUEST['mailchimp_api_choose'] ) ? sanitize_text_field($_REQUEST['mailchimp_api_choose']) : '';
+		$choose_api = ! empty( $_REQUEST['mailchimp_api_choose'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['mailchimp_api_choose'] ) ) : '';
 		$custom_api = ! empty( $_REQUEST['mailchimp_api'] ) ? sanitize_key($_REQUEST['mailchimp_api']) : '';
 
-		$saved_values  = ! empty( $_REQUEST['saved_values'] ) ? ha_sanitize_array_recursively($_REQUEST['saved_values']) : 0;
+		$saved_values  = ! empty( $_REQUEST['saved_values'] ) ? ha_sanitize_array_recursively( wp_unslash( $_REQUEST['saved_values'] ) ) : 0; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by ha_sanitize_array_recursively().
 
 		$current_api = null;
 

@@ -641,7 +641,7 @@ class PDF_View extends Base {
                         printf( '<a href="%1$s" class="ha-btn" download title="%2$s">%3$s</a>',
                             esc_url($pdf_url_i),
                             esc_html( $settings['pdf_title'] ),
-                            __('Download', 'happy-elementor-addons')
+                            esc_html__('Download', 'happy-elementor-addons')
                         );
                     }
                 ?>

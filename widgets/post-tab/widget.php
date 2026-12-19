@@ -984,7 +984,7 @@ class Post_Tab extends Base {
 		$args['orderby']          = $orderby;
 		$args['order']            = $order;
 
-		$args['tax_query'] = [
+		$args['tax_query'] = [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- filters posts by the taxonomy terms chosen in the widget.
 			[
 				'taxonomy' => $taxonomy,
 				'field'    => 'term_id',
@@ -1123,7 +1123,7 @@ class Post_Tab extends Base {
 		else :
 			printf(
 				'%1$s',
-				__( 'No  Posts  Found', 'happy-elementor-addons' )
+				esc_html__( 'No  Posts  Found', 'happy-elementor-addons' )
 			);
 		endif;
 	}

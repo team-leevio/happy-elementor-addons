@@ -68,7 +68,7 @@ class CF7 extends Base {
                 [
                     'type' => Controls_Manager::RAW_HTML,
                     'raw' => sprintf(
-                        __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
+                        /* translators: %2$s: dynamic value, %1$s: dynamic value, %1$s: dynamic value */ __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
                         '<a href="'.esc_url( admin_url( 'plugin-install.php?s=Contact+Form+7&tab=search&type=term' ) )
                         .'" target="_blank" rel="noopener">Contact Form 7</a>',
                         ha_get_current_user_display_name()
@@ -93,7 +93,7 @@ class CF7 extends Base {
 					'label' => __( 'Select Your Form', 'happy-elementor-addons' ),
 					'type' => Controls_Manager::SELECT,
 					'label_block' => true,
-					'options' => ['' => __( '', 'happy-elementor-addons' ) ] + \ha_get_cf7_forms(),
+					'options' => ['' => '' ] + \ha_get_cf7_forms(),
 				]
 			);
 

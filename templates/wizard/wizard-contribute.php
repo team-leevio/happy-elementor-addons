@@ -8,11 +8,12 @@
             <p><strong>If you turn this on, the following data is sent to Appsero (our analytics service) and to us:</strong></p>
             <ul>
                 <li>Server environment details (PHP, MySQL, server and WordPress versions)</li>
+                <li>Active theme details (name, version, author)</li>
                 <li>Number of users and site language</li>
-                <li>Number of active and inactive plugins, and which ones</li>
+                <li>Number of active and inactive plugins, and the name and version of the active ones</li>
                 <li>Site name and site URL</li>
                 <li><strong>Your name and email address</strong> (the site administrator)</li>
-                <li>Which Happy Addons widgets and extensions you use</li>
+                <li><strong>Your server's IP address</strong>, looked up through icanhazip.com (a Cloudflare service)</li>
             </ul>
             <p>This data is never sold. If you leave this off, nothing is sent and the plugin works exactly the same. You can opt out at any time.</p>
             <p>Read the <a href="https://appsero.com/privacy-policy/" target="_blank" rel="noopener">Appsero privacy policy</a> and the <a href="https://happyaddons.com/privacy-policy/" target="_blank" rel="noopener">Happy Addons privacy policy</a>.</p>

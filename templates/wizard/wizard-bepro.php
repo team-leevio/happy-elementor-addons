@@ -15,23 +15,23 @@
         <h3>Premium features awaiting you:</h3>
         <div class="flex-list">
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-cross-domain.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-cross-domain.svg" alt="">
                 <div class="item-title">Cross domain<br><span class="red">copy</span><span class="blue">paste</span></div>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-live-copy.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-live-copy.svg" alt="">
                 <div class="item-title">Happy<br><span class="red">live</span><span class="blue">copy</span></div>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-section-nesting.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-section-nesting.svg" alt="">
                 <div class="item-title">Unlimited<br><span class="red">section</span><span class="blue">Nesting</span></div>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-conditional-display.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-conditional-display.svg" alt="">
                 <div class="item-title"><span class="red">conditional</span><br><span class="blue">Display</span></div>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-particle.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-particle.svg" alt="">
                 <div class="item-title">happy<br><span class="red">particle</span><span class="blue">effect</span></div>
             </div>
             <div class="promo-item more">
@@ -44,24 +44,24 @@
         <h3>Widgets you’ll be getting in your toolbox:</h3>
         <div class="flex-list">
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-menu-pack.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-menu-pack.svg" alt="">
                 <div class="item-title">Menu pack</div>
                 <p>Simple + mega +  off-canvas + one-page nav</p>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-blog-pack.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-blog-pack.svg" alt="">
                 <div class="item-title">Blog post<br>design pack</div>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-woocommerce.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-woocommerce.svg" alt="">
                 <div class="item-title">woocommerce<br>widget pack</div>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-advanced-slider.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-advanced-slider.svg" alt="">
                 <div class="item-title">advanced<br>slider</div>
             </div>
             <div class="promo-item">
-                <img src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/wizard/ic-advanced-tab.svg" alt="">
+                <img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/wizard/ic-advanced-tab.svg" alt="">
                 <div class="item-title">advanced<br>tab</div>
             </div>
             <div class="promo-item more">

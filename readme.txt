@@ -291,7 +291,7 @@ HappyAddons includes complete EDD store support with 9 dedicated widgets - produ
 
 ### Privacy Policy
 
-**HappyAddons** uses **Appsero-SDK** to collect some telemetry data upon the user’s confirmation. [Read-Policy](https://appsero.com/privacy-policy/).
+**HappyAddons** uses the **Appsero SDK** to collect diagnostic data only after an administrator explicitly opts in. See the "Appsero" entry under **External services** for exactly what is sent, to whom, and when. [Appsero privacy policy](https://appsero.com/privacy-policy/).
 
 
 ### Missing-Anything?
@@ -315,10 +315,25 @@ This plugin connects to the following external services. Most are used only when
 Used by the template library in the Elementor editor, and to show a promotional banner in the WordPress dashboard widget. The plugin requests the list of available templates and the data of a template when you insert it, and requests the banner information. No personal data is sent beyond the request itself (your site's IP address, as with any web request).
 This service is provided by Happy Addons / Leevio: [Terms of service](https://happyaddons.com/terms-and-conditions/), [Privacy policy](https://happyaddons.com/privacy-policy/).
 
-= Appsero (optional diagnostic data sharing) =
+= Appsero (optional diagnostic data sharing and deactivation feedback) =
 
-Only if you choose "Allow and share data" (in the setup wizard or on the plugin dashboard). Nothing is sent otherwise, and you can opt out at any time. When enabled, the plugin periodically sends to Appsero: server environment details (PHP, MySQL, server and WordPress versions), number of users, site language, active and inactive plugins, site name and URL, the administrator's name and email address, and which Happy Addons widgets and extensions are used.
-This service is provided by Appsero: [Privacy policy](https://appsero.com/privacy-policy/).
+Appsero (appsero.com) is the analytics service used to understand how the plugin is used and why it is deactivated. **It is off by default.** Nothing is sent until an administrator chooses "Allow and share data" (in the setup wizard, on the plugin dashboard, or in the admin notice). You can opt out at any time; opting out stops all future transmissions and cancels the scheduled weekly event.
+
+**When consent is given**, the plugin sends the following to Appsero when you opt in and then about once a week:
+
+* Server environment: PHP version, MySQL version, web server software, PHP upload size, timezone and the availability of the SOAP, fsockopen and cURL extensions; WordPress version, memory limit, debug mode, multisite status and site language; and whether the site runs on a local server.
+* Theme information: the active theme's slug, name, version, URI and author.
+* Plugin information: the name and version of every active plugin, and the number of active and inactive plugins.
+* Number of users on the site, by role.
+* Site name and site URL.
+* The name and email address of the site administrator.
+* The site's public IP address. To obtain it, the plugin first makes a request to icanhazip.com (a service operated by Cloudflare, Inc.), which returns the IP address of your server; that request sends no other data. The returned IP address is then included in the data sent to Appsero. Appsero is itself served through Cloudflare, so these requests pass through Cloudflare's network.
+* Whether Happy Addons Pro is installed and its version.
+
+**Deactivation feedback:** when you deactivate the plugin from the Plugins screen, a short form asks why. If you choose "Submit & Deactivate", the reason you select and any text you type are sent to Appsero. If tracking consent has been given, the data listed above is sent with it; if not, only the reason and the text you typed are sent. "Skip & Deactivate" sends nothing.
+
+Appsero services: [Privacy policy](https://appsero.com/privacy-policy/). Appsero does not publish a separate terms of service for this SDK; its [privacy policy](https://appsero.com/privacy-policy/) and the [Appsero developer documentation](https://appsero.com/docs/) describe how the data is handled.
+Cloudflare (icanhazip.com and network): [Terms of service](https://www.cloudflare.com/website-terms/), [Privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 = Twitter / X API (Twitter Feed widget) =
 
@@ -438,6 +453,9 @@ For a more detailed explanation check out the following documentation
 - Update: Removed GPL-incompatible GSAP animation libraries and replaced them with in-house motion, tween, and lightbox implementations.
 - Update: Updated bundled libraries (FullCalendar 6, Chart.js, Isotope, three.js, anime.js, Appsero client) and bundled all previously CDN-loaded assets locally.
 - Update: Documented the external services the plugin connects to.
+- Fix: Diagnostic data sharing now schedules/cancels the weekly Appsero event on opt-in/opt-out, validates the opt-in nonce, and sends nothing without consent; readme discloses all collected data.
+- Fix: Calendly script is now enqueued through WordPress.
+- Update: Vue 3.5.48, Chart.js 4.6.3, Select2 4.2.0, DOMPurify 3.5.1, PDFObject 2.3.1.
 - Fix: Review links now open the full reviews page, and the setup wizard clearly lists the shared diagnostic data before opt-in.
 - Fix: Resolved internationalization, heredoc, PHP short tag, and cross-filesystem filename issues.
 - Fix: Resolved additional stored XSS vulnerabilities across widgets.

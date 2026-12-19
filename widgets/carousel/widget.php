@@ -970,7 +970,7 @@ class Carousel extends Base {
 				?>
 
 				<div class="ha-slick-slide slick-slide">
-					<<?php echo $item_tag; ?> <?php $this->print_render_attribute_string( $id ); ?>>
+					<<?php echo tag_escape( $item_tag ); ?> <?php $this->print_render_attribute_string( $id ); ?>>
 						<?php if ( $image ) : ?>
 							<img class="ha-slick-img" src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $slide['title'] ); ?>">
 						<?php endif; ?>
@@ -990,7 +990,7 @@ class Carousel extends Base {
 								<?php endif; ?>
 							</div>
 						<?php endif; ?>
-					</<?php echo $item_tag; ?>>
+					</<?php echo tag_escape( $item_tag ); ?>>
 				</div>
 
 			<?php endforeach; ?>

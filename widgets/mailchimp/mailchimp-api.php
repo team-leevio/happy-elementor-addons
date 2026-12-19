@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.Security.NonceVerification -- the nonce is verified by check_ajax_referer() in Ajax_Handler::mailchimp_prepare_ajax() before this class runs.
 
 /**
  * MailChimp api
@@ -138,7 +139,7 @@ class Mailchimp_Api {
 					'Authorization' => 'apikey ' . $auth['api_key'],
 					'Content-Type'  => 'application/json; charset=utf-8',
 				],
-				'body'        => json_encode( $data ),
+				'body'        => wp_json_encode( $data ),
 			]
 		);
 

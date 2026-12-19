@@ -2,6 +2,8 @@
 
 namespace Happy_Addons\Elementor\Classes;
 
+// phpcs:disable WordPress.Security.NonceVerification -- every AJAX handler verifies the nonce and capability in validate_general_request()/validate_template_request() before reading parameters.
+
 defined('ABSPATH') || die();
 
 use Exception;
@@ -243,7 +245,7 @@ class Condition_Manager {
      */
     protected function validate_general_request() {
 
-        $nonce = $_REQUEST['nonce'] ?? '';
+        $nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this is the nonce itself, verified below.
 
         if ( !wp_verify_nonce( $nonce, 'ha_editor_nonce' ) ) {
             throw new Exception( 'Invalid request' );
@@ -273,7 +275,7 @@ class Condition_Manager {
      * @return void
      */
     protected function validate_template_request() {
-        $nonce = !empty($_REQUEST['nonce']) ? $_REQUEST['nonce'] : '';
+        $nonce = !empty($_REQUEST['nonce']) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this is the nonce itself, verified below.
 		$template_id = isset( $_REQUEST['template_id'] ) ? absint( $_REQUEST['template_id'] ) : null;
 
         if (!wp_verify_nonce($nonce, 'ha_editor_nonce')) {
@@ -303,7 +305,7 @@ class Condition_Manager {
 
     public function ha_get_template_type() {
         try {
-            $nonce = ! empty( $_REQUEST['nonce'] ) ? $_REQUEST['nonce'] : '';
+            $nonce = ! empty( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this is the nonce itself, verified below.
             $id = isset($_REQUEST['post_id']) ? absint($_REQUEST['post_id']) : null;
 
             if ( ! wp_verify_nonce( $nonce, 'ha_cond_template_type' ) ) {
@@ -331,7 +333,7 @@ class Condition_Manager {
         try {
             $this->validate_template_request();
             $templateID = isset($_REQUEST['template_id']) ? absint($_REQUEST['template_id']) : null;
-            $requestConditions = isset($_REQUEST['conds']) ? ha_sanitize_array_recursively($_REQUEST['conds']) : [];
+            $requestConditions = isset($_REQUEST['conds']) ? ha_sanitize_array_recursively( wp_unslash( $_REQUEST['conds'] ) ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by ha_sanitize_array_recursively().
 
             foreach ((array) $requestConditions as $requestCondition) {
                 if ( ! $this->validate_condition_string( $requestCondition ) ) {
@@ -476,7 +478,7 @@ class Condition_Manager {
             'posts_per_page'         => -1, // use -1 for all post
             'order'                  => 'DESC', // Also support: ASC
             'orderby'                => 'date', // Also support: none, rand, id, title, slug, modified, parent, menu_order, comment_count
-            'meta_query'             => array(
+            'meta_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- looks up templates by their stored display conditions.
                 array(
                     'key' => '_ha_display_cond',
                     'compare' => 'EXISTS'
@@ -534,7 +536,6 @@ class Condition_Manager {
     }
 
     private function cond_to_html($cond) {
-        $html = "";
         foreach ($cond as $condition) {
             $parsed_condition = $this->parse_condition($condition);
 
@@ -543,46 +544,40 @@ class Condition_Manager {
             $sub_name = $parsed_condition['sub_name'];
             $sub_id = $parsed_condition['sub_id'];
 
-            $type_attr = esc_attr($include);
-            $name_attr = esc_attr($name);
-            $sub_name_attr = esc_attr($sub_name);
-            $sub_id_attr = esc_attr($sub_id);
-
-            $sub_name_html = ($sub_name) ? '<option value="' . esc_attr($sub_name) . '" selected="selected">' . esc_html($this->all_conds_list[$sub_name]['title'] ?? '') . '</option>' : '';
-
-            $sub_id_html = ($sub_id) ? '<option value="' . esc_attr($sub_id) . '" selected="selected">' . esc_html(get_the_title($sub_id)) . '</option>' : '';
+            $sub_name_title = $sub_name ? ($this->all_conds_list[$sub_name]['title'] ?? '') : '';
+            $sub_id_title = $sub_id ? get_the_title($sub_id) : '';
 
             $uuid = uniqid();
-            $sub_name_visibility = ($sub_name) ? '' : 'style="display:none"';
-            $sub_id_visibility = ($sub_id) ? '' : 'style="display:none"';
-
-            ob_start();
             ?>
-<div id="ha-template-condition-item-<?php echo $uuid; ?>" class="ha-template-condition-item">
+<div id="ha-template-condition-item-<?php echo esc_attr($uuid); ?>" class="ha-template-condition-item">
     <div class="ha-template-condition-item-row">
         <div class="ha-tce-type">
-            <select data-id="type-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="type" data-selected="<?php echo $type_attr; ?>">
-                <option value="include" <?php echo $include === 'include' ? 'selected' : ''; ?>>Include</option>
-                <option value="exclude" <?php echo $include === 'exclude' ? 'selected' : ''; ?>>Exclude</option>
+            <select data-id="type-<?php echo esc_attr($uuid); ?>" data-parent="<?php echo esc_attr($uuid); ?>" data-setting="type" data-selected="<?php echo esc_attr($include); ?>">
+                <option value="include" <?php selected($include, 'include'); ?>>Include</option>
+                <option value="exclude" <?php selected($include, 'exclude'); ?>>Exclude</option>
             </select>
         </div>
         <div class="ha-tce-name">
-            <select data-id="name-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="name" data-selected="<?php echo $name_attr; ?>">
+            <select data-id="name-<?php echo esc_attr($uuid); ?>" data-parent="<?php echo esc_attr($uuid); ?>" data-setting="name" data-selected="<?php echo esc_attr($name); ?>">
                 <optgroup label="General">
-                    <option value="general" <?php echo $name === 'general' ? 'selected' : ''; ?>>Entire Site</option>
-                    <option value="archive" <?php echo $name === 'archive' ? 'selected' : ''; ?>>Archives</option>
-                    <option value="singular" <?php echo $name === 'singular' ? 'selected' : ''; ?>>Singular</option>
+                    <option value="general" <?php selected($name, 'general'); ?>>Entire Site</option>
+                    <option value="archive" <?php selected($name, 'archive'); ?>>Archives</option>
+                    <option value="singular" <?php selected($name, 'singular'); ?>>Singular</option>
                 </optgroup>
             </select>
         </div>
-        <div class="ha-tce-sub_name" <?php echo $sub_name_visibility; ?>>
-            <select data-id="sub_name-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="sub_name" data-selected="<?php echo $sub_name_attr; ?>">
-            <?php echo $sub_name_html; ?>
+        <div class="ha-tce-sub_name"<?php echo $sub_name ? '' : ' style="display:none"'; ?>>
+            <select data-id="sub_name-<?php echo esc_attr($uuid); ?>" data-parent="<?php echo esc_attr($uuid); ?>" data-setting="sub_name" data-selected="<?php echo esc_attr($sub_name); ?>">
+            <?php if ($sub_name) : ?>
+                <option value="<?php echo esc_attr($sub_name); ?>" selected="selected"><?php echo esc_html($sub_name_title); ?></option>
+            <?php endif; ?>
             </select>
         </div>
-        <div class="ha-tce-sub_id" <?php echo $sub_id_visibility; ?>>
-            <select data-id="sub_id-<?php echo $uuid; ?>" data-parent="<?php echo $uuid; ?>" data-setting="sub_id" data-selected="<?php echo $sub_id_attr; ?>">
-            <?php echo $sub_id_html; ?>
+        <div class="ha-tce-sub_id"<?php echo $sub_id ? '' : ' style="display:none"'; ?>>
+            <select data-id="sub_id-<?php echo esc_attr($uuid); ?>" data-parent="<?php echo esc_attr($uuid); ?>" data-setting="sub_id" data-selected="<?php echo esc_attr($sub_id); ?>">
+            <?php if ($sub_id) : ?>
+                <option value="<?php echo esc_attr($sub_id); ?>" selected="selected"><?php echo esc_html($sub_id_title); ?></option>
+            <?php endif; ?>
             </select>
         </div>
     </div>
@@ -592,9 +587,7 @@ class Condition_Manager {
     </div>
 </div>
             <?php
-            $html .= ob_get_clean();
         }
-        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- every dynamic part is escaped above.
     }
 
     public function process_autocomplete() {
@@ -606,7 +599,7 @@ class Condition_Manager {
                 throw new Exception('Unauthorized request');
             }
 
-            $object_type = !empty($_REQUEST['object_type']) ? trim(sanitize_text_field($_REQUEST['object_type'])) : '';
+            $object_type = !empty($_REQUEST['object_type']) ? trim(sanitize_text_field( wp_unslash( $_REQUEST['object_type'] ) )) : '';
 
             if (!in_array($object_type, ['post', 'tax', 'author', 'archive', 'singular'], true)) {
                 throw new Exception('Invalid object type');
@@ -637,8 +630,8 @@ class Condition_Manager {
     }
 
     private function process_post() {
-        $post_type    = !empty($_REQUEST['object_term']) ? sanitize_text_field($_REQUEST['object_term']) : 'any';
-        $query_term   = !empty($_REQUEST['q']) ? sanitize_text_field($_REQUEST['q']) : '';
+        $post_type    = !empty($_REQUEST['object_term']) ? sanitize_text_field( wp_unslash( $_REQUEST['object_term'] ) ) : 'any';
+        $query_term   = !empty($_REQUEST['q']) ? sanitize_text_field( wp_unslash( $_REQUEST['q'] ) ) : '';
 
         if ('any' === $post_type) {
             $post_type = array_values(array_filter(get_post_types(['exclude_from_search' => false]), 'ha_is_queryable_post_type'));
@@ -675,8 +668,8 @@ class Condition_Manager {
     }
 
     public function process_term() {
-        $term_taxonomy = !empty($_REQUEST['object_term']) ? sanitize_text_field($_REQUEST['object_term']) : '';
-        $query_term    = !empty($_REQUEST['q']) ? sanitize_text_field($_REQUEST['q']) : '';
+        $term_taxonomy = !empty($_REQUEST['object_term']) ? sanitize_text_field( wp_unslash( $_REQUEST['object_term'] ) ) : '';
+        $query_term    = !empty($_REQUEST['q']) ? sanitize_text_field( wp_unslash( $_REQUEST['q'] ) ) : '';
 
         $prefix = "Categories: ";
 

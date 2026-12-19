@@ -14,8 +14,8 @@ class Admin_Bar {
 			wp_send_json_error();
 		}
 
-		$type = isset( $_POST['type'] ) ? sanitize_text_field($_POST['type']) : '';
-		$post_id = isset( $_POST['post_id'] ) ? absint($_POST['post_id']) : 0;
+		$type = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
+		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
 		$assets_cache = new Assets_Cache( $post_id );
 		if ( $type === 'page' ) {
 			$assets_cache->delete();
@@ -60,14 +60,14 @@ class Admin_Bar {
 			'select2',
 			HAPPY_ADDONS_ASSETS . 'vendor/select2/select2.min.css',
 			null,
-			'4.1.0-rc.0'
+			'4.2.0'
 		);
 
 		wp_enqueue_script(
 			'select2',
 			HAPPY_ADDONS_ASSETS . 'vendor/select2/select2.min.js',
 			['jquery'],
-			'4.1.0-rc.0',
+			'4.2.0',
 			true
 		);
 

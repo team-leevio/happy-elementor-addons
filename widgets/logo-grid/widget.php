@@ -636,7 +636,7 @@ class Logo_Grid extends Base {
 					$this->add_link_attributes( $repeater_key, $item['link'] );
                 }
                 ?>
-                <<?php echo $tag; ?> <?php $this->print_render_attribute_string( $repeater_key ); ?>>
+                <<?php echo tag_escape( $tag ); ?> <?php $this->print_render_attribute_string( $repeater_key ); ?>>
                     <figure class="ha-logo-grid-figure">
                     <?php if ( isset( $image['source'] ) && $image['id'] ) :
 							echo wp_get_attachment_image(
@@ -656,7 +656,7 @@ class Logo_Grid extends Base {
                                 );
                         endif; ?>
                     </figure>
-                </<?php echo $tag; ?>>
+                </<?php echo tag_escape( $tag ); ?>>
             <?php endforeach; ?>
         </div>
 

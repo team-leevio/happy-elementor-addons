@@ -496,7 +496,7 @@ class Event_Calendar extends Base {
 				'label_block' => true,
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
-				'description' => sprintf( __( '<a href="https://docs.simplecalendar.io/google-api-key/" target="_blank">%s</a>', 'happy-elementor-addons' ), 'Get API Key' ),
+				'description' => sprintf( /* translators: %s: dynamic value */ __( '<a href="https://docs.simplecalendar.io/google-api-key/" target="_blank">%s</a>', 'happy-elementor-addons' ), 'Get API Key' ),
 			]
 		);
 
@@ -1883,7 +1883,7 @@ class Event_Calendar extends Base {
 			return [];
 		}
 
-		$calendar_id = urlencode( $settings['google_calendar_id'] );
+		$calendar_id = rawurlencode( $settings['google_calendar_id'] );
 		$base_url    = 'https://www.googleapis.com/calendar/v3/calendars/' . $calendar_id . '/events';
 
 		$start_date = strtotime( $settings['google_calendar_start_date'] );
@@ -1892,15 +1892,15 @@ class Event_Calendar extends Base {
 		$arg = [
 			'key'          => $settings['google_calendar_api_key'],
 			'maxResults'   => $settings['google_calendar_max_item'],
-			'timeMin'      => urlencode( date( 'c', $start_date ) ),
+			'timeMin'      => rawurlencode( date( 'c', $start_date ) ),
 			'singleEvents' => 'true',
 		];
 
 		if ( ! empty( $end_date ) && $end_date > $start_date ) {
-			$arg['timeMax'] = urlencode( date( 'c', $end_date ) );
+			$arg['timeMax'] = rawurlencode( date( 'c', $end_date ) );
 		}
 
-		$transient_key = 'ha_ec_google_calendar_' . md5( urlencode( $settings['google_calendar_id'] ) . implode( '', $arg ) );
+		$transient_key = 'ha_ec_google_calendar_' . md5( rawurlencode( $settings['google_calendar_id'] ) . implode( '', $arg ) );
 		$data          = get_transient( $transient_key );
 
 		if ( false === $data ) {
@@ -1978,7 +1978,7 @@ class Event_Calendar extends Base {
 		}
 
 		if ( 'category' == $settings['the_events_calendar_source'] && ! empty( $settings['the_events_calendar_category'] ) ) {
-			$arg['tax_query'] = [
+			$arg['tax_query'] = [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- filters events by the category chosen in the widget.
 				[
 					'taxonomy' => 'tribe_events_cat',
 					'field'    => 'id',

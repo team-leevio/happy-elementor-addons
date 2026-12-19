@@ -26,7 +26,7 @@ trait Creative_Button_Markup {
 		$markup = '		<div ' . $wrap_attr . '>
 			<a ' . $btn_attr . '>' . $btn_txt . '</a>
 		</div>';
-        echo $markup;
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_symbolab_markup($settings){
@@ -43,7 +43,7 @@ trait Creative_Button_Markup {
 		$markup = '		<div ' . $wrap_attr . '>
 			<a ' . $btn_attr . '>' . $btn_txt . '<i aria-hidden="true" class="' . $icon . '"></i></a>
 		</div>';
-        echo $markup;
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_iconica_markup($settings){
@@ -60,7 +60,7 @@ trait Creative_Button_Markup {
 		$markup = '		<div ' . $wrap_attr . '>
 			<a ' . $btn_attr . '><span>' . $btn_txt . '</span><i aria-hidden="true" class="' . $icon . '"></i></a>
 		</div>';
-        echo $markup;
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_montino_markup($settings){
@@ -87,7 +87,7 @@ trait Creative_Button_Markup {
 		$markup = '		<div ' . $wrap_attr . '>
 			<a ' . $btn_attr . '>' . $btn_txt . '</a>
 		</div>';
-        echo $markup;
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_hermosa_markup($settings){
@@ -117,7 +117,7 @@ trait Creative_Button_Markup {
 		$markup = '		<div ' . $wrap_attr . '>
 			<a ' . $btn_attr . '>' . $btn_txt . '</a>
 		</div>';
-        echo $markup;
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function split_word( $text ){

@@ -199,7 +199,12 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
 
     public static function fallback($args) {
         if (current_user_can('manage_options')) {
-            extract($args);
+            $args = (array) $args;
+            $container       = $args['container'] ?? '';
+            $container_id    = $args['container_id'] ?? '';
+            $container_class = $args['container_class'] ?? '';
+            $menu_id         = $args['menu_id'] ?? '';
+            $menu_class      = $args['menu_class'] ?? '';
             $fb_output = null;
             if ($container) {
                 $fb_output = '<' . tag_escape( $container );
@@ -224,7 +229,7 @@ class HANav_Menu_Walker extends \Walker_Nav_Menu {
             if ($container) {
                 $fb_output .= '</' . tag_escape( $container ) . '>';
             }
-            echo $fb_output;
+            echo wp_kses_post( $fb_output );
         }
     }
 }

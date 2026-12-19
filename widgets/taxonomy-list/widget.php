@@ -944,9 +944,9 @@ class Taxonomy_List extends Base {
 		<?php
 		else:
 			printf( '%1$s %2$s %3$s',
-				__( 'No ', 'happy-elementor-addons' ),
+				esc_html__( 'No ', 'happy-elementor-addons' ),
 				esc_html( str_replace( '_', ' ', $settings['taxonomy_type'] ) ),
-				__( 'found', 'happy-elementor-addons' )
+				esc_html__( 'found', 'happy-elementor-addons' )
 			);
 		endif;
 	}

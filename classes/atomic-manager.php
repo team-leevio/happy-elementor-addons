@@ -195,7 +195,7 @@ class Atomic_Manager {
 					'widget' === $kind ? $manager->register( new $class() ) : $manager->register_element_type( new $class() );
 				}
 			} catch ( \Throwable $e ) {
-				error_log( sprintf( '[Happy Addons] Atomic widget "%s" failed to register: %s', $key, $e->getMessage() ) );
+				error_log( sprintf( '[Happy Addons] Atomic widget "%s" failed to register: %s', $key, $e->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 			}
 		}
 	}
@@ -245,7 +245,7 @@ class Atomic_Manager {
 					$class::instance()->init();
 				}
 			} catch ( \Throwable $e ) {
-				error_log( sprintf( '[Happy Addons] Atomic feature "%s" failed to init: %s', $key, $e->getMessage() ) );
+				error_log( sprintf( '[Happy Addons] Atomic feature "%s" failed to init: %s', $key, $e->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 			}
 		}
 	}
@@ -292,7 +292,7 @@ class Atomic_Manager {
 		// Happy Mouse Cursor: runtime for the Atomic elements; the cursor is the shared MouseFollower.
 		// The Atomic assets can be registered before the Classic ones, and a script whose dependency is missing is dropped.
 		if ( ! wp_script_is( 'dom-purify', 'registered' ) ) {
-			wp_register_script( 'dom-purify', HAPPY_ADDONS_ASSETS . 'vendor/dom-purify/purify.min.js', [], '3.4.18', false );
+			wp_register_script( 'dom-purify', HAPPY_ADDONS_ASSETS . 'vendor/dom-purify/purify.min.js', [], '3.5.1', false );
 		}
 
 		if ( ! wp_script_is( 'mouse-follower', 'registered' ) ) {

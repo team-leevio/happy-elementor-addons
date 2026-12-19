@@ -1638,7 +1638,7 @@ class Member extends Base {
 				'orderby'        => 'title',
 				'order'          => 'ASC',
 				'posts_per_page' => '-1',
-				'tax_query'      => [
+				'tax_query'      => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- filters members by the taxonomy terms chosen in the widget.
 					[
 						'taxonomy' => 'elementor_library_type',
 						'field'    => 'slug',

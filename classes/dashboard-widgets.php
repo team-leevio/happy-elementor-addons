@@ -68,7 +68,7 @@ class Dashboard_Widgets {
 		else :
 			?>
 			<ul class="ha-overview__posts">
-				<li class="ha-overview__post"><?php _e( 'Can not get RSS feed.', 'happy-elementor-addons' ); ?></li>
+				<li class="ha-overview__post"><?php esc_html_e( 'Can not get RSS feed.', 'happy-elementor-addons' ); ?></li>
 			</ul>
 			<?php
 		endif;
@@ -85,7 +85,7 @@ class Dashboard_Widgets {
 							<p>You're not done yet with the setup wizard. Please finish the wizard to get the maximum out of HappyAddons.</p>
 							<a href="admin.php?page=happy-addons-setup-wizard" class="button button-primary">Resume Setup</a>
 						</div>
-						<img src="<?php echo HAPPY_ADDONS_ASSETS; ?>/imgs/admin/complete_steps.svg">
+						<img src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>/imgs/admin/complete_steps.svg">
 					</div>
 					<div class="clear"></div>
 				</div>
@@ -119,11 +119,11 @@ class Dashboard_Widgets {
 				<?php endif; ?>
 				<ul class="ha-overview__posts">
 					<?php if (($maxitems ?? null) === 0) : ?>
-						<li class="ha-overview__post"><?php _e( 'No items', 'happy-elementor-addons' ); ?></li>
+						<li class="ha-overview__post"><?php esc_html_e( 'No items', 'happy-elementor-addons' ); ?></li>
 					<?php elseif ( is_array($rss_items) && ! empty($rss_items) ) : ?>
 						<?php foreach ( $rss_items as $item ) : ?>
 							<li class="ha-overview__post">
-								<a href="<?php echo esc_url( $item->get_permalink() . '?utm_source=userwpdashboard&utm_medium=bannernotice&utm_campaign=usertrack' ); ?>" title="<?php printf( __( 'Posted %s', 'happy-elementor-addons' ), $item->get_date( 'j F Y | g:i a' ) ); ?>" class="ha-overview__post-link" target="_blank"><?php echo esc_html( $item->get_title() ); ?></a>
+								<a href="<?php echo esc_url( $item->get_permalink() . '?utm_source=userwpdashboard&utm_medium=bannernotice&utm_campaign=usertrack' ); ?>" title="<?php printf( /* translators: %s: dynamic value */ esc_html__( 'Posted %s', 'happy-elementor-addons' ), $item->get_date( 'j F Y | g:i a' ) ); ?>" class="ha-overview__post-link" target="_blank"><?php echo esc_html( $item->get_title() ); ?></a>
 							</li>
 						<?php endforeach; ?>
 					<?php endif; ?>

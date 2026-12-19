@@ -16,7 +16,7 @@ $has_pro = ha_has_pro();
     <div class="ha-dashboard-panel__header">
         <div class="ha-dashboard-panel__header-content">
             <h2><?php esc_html_e('Happy Credentials', 'happy-elementor-addons'); ?></h2>
-            <p class="f16"><?php printf(esc_html__('Here is the list of our all credentials. You can input credentials from here. %sAfter changing any input make sure to click the Save Changes button.%s', 'happy-elementor-addons'), '<strong>', '</strong>'); ?></p>
+            <p class="f16"><?php printf(/* translators: %1$s: value, %2$s: value or HTML tag */ esc_html__('Here is the list of our all credentials. You can input credentials from here. %1$sAfter changing any input make sure to click the Save Changes button.%2$s', 'happy-elementor-addons'), '<strong>', '</strong>'); ?></p>
         </div>
     </div>
 

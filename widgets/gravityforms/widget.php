@@ -74,7 +74,7 @@ class GravityForms extends Base {
 				[
 					'type' => Controls_Manager::RAW_HTML,
 					'raw' => sprintf(
-						__( 'Hello %1$s, looks like Gravity Forms is missing in your site. Please install/activate Gravity Forms. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
+						/* translators: %1$s: dynamic value */ __( 'Hello %1$s, looks like Gravity Forms is missing in your site. Please install/activate Gravity Forms. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
 						ha_get_current_user_display_name()
 					),
 					'content_classes' => 'elementor-panel-alert elementor-panel-alert-danger',
@@ -89,7 +89,7 @@ class GravityForms extends Base {
 					'label' => __( 'Select Your Form', 'happy-elementor-addons' ),
 					'type' => Controls_Manager::SELECT,
 					'label_block' => true,
-					'options' => ['' => __( '', 'happy-elementor-addons' ) ] + \ha_get_gravity_forms(),
+					'options' => ['' => '' ] + \ha_get_gravity_forms(),
 				]
 			);
 

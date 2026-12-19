@@ -88,7 +88,6 @@ const buildSrcFiles = [
 	"!./dist/*",
 	"!./**/_*/",
 	"!./node_modules/**",
-	"!./.csscomb.json",
 	"!./.distignore",
 	"!./.editorconfig",
 	"!./.vscode/**",

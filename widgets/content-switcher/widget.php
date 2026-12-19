@@ -53,7 +53,7 @@ class Content_Switcher extends Base {
 
 	public function select_elementor_page( $type ) {
 		$args  = [
-			'tax_query'      => [
+			'tax_query'      => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- filters posts by the taxonomy terms chosen in the widget.
 				[
 					'taxonomy' => 'elementor_library_type',
 					'field'    => 'slug',

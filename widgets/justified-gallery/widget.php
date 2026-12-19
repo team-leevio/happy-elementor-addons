@@ -108,7 +108,7 @@ class Justified_Gallery extends Base {
 				'type' => Controls_Manager::REPEATER,
 				'fields' => $repeater->get_controls(),
 				'show_label' => false,
-				/** translators: 1: Filter name */
+				/* translators: 1: Filter name */
 				'title_field' => sprintf( __( 'Filter Group: %1$s', 'happy-elementor-addons' ), '{{filter}}' ),
 				'default' => [
 					[
@@ -859,7 +859,7 @@ class Justified_Gallery extends Base {
 			printf(
 				'<div %s>%s</div>',
 				'style="margin: 1rem;padding: 1rem 1.25rem;border-left: 5px solid #f5c848;color: #856404;background-color: #fff3cd;"',
-				__( 'Please select an image first to render the grid properly', 'happy-elementor-addons' )
+				esc_html__( 'Please select an image first to render the grid properly', 'happy-elementor-addons' )
 			);
 		}
 	}
@@ -905,9 +905,9 @@ class Justified_Gallery extends Base {
 				$caption = $settings['show_caption'] ? esc_attr( wp_get_attachment_caption( $id ) )  : '';
 				$popup = $has_popup ? sprintf( 'href="#" data-mfp-src="%s"', esc_url( wp_get_attachment_image_url( $id, $settings['popup_image_size'] ) ) ) : '';
 				?>
-				<<?php echo $item_html_tag; ?> <?php echo $popup; ?> class="ha-justified-grid__item ha-js-lightbox <?php echo esc_attr( $filter_str ); ?>" title="<?php echo $caption; ?>">
+				<<?php echo tag_escape( $item_html_tag ); ?> <?php echo $popup; ?> class="ha-justified-grid__item ha-js-lightbox <?php echo esc_attr( $filter_str ); ?>" title="<?php echo $caption; ?>">
 					<?php echo wp_get_attachment_image( $id, $settings['thumbnail_size'], false, ['class' => 'elementor-animation-' . esc_attr( $settings['image_hover_animation'] ) ] ); ?>
-				</<?php echo $item_html_tag; ?>>
+				</<?php echo tag_escape( $item_html_tag ); ?>>
 			<?php endforeach; ?>
 		</div>
 

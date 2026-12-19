@@ -437,7 +437,7 @@ function ha_get_allowed_html_desc($level = 'basic') {
 	}
 
 	$tags_str = '<' . implode('>,<', array_keys(ha_get_allowed_html_tags($level))) . '>';
-	return sprintf(__('This input field has support for the following HTML tags: %1$s', 'happy-elementor-addons'), '<code>' . esc_html($tags_str) . '</code>');
+	return sprintf(/* translators: %1$s: dynamic value */ __('This input field has support for the following HTML tags: %1$s', 'happy-elementor-addons'), '<code>' . esc_html($tags_str) . '</code>');
 }
 
 function ha_has_pro() {
@@ -457,7 +457,7 @@ function ha_safe_apply_filters( $tag, ...$args ) {
 	try {
 		return apply_filters( $tag, ...$args );
 	} catch ( \Throwable $e ) {
-		error_log( sprintf( '[Happy Addons] Filter "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) );
+		error_log( sprintf( '[Happy Addons] Filter "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 		return isset( $args[0] ) ? $args[0] : null;
 	}
 }
@@ -473,7 +473,7 @@ function ha_safe_do_action( $tag, ...$args ) {
 	try {
 		do_action( $tag, ...$args );
 	} catch ( \Throwable $e ) {
-		error_log( sprintf( '[Happy Addons] Action "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) );
+		error_log( sprintf( '[Happy Addons] Action "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 	}
 }
 
@@ -677,7 +677,7 @@ function ha_show_plugin_missing_alert($plugin) {
 		printf(
 			'<div %s>%s</div>',
 			'style="margin: 1rem;padding: 1rem 1.25rem;border-left: 5px solid #f5c848;color: #856404;background-color: #fff3cd;"',
-			$plugin . __(' is missing! Please install and activate ', 'happy-elementor-addons') . $plugin . '.'
+			esc_html( $plugin ) . esc_html__( ' is missing! Please install and activate ', 'happy-elementor-addons' ) . esc_html( $plugin ) . '.'
 		);
 	}
 }

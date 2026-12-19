@@ -31,10 +31,10 @@ defined( 'ABSPATH' ) || die();
                     }
 
                     printf( '<a href="%1$s" aria-controls="tab-content-%2$s" id="tab-nav-%2$s" class="%3$s" role="tab">%4$s</a>',
-                        $href,
-                        $slug,
-                        $class,
-                        isset( $data['title'] ) ? $data['title'] : sprintf( esc_html__( 'Tab %s', 'happy-elementor-addons' ), $tab_count )
+                        esc_attr( $href ),
+                        esc_attr( $slug ),
+                        esc_attr( $class ),
+                        isset( $data['title'] ) ? wp_kses_post( $data['title'] ) : sprintf( /* translators: %s: value or HTML tag */ esc_html__( 'Tab %s', 'happy-elementor-addons' ), absint( $tab_count ) )
                     );
 
                     ++$tab_count;

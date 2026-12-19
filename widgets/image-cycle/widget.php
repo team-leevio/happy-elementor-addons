@@ -1003,13 +1003,13 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 
                     <div class="ha-ic-headings">
                         <?php if ( !empty( $settings['ha_ic_title'] ) ): ?>
-                            <<?php echo $title_tag; ?> <?php $this->print_render_attribute_string( 'ha_ic_title' ); ?>><?php echo esc_html( $settings['ha_ic_title'] ); ?></<?php echo $title_tag; ?>>
+                            <<?php echo tag_escape( $title_tag ); ?> <?php $this->print_render_attribute_string( 'ha_ic_title' ); ?>><?php echo esc_html( $settings['ha_ic_title'] ); ?></<?php echo tag_escape( $title_tag ); ?>>
                         <?php endif; ?>
                         <?php if ( !empty( $settings['ha_ic_title_second'] ) ): ?>
-                            <<?php echo $title_tag; ?> <?php $this->print_render_attribute_string( 'ha_ic_title_second' ); ?>><?php echo esc_html( $settings['ha_ic_title_second'] ); ?></<?php echo $title_tag; ?>>
+                            <<?php echo tag_escape( $title_tag ); ?> <?php $this->print_render_attribute_string( 'ha_ic_title_second' ); ?>><?php echo esc_html( $settings['ha_ic_title_second'] ); ?></<?php echo tag_escape( $title_tag ); ?>>
                         <?php endif; ?>
                         <?php if ( !empty( $settings['ha_ic_subtitle'] ) ): ?>
-                            <<?php echo $subtitle_tag; ?> <?php $this->print_render_attribute_string( 'ha_ic_subtitle' ); ?>><?php echo esc_html( $settings['ha_ic_subtitle'] ); ?></<?php echo $subtitle_tag; ?>>
+                            <<?php echo tag_escape( $subtitle_tag ); ?> <?php $this->print_render_attribute_string( 'ha_ic_subtitle' ); ?>><?php echo esc_html( $settings['ha_ic_subtitle'] ); ?></<?php echo tag_escape( $subtitle_tag ); ?>>
                         <?php endif; ?>
                     </div>
                 </div>

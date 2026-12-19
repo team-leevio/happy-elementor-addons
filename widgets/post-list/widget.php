@@ -1469,9 +1469,9 @@ class Post_List extends Base {
 		else :
 			printf(
 				'%1$s %2$s %3$s',
-				__( 'No ', 'happy-elementor-addons' ),
+				esc_html__( 'No ', 'happy-elementor-addons' ),
 				esc_html( $settings['post_type'] ),
-				__( 'Found', 'happy-elementor-addons' )
+				esc_html__( 'Found', 'happy-elementor-addons' )
 			);
 		endif;
 	}

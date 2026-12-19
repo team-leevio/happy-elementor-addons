@@ -276,7 +276,7 @@ class Post_Info extends Base {
 			[
 				'label' => __( 'Comments', 'happy-elementor-addons' ),
 				'type' => Controls_Manager::TEXT,
-				'placeholder' => __( '%s Comments', 'happy-elementor-addons' ),
+				'placeholder' => /* translators: %s: dynamic value */ __( '%s Comments', 'happy-elementor-addons' ),
 				'condition' => [
 					'comments_custom_strings' => 'yes',
 					'type' => 'comments',
@@ -797,7 +797,7 @@ class Post_Info extends Base {
 					$default_strings = [
 						'string_no_comments' => __( 'No Comments', 'happy-elementor-addons' ),
 						'string_one_comment' => __( 'One Comment', 'happy-elementor-addons' ),
-						'string_comments' => __( '%s Comments', 'happy-elementor-addons' ),
+						'string_comments' => /* translators: %s: dynamic value */ __( '%s Comments', 'happy-elementor-addons' ),
 					];
 
 					if ( 'yes' === $repeater_item['comments_custom_strings'] ) {
@@ -826,7 +826,7 @@ class Post_Info extends Base {
 							$item_data['text'] = sprintf( $comment_format, $num_comments );
 						} else {
 							/* translators: %s: number of comments */
-							$item_data['text'] = sprintf( _n( 'One Comment', '%s Comments', $num_comments, 'happy-elementor-addons' ), $num_comments );
+							$item_data['text'] = sprintf( _n( '%s Comment', '%s Comments', $num_comments, 'happy-elementor-addons' ), number_format_i18n( $num_comments ) );
 						}
 					}
 

@@ -221,6 +221,7 @@ function ha_get_fluent_forms() {
 
 		$table = $wpdb->prefix . 'fluentform_forms';
 		$query = "SELECT * FROM {$table}";
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- reads the third-party Fluent Forms table (name built from $wpdb->prefix, no user input).
 		$fluent_forms = $wpdb->get_results( $query );
 
 		if ( $fluent_forms ) {

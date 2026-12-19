@@ -1318,7 +1318,7 @@ class Whatsapp_Button extends Base
 		$settings = $this->get_settings_for_display();
 
 		$phone   = ! empty($settings['phone_number']) ? preg_replace('/[^0-9]/', '', $settings['phone_number']) : '';
-		$message = ! empty($settings['pre_filled_message']) ? urlencode($settings['pre_filled_message']) : '';
+		$message = ! empty($settings['pre_filled_message']) ? rawurlencode($settings['pre_filled_message']) : '';
 		$target  = ! empty($settings['open_in']) ? $settings['open_in'] : '_blank';
 
 		if (empty($phone)) {

@@ -29,7 +29,10 @@ class Dashboard {
     static $wizard_slug = '';
 
     public static function is_page() {
-        return ( isset( $_GET['page'] ) && ( sanitize_text_field($_GET['page']) === self::PAGE_SLUG || sanitize_text_field($_GET['page']) === self::LICENSE_PAGE_SLUG ) );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of the current admin page slug.
+        $page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+
+        return self::PAGE_SLUG === $page || self::LICENSE_PAGE_SLUG === $page;
     }
 
     public static function remove_all_notices() {
@@ -83,7 +86,7 @@ class Dashboard {
         if ( ! check_ajax_referer( self::WIDGETS_NONCE, 'nonce' ) ) {
             wp_send_json_error();
         }
-        $posted_data = ! empty( $_POST['data'] ) ? $_POST['data'] : '';
+        $posted_data = ! empty( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed into an array that is sanitized recursively below.
         $data = [];
         parse_str( $posted_data, $data );
         $data = ha_sanitize_array_recursively( $data );
@@ -189,7 +192,7 @@ class Dashboard {
                 'vue-js-3',
                 HAPPY_ADDONS_ASSETS . 'vendor/vue3/vue.global.prod.js',
                 null,
-                '3',
+                '3.5.48',
                 true
             );
 
@@ -444,7 +447,7 @@ class Dashboard {
 
                 add_submenu_page(
                     self::PAGE_SLUG,
-                    sprintf( __( '%s - Happy Elementor Addons', 'happy-elementor-addons' ), $data['title'] ),
+                    sprintf( /* translators: %s: dynamic value */ __( '%s - Happy Elementor Addons', 'happy-elementor-addons' ), $data['title'] ),
                     $data['title'],
                     'manage_options',
                     self::PAGE_SLUG . '#' . $key,

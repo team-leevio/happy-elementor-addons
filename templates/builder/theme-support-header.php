@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php echo Utils::get_meta_viewport( 'theme-builder' ); ?>
     <?php if (!current_theme_supports('title-tag')) : ?>
         <title>
-            <?php echo wp_get_document_title(); ?>
+            <?php echo esc_html( wp_get_document_title() ); ?>
         </title>
     <?php endif; ?>
     <?php wp_head(); ?>

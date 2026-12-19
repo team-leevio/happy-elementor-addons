@@ -37,8 +37,9 @@ class Attention_Seeker {
     }
 
     public static function process_ignore_request() {
-        $nonce = isset( $_POST['nonce'] ) ? $_POST['nonce'] : '';
-        $id = isset( $_POST['id'] ) ? sanitize_text_field($_POST['id']) : '';
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- the nonce is verified below, together with the capability check.
+        $nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+        $id = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
 
         if ( current_user_can( 'manage_options' ) && wp_verify_nonce( $nonce, 'ignore_attention_seeker' ) && $id ) {
             $seeker = wp_list_filter( self::get_attentions(), ['_id' => $id] );

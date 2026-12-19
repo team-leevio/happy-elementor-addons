@@ -17,7 +17,7 @@ class Ajax_Handler {
 			wp_die();
 		}
 
-		$widget_id = preg_replace( '/[^a-zA-Z0-9_\-]/', '', wp_unslash( $_POST['widget_id'] ) );
+		$widget_id = preg_replace( '/[^a-zA-Z0-9_\-]/', '', sanitize_text_field( wp_unslash( $_POST['widget_id'] ) ) );
 
 		if ( empty( $widget_id ) ) {
 			wp_die();
@@ -41,7 +41,7 @@ class Ajax_Handler {
 		if ( '__global__' === $credentials ) {
 			$global = ha_can_use_global_credentials( $post_id ) ? ha_get_credentials( 'twitter_feed' ) : '';
 			$credentials = ( is_array( $global ) && ! empty( $global['consumer_key'] ) && ! empty( $global['consumer_secret'] ) )
-				? base64_encode( $global['consumer_key'] . ':' . $global['consumer_secret'] )
+				? base64_encode( $global['consumer_key'] . ':' . $global['consumer_secret'] ) // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- required for the Twitter/X API basic credentials, not obfuscation.
 				: '';
 		}
 
@@ -259,7 +259,7 @@ class Ajax_Handler {
 			wp_die();
 		}
 
-		$widget_id = preg_replace( '/[^a-zA-Z0-9_\-]/', '', wp_unslash( $_POST['widget_id'] ) );
+		$widget_id = preg_replace( '/[^a-zA-Z0-9_\-]/', '', sanitize_text_field( wp_unslash( $_POST['widget_id'] ) ) );
 
 		if ( empty( $widget_id ) ) {
 			wp_die();
@@ -314,7 +314,7 @@ class Ajax_Handler {
 			'orderby'          => $orderby,
 			'order'            => $order,
 			'suppress_filters' => false,
-			'tax_query'        => [
+			'tax_query'        => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- filters posts by the taxonomy terms chosen in the widget.
 				[
 					'taxonomy' => $taxonomy,
 					'field'    => 'term_id',
@@ -391,7 +391,7 @@ class Ajax_Handler {
 			return;
 		}
 
-		parse_str( isset( $_POST['subscriber_info'] ) && is_string( $_POST['subscriber_info'] ) ? $_POST['subscriber_info'] : '', $subscriber );
+		parse_str( isset( $_POST['subscriber_info'] ) && is_string( $_POST['subscriber_info'] ) ? wp_unslash( $_POST['subscriber_info'] ) : '', $subscriber ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed into an array that is sanitized recursively on the next line.
 		$subscriber = ha_sanitize_array_recursively( $subscriber );
 
 		if ( ! class_exists( 'Happy_Addons\Elementor\Widget\Mailchimp\Mailchimp_Api' ) ) {
@@ -400,7 +400,7 @@ class Ajax_Handler {
 
 		$response = \Happy_Addons\Elementor\Widget\Mailchimp\Mailchimp_Api::insert_subscriber_to_mailchimp( $subscriber );
 
-		echo wp_send_json( $response );
+		wp_send_json( $response );
 
 		wp_die();
 	}
