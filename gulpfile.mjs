@@ -241,7 +241,8 @@ function deleteOld() {
 }
 
 function buildZip() {
-	return src(buildSrcFiles, { base: "./" })
+	// encoding: false keeps images and fonts byte-for-byte; gulp 5 decodes as UTF-8 by default.
+	return src(buildSrcFiles, { base: "./", encoding: false })
 		.pipe(
 			gulpRename(function (file) {
 				file.dirname = packageName + "/" + file.dirname;
@@ -252,7 +253,7 @@ function buildZip() {
 }
 
 function buildRelease() {
-	return src(buildSrcFiles).pipe(dest("./dist/build"));
+	return src(buildSrcFiles, { encoding: false }).pipe(dest("./dist/build"));
 }
 
 function deleteBuild() {
