@@ -28,18 +28,6 @@ HappyAddons includes a full Theme Builder by which you can build Header, Footer,
 
 [Demo](https://happyaddons.com/elementor-widgets/) | [Docs](https://happyaddons.com/docs/) | [Videos](https://www.youtube.com/channel/UC1-e7ewkKB1Dao1U90QFQFA) | [Support](https://happyaddons.com/happy-support/) | [IdeaSharing](https://happyaddons.com/roadmaps/#ideas) | [FacebookGroup](https://www.facebook.com/groups/HappyAddonsCommunity) | [Get Pro](https://happyaddons.com/pricing/)
 
-##🔑 Key Highlights
-–   12 Million+ Downloads 
-–   GSAP Animation Pack
-–   160 Free & Pro Widgets - More widgets than any competitor at this price tier
-–   40+ top-notch features
-–   Free Theme Builder
-–   400+ Design Presets - Professional designs applied in one click, fully customizable
-–   448+ Section Blocks & 100+ Full Page Templates - Start any site in minutes
-–   No extra loading - Enable only the widgets you need, keep your site fast
-–   Works with any WordPress theme
-–   Expert support available 24/7
-
 ## GSAP Animation Pack - Cinematic Motion for Elementor (Pro)
 With the GSAP Pack, you can create various complex animations natively in Elementor without any coding.
 
@@ -186,11 +174,6 @@ HappyAddons includes complete EDD store support with 9 dedicated widgets - produ
 
 ##💎 Premium Features
 [Cross Domain Copy-Paste](https://demo.happyaddons.com/cross-domain-copy-paste/), [Unlimited Section Nesting](https://happyaddons.com/unlimited-section-nesting/), [Live Copy](https://happyaddons.com/live-copy/), [Image Masking](https://happyaddons.com/image-masking-demo/), [Theme Builder Advanced Templating Conditions](https://happyaddons.com/docs/happy-theme-builder/how-to-set-conditions-to-display-templates-pro/), [Particle Effect](https://happyaddons.com/happy-particle-effect/), [Preset](https://happyaddons.com/presets-demo/), [Global Badge](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/global-badge/), [Multi Layer Parallax](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/multi-layer-parallax/)
-
-### Privacy Policy
-
-**HappyAddons** uses the **Appsero SDK** to collect diagnostic data only after an administrator explicitly opts in. See the "Appsero" entry under **External services** for exactly what is sent, to whom, and when. [Appsero privacy policy](https://appsero.com/privacy-policy/).
-
 
 ### Missing-Anything?
 
