@@ -210,7 +210,7 @@ This plugin connects to the following external services. Most are used only when
 
 = Happy Addons template library (happyaddons.com) =
 
-Used by the template library in the Elementor editor, and to show a promotional announcement in the WordPress dashboard widget. The plugin requests the list of available templates and the data of a template when you insert it, and requests the announcement information. When you insert a template, your site URL and the plugin version are also sent, plus the Pro version if Happy Addons Pro is active. No personal data is sent; as with any web request, the server receives your site's IP address and WordPress's standard user agent, which includes your site URL.
+Used by the template library in the Elementor editor, and to show a promotional banner in the WordPress dashboard widget. The plugin requests the list of available templates and the data of a template when you insert it, and requests the banner information. When you insert a template, your site URL and the plugin version are also sent, plus the Pro version if Happy Addons Pro is active. No personal data is sent; as with any web request, the server receives your site's IP address and WordPress's standard user agent, which includes your site URL.
 This service is provided by Happy Addons / Leevio: [Terms of service](https://happyaddons.com/terms-and-conditions/), [Privacy policy](https://happyaddons.com/privacy-policy/).
 
 = Happy Addons news feed (happyaddons.com) =

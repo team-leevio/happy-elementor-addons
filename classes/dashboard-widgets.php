@@ -92,8 +92,30 @@ class Dashboard_Widgets {
 			</div>
 			<?php endif; ?>
 			<div class="ha-overview__feed">
+				<?php if ( ! empty( $promotion_banner['image_id'] ) ) : ?>
+					<?php
+					$banner_url = ( ( ! empty( $promotion_banner['image_click_url'] ) ) ? $promotion_banner['image_click_url'] : '' );
+					if( ! empty($banner_url)) {
+						$banner_url = add_query_arg(
+							array(
+								'utm_source' => 'userwpdashboard',
+								'utm_medium' => 'bannernotice',
+								'utm_campaign' => 'usertrack',
+							),
+							$banner_url
+						);
+					}
+					?>
+					<?php if(!empty($banner_url)) : ?>
+						<a href="<?php echo esc_url( $banner_url ); ?>" target="_blank">
+					<?php endif; ?>
+						<img class="ha-overview--banner" src="<?php echo esc_url( $promotion_banner['image_id'] ); ?>" alt="<?php esc_attr_e( 'HappyAddons Banner', 'happy-elementor-addons' ); ?>">
+					<?php if(!empty($banner_url)) : ?>
+						</a>
+					<?php endif; ?>
+				<?php endif; ?>
 				<?php if ( ! empty( $promotion_banner['promotion_text'] ) ) : ?>
-					<div class="ha-instruction ha-divider-bottom"><?php echo wp_kses( $promotion_banner['promotion_text'], array_diff_key( wp_kses_allowed_html( 'post' ), [ 'img' => true, 'picture' => true, 'source' => true, 'video' => true ] ) ); ?></div>
+					<div class="ha-instruction ha-divider-bottom"><?php echo wp_kses_post( $promotion_banner['promotion_text'] ); ?></div>
 				<?php endif; ?>
 				<ul class="ha-overview__posts">
 					<?php if (($maxitems ?? null) === 0) : ?>
