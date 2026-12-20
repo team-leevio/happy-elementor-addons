@@ -279,6 +279,33 @@ class Assets_Manager {
 			false
 		);
 
+		// tweenmax js
+		wp_register_script(
+			'tweenmax',
+			HAPPY_ADDONS_ASSETS . 'vendor/tween-max.min.js',
+			[],
+			'3.12.5',
+			false
+		);
+
+		// gsap js
+		wp_register_script(
+			'gsap',
+			HAPPY_ADDONS_ASSETS . 'vendor/gsap/gsap.min.js',
+			[],
+			'3.12.5',
+			false
+		);
+
+		// motionpath js
+		wp_register_script(
+			'motionpath',
+			HAPPY_ADDONS_ASSETS . 'vendor/motionpath.js',
+			[],
+			'3.12.5',
+			false
+		);
+
 		// three js
 		wp_register_script(
 			'three',
@@ -319,7 +346,52 @@ class Assets_Manager {
 		wp_register_script(
 			'mouse-follower',
 			HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js',
-			['dom-purify'],
+			['gsap', 'dom-purify'],
+			HAPPY_ADDONS_VERSION,
+			true
+		);
+
+		// Scroll Trigger
+		wp_register_script(
+			'scroll-trigger',
+			HAPPY_ADDONS_ASSETS . 'vendor/scroll-trigger/scroll-trigger.min.js',
+			['gsap'],
+			HAPPY_ADDONS_VERSION,
+			true
+		);
+		
+		// Morph SVG Plugin
+		wp_register_script(
+			'morph-svg-plugin',
+			HAPPY_ADDONS_ASSETS . 'vendor/morph-svg-plugin/morph-svg-plugin.min.js',
+			['gsap'],
+			HAPPY_ADDONS_VERSION,
+			true
+		);
+		
+		// Draw SVGP SVG Plugin
+		wp_register_script(
+			'draw-svg-plugin',
+			HAPPY_ADDONS_ASSETS . 'vendor/draw-svg/draw-svg-plugin.min.js',
+			['gsap'],
+			HAPPY_ADDONS_VERSION,
+			true
+		);
+		
+		// Motion Path Plugin
+		wp_register_script(
+			'motion-path-plugin',
+			HAPPY_ADDONS_ASSETS . 'vendor/motion-path-plugin/MotionPathPlugin.min.js',
+			['gsap'],
+			HAPPY_ADDONS_VERSION,
+			true
+		);
+
+		// Scroll Magic
+		wp_register_script(
+			'scroll-magic',
+			HAPPY_ADDONS_ASSETS . 'vendor/scroll-magic/scroll-magic.js',
+			['gsap'],
 			HAPPY_ADDONS_VERSION,
 			true
 		);
@@ -328,7 +400,16 @@ class Assets_Manager {
 		wp_register_script(
 			'split-type',
 			HAPPY_ADDONS_ASSETS . 'vendor/split-type/split-type.min.js',
-			[],
+			['gsap', 'scroll-trigger'],
+			HAPPY_ADDONS_VERSION,
+			true
+		);
+
+		// Split Text
+		wp_register_script(
+			'split-text',
+			HAPPY_ADDONS_ASSETS . 'vendor/split-text/split-text.min.js',
+			['gsap'],
 			HAPPY_ADDONS_VERSION,
 			true
 		);
@@ -342,6 +423,15 @@ class Assets_Manager {
 			true
 		);
 		
+		// gsap observer js
+		wp_register_script(
+			'observer',
+			HAPPY_ADDONS_ASSETS . 'vendor/gsap-observer/observer.min.js',
+			['gsap'],
+			HAPPY_ADDONS_VERSION,
+			true
+		);
+
 		// Main assets
 		wp_register_style(
 			'happy-elementor-addons',
@@ -356,15 +446,6 @@ class Assets_Manager {
 			HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.css',
 			[],
 			HAPPY_ADDONS_VERSION
-		);
-
-		// HAMotion: small animation helper (Web Animations API) used by the animated widgets and extensions
-		wp_register_script(
-			'ha-motion',
-			HAPPY_ADDONS_ASSETS . 'js/ha-motion' . $suffix . 'js',
-			[],
-			HAPPY_ADDONS_VERSION,
-			true
 		);
 
 		// Happy addons script

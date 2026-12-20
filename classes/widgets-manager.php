@@ -1636,7 +1636,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['three','hover-effect','anime'],
+					'js' => ['gsap','three','hover-effect','anime'],
 				],
 			],
 			'text-scroll' => [
@@ -1649,7 +1649,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['ha-motion','split-type'],
+					'js' => ['gsap','scroll-trigger','split-type'],
 				],
 				'is_gsap' => true,
 			],
@@ -1663,7 +1663,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['ha-motion'],
+					'js' => ['tweenmax','scroll-trigger','gsap','scroll-magic','motionpath'],
 				],
 				'is_gsap' => true,
 			],
@@ -1690,7 +1690,7 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['ha-motion','imagesloaded'],
+					'js' => ['gsap','imagesloaded'],
 				],
 				'is_gsap' => true,
 			],

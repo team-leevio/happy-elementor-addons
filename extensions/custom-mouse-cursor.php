@@ -110,6 +110,7 @@ use Elementor\Group_Control_Typography;
 		}
 
 		public function enqueue_preview_scripts() {
+			wp_enqueue_script( 'gsap' );
 			wp_enqueue_script( 'mouse-follower' );
 			wp_enqueue_script( 'happy-custom-mouse-cursor' );
 
@@ -162,6 +163,18 @@ use Elementor\Group_Control_Typography;
 						'scripts' => [
 							[
 								'name'       => 'elementor-frontend',
+								'conditions' => [
+									'terms' => [
+										[
+											'name'     => 'ha_cmc_switcher',
+											'operator' => '===',
+											'value'    => 'yes'
+										]
+									]
+								]
+							],
+							[
+								'name'       => 'gsap',
 								'conditions' => [
 									'terms' => [
 										[
@@ -1359,6 +1372,18 @@ use Elementor\Group_Control_Typography;
 						'scripts' => [
 							[
 								'name'       => 'elementor-frontend',
+								'conditions' => [
+									'terms' => [
+										[
+											'name'     => 'ha_cmc_init_switcher',
+											'operator' => '===',
+											'value'    => 'yes'
+										]
+									]
+								]
+							],
+							[
+								'name'       => 'gsap',
 								'conditions' => [
 									'terms' => [
 										[

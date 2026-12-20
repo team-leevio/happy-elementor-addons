@@ -12,9 +12,13 @@
 (function (w, d) {
 	'use strict';
 
-	if (typeof HAMotion === 'undefined') {
-return;
-}
+	if (typeof gsap === 'undefined') {
+		return;
+	}
+
+	if (typeof ScrollTrigger !== 'undefined') {
+		gsap.registerPlugin(ScrollTrigger);
+	}
 
 	var MOBILE_QUERY = '(max-width: 767px)';
 	var instances = new WeakMap();

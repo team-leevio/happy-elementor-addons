@@ -53,7 +53,7 @@ class Heading_Text_Animation {
         wp_register_script(
             'happy-heading-text-animation',
             HAPPY_ADDONS_ASSETS . 'js/heading-text-animation' . $suffix . 'js',
-            ['jquery', 'happy-elementor-addons', 'ha-motion', 'split-type'],
+            ['jquery', 'happy-elementor-addons'],
             HAPPY_ADDONS_VERSION,
             true
         );
@@ -72,8 +72,9 @@ class Heading_Text_Animation {
 
     // Enqueue Preview Scripts
     public function enqueue_preview_scripts() {
-        wp_enqueue_script( 'ha-motion' );
-        wp_enqueue_script( 'split-type' );
+        wp_enqueue_script( 'gsap' );
+        wp_enqueue_script( 'split-text' );
+        wp_enqueue_script( 'scroll-trigger' );
         wp_enqueue_script( 'happy-heading-text-animation' );
 
         wp_enqueue_style( 'happy-heading-text-animation' );
@@ -135,7 +136,7 @@ class Heading_Text_Animation {
                             ]
                         ],
                         [
-                            'name'       => 'ha-motion',
+                            'name'       => 'gsap',
                             'conditions' => [
                                 'terms' => [
                                     [
@@ -147,7 +148,19 @@ class Heading_Text_Animation {
                             ]
                         ],
                         [
-                            'name'       => 'split-type',
+                            'name'       => 'split-text',
+                            'conditions' => [
+                                'terms' => [
+                                    [
+                                        'name'     => 'ha_hta_switcher',
+                                        'operator' => '===',
+                                        'value'    => 'yes'
+                                    ]
+                                ]
+                            ]
+                        ],
+                        [
+                            'name'       => 'scroll-trigger',
                             'conditions' => [
                                 'terms' => [
                                     [

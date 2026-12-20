@@ -4,7 +4,10 @@
 
     $(w).on("elementor/frontend/init", function () {
 
-        if (typeof HAMotion === "undefined") return;
+        if (typeof gsap === "undefined") return;
+        if (typeof ScrollTrigger === "undefined") return;
+
+        gsap.registerPlugin(ScrollTrigger);
 
         const HappyHTA = elementorModules.frontend.handlers.Base.extend({
 
@@ -80,8 +83,8 @@
 
             destroyAnimation() {
 
-                this.timelines.forEach(t => t && t.kill && t.kill());
-                this.scrollTriggers.forEach(s => s && s.kill && s.kill());
+                this.timelines.forEach(t => t.kill());
+                this.scrollTriggers.forEach(s => s.kill());
 
                 this.timelines = [];
                 this.scrollTriggers = [];
@@ -257,7 +260,7 @@
 
                 }
 
-                const tl = HAMotion.timeline();
+                const tl = gsap.timeline({ paused: true });
 
                 if (config.mode === "chars" || config.mode === "words") {
 
@@ -289,7 +292,7 @@
                 else if (config.mode === "text_flip") {
 
                     // apply perspective on heading container
-                    HAMotion.set(heading, {
+                    gsap.set(heading, {
                         perspective: 400
                     });
 
@@ -354,24 +357,22 @@
                     const hsl = RGBToHSL(color[ 0 ], color[ 1 ], color[ 2 ]);
                     element.css("--text-color", `${hsl[ 0 ].toFixed(1)}, ${hsl[ 1 ].toFixed(1)}%, ${hsl[ 2 ].toFixed(1)}%`);
 
-                    const split = new SplitType(element[ 0 ], {
-                        types: "lines",
-                        lineClass: "invert-line",
-                        tagName: "div"
+                    const split = new SplitText(element[ 0 ], {
+                        type: "lines",
+                        linesClass: "invert-line"
                     });
 
                     split.lines.forEach((line) => {
-                        const startX = parseFloat(w.getComputedStyle(line).backgroundPositionX) || 0;
-
-                        this.scrollTriggers.push(HAMotion.trigger({
-                            trigger: line,
-                            scrub: 1,
-                            start: start,
-                            end: end,
-                            onUpdate: (p) => {
-                                line.style.backgroundPositionX = (startX + (-100 - startX) * p) + "%";
+                        gsap.to(line, {
+                            backgroundPositionX: "-100%",
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: line,
+                                scrub: 1,
+                                start: start,
+                                end: end
                             }
-                        }));
+                        });
                     });
                 }
 
@@ -387,12 +388,12 @@
                     const originalChars = this.splitChars(original);
                     const cloneChars = this.splitChars(clone);
 
-                    HAMotion.set(cloneChars, { opacity: 0 });
+                    gsap.set(cloneChars, { opacity: 0 });
 
                     const height = heading.offsetHeight;
                     const origin = `50% 50% -${height / 2}`;
 
-                    const spinTL = HAMotion.timeline();
+                    const spinTL = gsap.timeline({ paused: true });
 
                     spinTL.set(cloneChars, {
                         rotationX: -90,
@@ -431,7 +432,7 @@
 
                 else if (config.mode === "smoky_reveal") {
 
-                    HAMotion.set(elements, {
+                    gsap.set(elements, {
                         y: config.smokyYOffset,
                         scale: config.smokyScale,
                         filter: `blur(${config.smokyBlur}px)`,
@@ -457,7 +458,7 @@
 
                     elements.forEach((letter, i) => {
                         const yValue = i % 2 === 0 ? config.altEvenYOffset : config.altOddYOffset;
-                        HAMotion.set(letter, {
+                        gsap.set(letter, {
                             y: yValue,
                             opacity: 0
                         });
@@ -475,7 +476,7 @@
 
                 else if (config.mode === "popup_reveal") {
 
-                    HAMotion.set(elements, {
+                    gsap.set(elements, {
                         y: config.popupYOffset,
                         rotation: config.popupRotationDeg,
                         scale: 0,
@@ -501,7 +502,7 @@
 
                 else if (config.mode === "mixing_reveal") {
 
-                    HAMotion.set(elements, {
+                    gsap.set(elements, {
                         opacity: 0,
                         scale: 0,
                         filter: `blur(${config.mixingBlur}px)`
@@ -529,9 +530,6 @@
 
             attachTrigger(container, tl, config) {
 
-                // Render the first frame now, so the text starts in its hidden state.
-                tl.progress(0);
-
                 if (config.triggerMode === "hover") {
                     container.addEventListener("mouseenter", () => tl.restart());
                     return;
@@ -540,12 +538,12 @@
                 // PLAY WITH SCROLL
                 if (config.triggerMode === "playwithscroll") {
 
-                    const st = HAMotion.trigger({
+                    const st = ScrollTrigger.create({
                         trigger: container,
                         start: "top bottom",
                         end: "bottom top",
                         scrub: 1,
-                        onUpdate: (p) => tl.progress(p)
+                        animation: tl
                     });
 
                     this.scrollTriggers.push(st);
@@ -553,15 +551,12 @@
                 }
 
                 // NORMAL SCROLL (play once)
-                let played = false;
-
-                const st = HAMotion.trigger({
+                const st = ScrollTrigger.create({
                     trigger: container,
                     start: config.triggerPoint,
+                    toggleActions: "play none none none",
                     onEnter: () => {
-                        if (played) return;
-                        played = true;
-                        HAMotion.delayedCall(config.delay, () => tl.play());
+                        gsap.delayedCall(config.delay, () => tl.play());
                     }
                 });
 
