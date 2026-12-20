@@ -40,12 +40,12 @@ HappyAddons includes a full Theme Builder by which you can build Header, Footer,
 –   Works with any WordPress theme
 –   Expert support available 24/7
 
-## GSAP Animation Pack - Cinematic Motion for Elementor
+## GSAP Animation Pack - Cinematic Motion for Elementor (Pro)
 With the GSAP Pack, you can create various complex animations natively in Elementor without any coding.
 
 [youtube https://youtu.be/CTdIorOTcSY?si=dUt_5jwHxzHH8XI_]
 
-##🎞️ GSAP Animation Features
+##🎞️ GSAP Animation Features (Pro)
 * **[Global Animation](https://demo-x.happyaddons.com/global-animation/)**: Animate opacity, position, scale, rotation, blur, skew, flip, perspective, and 25+ more properties on any widget — with scroll trigger and scrubbing support
 * **[Marquee](https://demo-x.happyaddons.com/marquee/)**: Add infinite scrolling ticker sections — control direction, speed, and pause on hover
 * **[Image Trail](https://demo-x.happyaddons.com/image-trail/)**: Make images follow the user's cursor in a captivating trail effect
@@ -57,7 +57,7 @@ With the GSAP Pack, you can create various complex animations natively in Elemen
 
 [youtube https://youtu.be/4TBcmLl0e9A?si=ozouzUnC9Zq6ymZ2]
 
-##🎞️ GSAP Animation Widgets
+##🎞️ GSAP Animation Widgets (Pro)
 * **[Stacked Card](https://demo-x.happyaddons.com/stacked-card/)**: Layer cards on top of each other and peel them away as users scroll down
 * **[Dropping Elements](https://demo-x.happyaddons.com/dropping-elements/)**: Drop images, icons, and shapes from above with real gravity and bounce physics
 * **[Image Cycle](https://demo-x.happyaddons.com/image-cycle/)**: Display images rotating in a circular orbit with animated headings and entrance effects

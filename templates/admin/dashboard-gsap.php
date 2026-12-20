@@ -35,7 +35,11 @@ $has_pro = ha_has_pro();
     </div>
 
     <div class="ha-dashboard-widgets ha-dashboard-widgets--tab">
-        <h2 style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Features', 'happy-elementor-addons' ); ?></h2>
+        <div class="ha-gsap-free-empty" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'All GSAP widgets and features are Pro', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no free GSAP widgets or features. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
+        <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Features', 'happy-elementor-addons' ); ?></h2>
         <?php foreach ( $features as $feature_key => $feature_data ) :
             $is_pro = ! empty( $feature_data['is_pro'] );
             $is_placeholder = $is_pro && ! $has_pro;
@@ -54,7 +58,7 @@ $has_pro = ha_has_pro();
             </div>
         <?php endforeach; ?>
 
-        <h2 style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Widgets', 'happy-elementor-addons' ); ?></h2>
+        <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Widgets', 'happy-elementor-addons' ); ?></h2>
         <?php foreach ( $widgets as $widget_key => $widget_data ) :
             $is_pro = ! empty( $widget_data['is_pro'] );
             $is_placeholder = $is_pro && ! $has_pro;

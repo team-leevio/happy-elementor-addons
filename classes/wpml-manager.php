@@ -948,45 +948,6 @@ class WPML_Manager {
 			],
 
 		/**
-		 * Text Scroll
-		 */
-		'text-scroll' => [
-			'fields' => [
-				[
-					'field'       => 'scroll_text',
-					'type'        => __( 'Text Scroll: Scroll Text', 'happy-elementor-addons' ),
-					'editor_type' => 'AREA',
-				],
-			],
-		],
-
-		/**
-		 * Image Cycle
-		 */
-		'image-cycle' => [
-			'fields' => [
-				[
-					'field'       => 'ha_ic_title',
-					'type'        => __( 'Image Cycle: Title', 'happy-elementor-addons' ),
-					'editor_type' => 'LINE',
-				],
-				[
-					'field'       => 'ha_ic_title_second',
-					'type'        => __( 'Image Cycle: Title Second Line', 'happy-elementor-addons' ),
-					'editor_type' => 'LINE',
-				],
-				[
-					'field'       => 'ha_ic_subtitle',
-					'type'        => __( 'Image Cycle: Subtitle', 'happy-elementor-addons' ),
-					'editor_type' => 'LINE',
-				],
-			],
-			'integration-class' => [
-				'Happy_Addons\Elementor\Wpml\Image_Cycle',
-			]
-		],
-
-		/**
 		 * Calendly
 		 */
 		'calendly' => [
@@ -1008,19 +969,6 @@ class WPML_Manager {
 					'field'       => 'icon_cdn',
 					'type'        => __( 'LordIcon: Icon CDN URL', 'happy-elementor-addons' ),
 					'editor_type' => 'LINE',
-				],
-			],
-		],
-
-		/**
-		 * SVG Line Draw
-		 */
-		'svg-draw' => [
-			'fields' => [
-				'link' => [
-					'field'       => 'url',
-					'type'        => __( 'SVG Line Draw: Link', 'happy-elementor-addons' ),
-					'editor_type' => 'LINK',
 				],
 			],
 		],
@@ -1158,14 +1106,6 @@ class WPML_Manager {
 				'field'       => 'ha_advanced_tooltip_content',
 				'type'        => __( 'Happy Addons: Advanced Tooltip Content', 'happy-elementor-addons' ),
 				'editor_type' => 'AREA',
-			];
-		}
-
-		if ( ! in_array( 'custom-mouse-cursor', $inactive_features, true ) ) {
-			$cross_widget_fields[] = [
-				'field'       => 'ha_cmc_text',
-				'type'        => __( 'Happy Addons: Mouse Cursor Text', 'happy-elementor-addons' ),
-				'editor_type' => 'LINE',
 			];
 		}
 

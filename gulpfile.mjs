@@ -72,8 +72,6 @@ const atomicJSDir = "assets/dev/js/atomic/";
 // closure, the last closes it), and the editor script is built on its own.
 const atomicRuntimeJSFiles = [
 	"core",
-	"appearing-image-animation",
-	"text-animation",
 	"lifecycle",
 ].map((name) => atomicJSDir + name + ".js");
 const atomicEditorJSFile = atomicJSDir + "editor.js";

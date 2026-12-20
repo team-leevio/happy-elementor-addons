@@ -164,8 +164,14 @@ $supported = Atomic_Manager::is_environment_supported();
 					<p><?php esc_html_e( 'We are building Happy Addons widgets for Elementor V4 (Atomic). They are not available yet, but will appear here as soon as they are released. Your Classic widgets are not affected.', 'happy-elementor-addons' ); ?></p>
 				</div>
 			<?php endif; ?>
+			<?php if ( 'gsap' === $tab ) : ?>
+				<div class="ha-gsap-free-empty" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+				    <h3><?php esc_html_e( 'All GSAP widgets and features are Pro', 'happy-elementor-addons' ); ?></h3>
+				    <p><?php esc_html_e( 'There are no free GSAP widgets or features. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+				</div>
+			<?php endif; ?>
 			<?php foreach ( $groups as $group_title => $entries ) : ?>
-				<h2 style="width: 100%; margin-left: 10px;"><?php echo esc_html( $group_title ); ?></h2>
+				<h2<?php echo in_array( $group_title, [ __( 'GSAP Widgets', 'happy-elementor-addons' ), __( 'GSAP Features', 'happy-elementor-addons' ) ], true ) ? ' class="ha-gsap-heading"' : ''; ?> style="width: 100%; margin-left: 10px;"><?php echo esc_html( $group_title ); ?></h2>
 				<?php foreach ( $entries as $entry ) :
 					list( $type, $key, $item ) = $entry;
 					$is_pro = ! empty( $item['is_pro'] );

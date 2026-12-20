@@ -348,7 +348,7 @@ class Extensions_Manager {
 				'title' => __( 'Happy Mouse Cursor', 'happy-elementor-addons' ),
 				'icon' => 'hm hm-cursor-hover-click',
 				'demo' => 'https://demo-x.happyaddons.com/custom-mouse-cursor-feature-demo/',
-				'is_pro' => false,
+				'is_pro' => true,
 				'is_gsap' => true,
 			],
 			'custom-js' => [
@@ -367,14 +367,14 @@ class Extensions_Manager {
 				'title' => __( 'Appearing Image Animation', 'happy-elementor-addons' ),
 				'icon' => 'huge huge-layer-mask-1',
 				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/#/',
-				'is_pro' => false,
+				'is_pro' => true,
 				'is_gsap' => true,
 			],
 			'heading-text-animation' => [
 				'title' => __( 'Text Animation', 'happy-elementor-addons' ),
 				'icon' => 'hm hm-text-outline',
 				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/#/',
-				'is_pro' => false,
+				'is_pro' => true,
 				'is_gsap' => true,
 			],
 			'liquid-glass' => [
@@ -472,11 +472,8 @@ class Extensions_Manager {
 
 			case 'scroll-to-top':
 			case 'reading-progress-bar':
-			case 'custom-mouse-cursor':
 			case 'custom-js':
 			case 'background-parallax':
-			case 'appearing-image-animation':
-		case 'heading-text-animation':
 		case 'liquid-glass':
 			case 'container-hover-text-color':
 				$cls_name = ucwords( str_replace( '-', ' ', $feature_key ) ); //remove ' - ' & uc first later
