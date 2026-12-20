@@ -552,7 +552,7 @@ class Dashboard {
                 'renderer' => [ __CLASS__, 'render_extensions' ],
             ],
             'gsap' => [
-                'title' => esc_html__( 'GSAP', 'happy-elementor-addons' ),
+                'title' => esc_html__( 'Animation', 'happy-elementor-addons' ),
                 'renderer' => [ __CLASS__, 'render_gsap' ],
             ],
             'credentials' => [

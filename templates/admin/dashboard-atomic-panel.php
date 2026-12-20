@@ -73,13 +73,13 @@ $supported = Atomic_Manager::is_environment_supported();
 				} );
 
 				foreach ( $gsap_features as $key => $item ) {
-					$push( __( 'GSAP Features', 'happy-elementor-addons' ), 'feature', $key, $item );
+					$push( __( 'Animation Features', 'happy-elementor-addons' ), 'feature', $key, $item );
 				}
 			}
 
 			foreach ( $widgets as $key => $item ) {
 				if ( ! empty( $item['is_gsap'] ) ) {
-					$push( __( 'GSAP Widgets', 'happy-elementor-addons' ), 'widget', $key, $item );
+					$push( __( 'Animation Widgets', 'happy-elementor-addons' ), 'widget', $key, $item );
 				}
 			}
 
@@ -106,12 +106,12 @@ $supported = Atomic_Manager::is_environment_supported();
 					continue;
 				}
 
-				$push( ! empty( $item['is_gsap'] ) ? __( 'GSAP Features', 'happy-elementor-addons' ) : __( 'General Features', 'happy-elementor-addons' ), 'feature', $key, $item );
+				$push( ! empty( $item['is_gsap'] ) ? __( 'Animation Features', 'happy-elementor-addons' ) : __( 'General Features', 'happy-elementor-addons' ), 'feature', $key, $item );
 			}
 
 			// GSAP group first, as in the Classic Features tab.
 			uksort( $groups, function ( $a, $b ) {
-				return ( __( 'GSAP Features', 'happy-elementor-addons' ) === $b ) <=> ( __( 'GSAP Features', 'happy-elementor-addons' ) === $a );
+				return ( __( 'Animation Features', 'happy-elementor-addons' ) === $b ) <=> ( __( 'Animation Features', 'happy-elementor-addons' ) === $a );
 			} );
 		}
 
@@ -119,7 +119,7 @@ $supported = Atomic_Manager::is_environment_supported();
 			'widgets'  => __( 'Atomic Widgets', 'happy-elementor-addons' ),
 			'features' => __( 'Atomic Features', 'happy-elementor-addons' ),
 			'extensions' => __( 'Atomic Extensions', 'happy-elementor-addons' ),
-			'gsap'     => __( 'Atomic GSAP', 'happy-elementor-addons' ),
+			'gsap'     => __( 'Atomic Animation', 'happy-elementor-addons' ),
 		][ $tab ];
 		$action  = [ 'widgets' => 'atomic_widget', 'features' => 'atomic_feature', 'extensions' => 'atomic_feature', 'gsap' => 'atomic_gsap' ][ $tab ];
 
@@ -140,7 +140,7 @@ $supported = Atomic_Manager::is_environment_supported();
 			<div class="ha-dashboard-panel__header-content">
 				<h2><?php echo esc_html( $heading ); ?></h2>
 				<?php if ( 'gsap' === $tab ) : ?>
-					<p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag, %4$s: value or HTML tag */ esc_html__( 'Here is the list of our %1$s Atomic GSAP features and %2$s Atomic GSAP widgets. %3$sAfter enabling or disabling any feature or widget make sure to click the Save Changes button.%4$s', 'happy-elementor-addons' ), absint( $count_of( 'feature' ) ), absint( $count_of( 'widget' ) ), '<strong>', '</strong>' ); ?></p>
+					<p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag, %4$s: value or HTML tag */ esc_html__( 'Here is the list of our %1$s Atomic Animation features and %2$s Atomic Animation widgets. %3$sAfter enabling or disabling any feature or widget make sure to click the Save Changes button.%4$s', 'happy-elementor-addons' ), absint( $count_of( 'feature' ) ), absint( $count_of( 'widget' ) ), '<strong>', '</strong>' ); ?></p>
 				<?php elseif ( 'extensions' === $tab ) : ?>
 					<p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( 'Here is the list of our all %1$s Atomic extensions. You can enable or disable extensions from here. %2$sAfter enabling or disabling any extension make sure to click the Save Changes button.%3$s', 'happy-elementor-addons' ), absint( $total_count ), '<strong>', '</strong>' ); ?></p>
 				<?php elseif ( 'features' === $tab ) : ?>
@@ -166,12 +166,12 @@ $supported = Atomic_Manager::is_environment_supported();
 			<?php endif; ?>
 			<?php if ( 'gsap' === $tab ) : ?>
 				<div class="ha-gsap-free-empty" style="display:none;width:100%;padding:60px 20px;text-align:center;">
-				    <h3><?php esc_html_e( 'All GSAP widgets and features are Pro', 'happy-elementor-addons' ); ?></h3>
-				    <p><?php esc_html_e( 'There are no free GSAP widgets or features. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+				    <h3><?php esc_html_e( 'All Animation widgets and features are Pro', 'happy-elementor-addons' ); ?></h3>
+				    <p><?php esc_html_e( 'There are no free Animation widgets or features. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
 				</div>
 			<?php endif; ?>
 			<?php foreach ( $groups as $group_title => $entries ) : ?>
-				<h2<?php echo in_array( $group_title, [ __( 'GSAP Widgets', 'happy-elementor-addons' ), __( 'GSAP Features', 'happy-elementor-addons' ) ], true ) ? ' class="ha-gsap-heading"' : ''; ?> style="width: 100%; margin-left: 10px;"><?php echo esc_html( $group_title ); ?></h2>
+				<h2<?php echo in_array( $group_title, [ __( 'Animation Widgets', 'happy-elementor-addons' ), __( 'Animation Features', 'happy-elementor-addons' ) ], true ) ? ' class="ha-gsap-heading"' : ''; ?> style="width: 100%; margin-left: 10px;"><?php echo esc_html( $group_title ); ?></h2>
 				<?php foreach ( $entries as $entry ) :
 					list( $type, $key, $item ) = $entry;
 					$is_pro = ! empty( $item['is_pro'] );

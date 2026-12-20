@@ -19,8 +19,8 @@ $has_pro = ha_has_pro();
 <div class="ha-dashboard-panel">
     <div class="ha-dashboard-panel__header">
         <div class="ha-dashboard-panel__header-content">
-            <h2><?php esc_html_e( 'GSAP', 'happy-elementor-addons' ); ?></h2>
-            <p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag, %4$s: value or HTML tag */ esc_html__( 'Here is the list of our %1$s GSAP features and %2$s GSAP widgets. These settings are also reflected on the Features and Widgets pages. %3$sAfter enabling or disabling any feature or widget make sure to click the Save Changes button.%4$s', 'happy-elementor-addons' ), count( $features ), count( $widgets ), '<strong>', '</strong>' ); ?></p>
+            <h2><?php esc_html_e( 'Animation', 'happy-elementor-addons' ); ?></h2>
+            <p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag, %4$s: value or HTML tag */ esc_html__( 'Here is the list of our %1$s Animation features and %2$s Animation widgets. These settings are also reflected on the Features and Widgets pages. %3$sAfter enabling or disabling any feature or widget make sure to click the Save Changes button.%4$s', 'happy-elementor-addons' ), count( $features ), count( $widgets ), '<strong>', '</strong>' ); ?></p>
 
             <div class="ha-action-list">
                 <button type="button" class="ha-action--btn" data-filter="*"><?php esc_html_e( 'All', 'happy-elementor-addons' ); ?></button>
@@ -36,10 +36,10 @@ $has_pro = ha_has_pro();
 
     <div class="ha-dashboard-widgets ha-dashboard-widgets--tab">
         <div class="ha-gsap-free-empty" style="display:none;width:100%;padding:60px 20px;text-align:center;">
-            <h3><?php esc_html_e( 'All GSAP widgets and features are Pro', 'happy-elementor-addons' ); ?></h3>
-            <p><?php esc_html_e( 'There are no free GSAP widgets or features. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+            <h3><?php esc_html_e( 'All Animation widgets and features are Pro', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no free Animation widgets or features. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
         </div>
-        <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Features', 'happy-elementor-addons' ); ?></h2>
+        <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'Animation Features', 'happy-elementor-addons' ); ?></h2>
         <?php foreach ( $features as $feature_key => $feature_data ) :
             $is_pro = ! empty( $feature_data['is_pro'] );
             $is_placeholder = $is_pro && ! $has_pro;
@@ -58,7 +58,7 @@ $has_pro = ha_has_pro();
             </div>
         <?php endforeach; ?>
 
-        <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Widgets', 'happy-elementor-addons' ); ?></h2>
+        <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'Animation Widgets', 'happy-elementor-addons' ); ?></h2>
         <?php foreach ( $widgets as $widget_key => $widget_data ) :
             $is_pro = ! empty( $widget_data['is_pro'] );
             $is_placeholder = $is_pro && ! $has_pro;

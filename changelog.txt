@@ -1,8 +1,9 @@
-= 3.54.2 - ## December 2026 =
+= 3.54.2 - 20 December 2026 =
 
 - Update: Updated build dependencies.
 - Update: Improved WordPress.org directory guideline compliance, security, compatibility, and overall plugin standards.
-- Update: Removed GPL-incompatible GSAP animation libraries and replaced them with in-house motion, tween, and lightbox implementations.
+- Update: Removed the GPL-incompatible GSAP animation libraries. The Text Scroll, SVG Line Draw and Image Cycle widgets and the Appearing Image Animation, Text Animation and Happy Mouse Cursor features now come with Happy Addons Pro.
+- Update: Replaced Magnific Popup with an in-house lightbox, and TweenMax in the Liquid Hover Image effect with an in-house tween.
 - Update: Updated bundled libraries (FullCalendar 6, Chart.js, Isotope, three.js, anime.js, Appsero client) and bundled all previously CDN-loaded assets locally.
 - Update: Documented the external services the plugin connects to.
 - Fix: Review links now open the full reviews page, and the setup wizard clearly lists the shared diagnostic data before opt-in.

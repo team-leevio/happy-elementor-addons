@@ -38,7 +38,7 @@ if ( ! ha_has_pro() && ! empty( absint( $total_widgets_count ) ) ) {
 
     <div class="ha-dashboard-widgets ha-dashboard-widgets--tab">
         <?php if ( ! empty( $gsap_widgets ) ) : ?>
-            <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Widgets', 'happy-elementor-addons' ); ?></h2>
+            <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'Animation Widgets', 'happy-elementor-addons' ); ?></h2>
             <?php foreach ( $gsap_widgets as $widget_key => $widget_data ) :
                 $is_pro = ! empty( $widget_data['is_pro'] );
                 $is_placeholder = $is_pro && ! ha_has_pro();

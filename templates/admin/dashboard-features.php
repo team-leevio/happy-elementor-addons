@@ -49,7 +49,7 @@ foreach ( $features as $feature_key => $feature_data ) {
 
     <div class="ha-dashboard-widgets ha-dashboard-widgets--tab">
         <?php if ( ! empty( $gsap_group_keys ) ) : ?>
-            <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Features', 'happy-elementor-addons' ); ?></h2>
+            <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'Animation Features', 'happy-elementor-addons' ); ?></h2>
             <?php foreach ( array_unique( $gsap_group_keys ) as $feature_key ) :
                 $feature_data = $features[ $feature_key ];
                 $title = isset( $feature_data['title'] ) ? $feature_data['title'] : '';
