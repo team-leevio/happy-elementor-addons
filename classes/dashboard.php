@@ -340,7 +340,7 @@ class Dashboard {
     public static function get_free_widget_map_catwise() {
 		$widgets = self::get_real_widgets_map();
 		array_walk($widgets, function($item, $key){
-		    self::$catwise_free_widget_map[$item["cat"]][$key] = [
+		    self::$catwise_free_widget_map[isset($item["cat"]) ? $item["cat"] : 'general'][$key] = [
 		        'demo' => isset($item["demo"])? $item["demo"]: '',
 		        'title' => $item["title"],
 		        'icon' => $item["icon"],
