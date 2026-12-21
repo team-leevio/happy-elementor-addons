@@ -1,4 +1,4 @@
-=== HappyAddons for Elementor – 160 Elementor Widgets, GSAP Animations & Templates ===
+=== HappyAddons for Elementor – 160 Elementor Widgets, Happy Animations & Templates ===
 Plugin Name: HappyAddons for Elementor – 160 Elementor Widgets & Templates
 Version: 3.54.1
 Author: Leevio
@@ -18,7 +18,7 @@ HappyAddons packs Header Footer Builder, Megamenu, Single Post, Archive Page, & 
 
 == Description ==
 
-[HappyAddons](https://happyaddons.com/) is a comprehensive Elementor addons with **160 Free & Pro Elementor Widgets, 40+ advanced Features, GSAP animations**, a **Free Theme Builder**, **500+ Section Blocks, 100+ Full Page Templates**, and **650+ Design Presets**. You can build websites faster with everything you need in one place.
+[HappyAddons](https://happyaddons.com/) is a comprehensive Elementor addons with **160 Free & Pro Elementor Widgets, 40+ advanced Features, Happy animations**, a **Free Theme Builder**, **500+ Section Blocks, 100+ Full Page Templates**, and **650+ Design Presets**. You can build websites faster with everything you need in one place.
 
 [youtube https://youtu.be/EBlm9nMYu58?si=833ZxwE5II3eLw82]
 
@@ -30,7 +30,7 @@ HappyAddons includes a full Theme Builder by which you can build Header, Footer,
 
 ##🔑 Key Highlights
 –   12 Million+ Downloads 
-–   GSAP Animation Pack
+–   Happy Animation Pack
 –   160 Free & Pro Widgets - More widgets than any competitor at this price tier
 –   40+ top-notch features
 –   Free Theme Builder
@@ -40,33 +40,10 @@ HappyAddons includes a full Theme Builder by which you can build Header, Footer,
 –   Works with any WordPress theme
 –   Expert support available 24/7
 
-## GSAP Animation Pack - Cinematic Motion for Elementor
-With the GSAP Pack, you can create various complex animations natively in Elementor without any coding.
+## Happy Animation Pack - Cinematic Motion for Elementor
+With the Happy Animation Pack, you can create various complex animations natively in Elementor without any coding.
 
 [youtube https://youtu.be/CTdIorOTcSY?si=dUt_5jwHxzHH8XI_]
-
-##🎞️ GSAP Animation Features
-* **[Global Animation](https://demo-x.happyaddons.com/global-animation/)**: Animate opacity, position, scale, rotation, blur, skew, flip, perspective, and 25+ more properties on any widget — with scroll trigger and scrubbing support
-* **[Marquee](https://demo-x.happyaddons.com/marquee/)**: Add infinite scrolling ticker sections — control direction, speed, and pause on hover
-* **[Image Trail](https://demo-x.happyaddons.com/image-trail/)**: Make images follow the user's cursor in a captivating trail effect
-* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it — powered by GSAP ScrollTrigger
-* **[Appearing Image Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Reveal images on scroll with cinematic Reveal, Tiles Reveal, and Corner Reveal effects
-* **[Text Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Animate headings letter-by-letter or word-by-word using GSAP SplitText
-* **[Horizontal Scroll](https://demo-x.happyaddons.com/horizzontal-scroll/)**: Break the vertical barrier with sideways scroll sections, like the best agency sites
-* **[Happy Mouse Cursor](https://demo-x.happyaddons.com/custom-mouse-cursor-feature-demo/)**: Add custom cursor effects with blur mode and liquid flow features.
-
-[youtube https://youtu.be/4TBcmLl0e9A?si=ozouzUnC9Zq6ymZ2]
-
-##🎞️ GSAP Animation Widgets
-* **[Stacked Card](https://demo-x.happyaddons.com/stacked-card/)**: Layer cards on top of each other and peel them away as users scroll down
-* **[Dropping Elements](https://demo-x.happyaddons.com/dropping-elements/)**: Drop images, icons, and shapes from above with real gravity and bounce physics
-* **[Image Cycle](https://demo-x.happyaddons.com/image-cycle/)**: Display images rotating in a circular orbit with animated headings and entrance effects
-* **[GSAP SVG Draw](https://demo-x.happyaddons.com/gsap-svg-draw/)**: Animate SVG paths to draw themselves stroke-by-stroke on scroll
-* **[SVG Morphing](https://demo-x.happyaddons.com/svg-morphing/)**: Smoothly morph one SVG shape into another using GSAP MorphSVG
-* **[Text Scroll](https://demo-x.happyaddons.com/text-scroll-widget-demo/)**: Horizontally scrolling marquee-style text
-* **[SVG Line Draw](https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/)**: Horizontally scrolling marquee-style text
-
-[youtube https://youtu.be/EiRmmfdWu5Q?si=f9wjgkdLDoVZqVYF]
 
 ## 70+ Free Elementor Widgets
 
@@ -199,6 +176,29 @@ Build your complete WordPress site theme - header, footer, single posts, archive
 * **[Advanced Toggle](https://demo.happyaddons.com/elementor-advanced-toggle-widget-demo/)**: Show/hide items on toggle.
 * **[List Group](https://demo.happyaddons.com/elementor-list-group-widget-demo/)**: Add multiple lists beautifully.
 * **[Breadcrumbs](https://demo.happyaddons.com/elementor-breadcrumb-widget-demo/)**: Visualize site’s breadcrumbs.
+
+##🎞️ Happy Animation Features
+* **[Global Animation](https://demo-x.happyaddons.com/global-animation/)**: Animate opacity, position, scale, rotation, blur, skew, flip, perspective, and 25+ more properties on any widget — with scroll trigger and scrubbing support
+* **[Marquee](https://demo-x.happyaddons.com/marquee/)**: Add infinite scrolling ticker sections — control direction, speed, and pause on hover
+* **[Image Trail](https://demo-x.happyaddons.com/image-trail/)**: Make images follow the user's cursor in a captivating trail effect
+* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it — powered by ScrollTrigger
+* **[Appearing Image Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Reveal images on scroll with cinematic Reveal, Tiles Reveal, and Corner Reveal effects
+* **[Text Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Animate headings letter-by-letter or word-by-word using SplitText
+* **[Horizontal Scroll](https://demo-x.happyaddons.com/horizzontal-scroll/)**: Break the vertical barrier with sideways scroll sections, like the best agency sites
+* **[Happy Mouse Cursor](https://demo-x.happyaddons.com/custom-mouse-cursor-feature-demo/)**: Add custom cursor effects with blur mode and liquid flow features.
+
+[youtube https://youtu.be/4TBcmLl0e9A?si=ozouzUnC9Zq6ymZ2]
+
+##🎞️ Happy Animation Widgets
+* **[Stacked Card](https://demo-x.happyaddons.com/stacked-card/)**: Layer cards on top of each other and peel them away as users scroll down
+* **[Dropping Elements](https://demo-x.happyaddons.com/dropping-elements/)**: Drop images, icons, and shapes from above with real gravity and bounce physics
+* **[Image Cycle](https://demo-x.happyaddons.com/image-cycle/)**: Display images rotating in a circular orbit with animated headings and entrance effects
+* **[SVG Draw](https://demo-x.happyaddons.com/svg-draw/)**: Animate SVG paths to draw themselves stroke-by-stroke on scroll
+* **[SVG Morphing](https://demo-x.happyaddons.com/svg-morphing/)**: Smoothly morph one SVG shape into another using MorphSVG
+* **[Text Scroll](https://demo-x.happyaddons.com/text-scroll-widget-demo/)**: Horizontally scrolling marquee-style text
+* **[SVG Line Draw](https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/)**: Horizontally scrolling marquee-style text
+
+[youtube https://youtu.be/EiRmmfdWu5Q?si=f9wjgkdLDoVZqVYF]
 
 ##🎨 Creative - Next-level visual effects for agency-grade websites
 * **[One Page Navigation](https://demo.happyaddons.com/elementor-one-page-navigation-widget-demo/)**: Smooth one-page scroll with dot navigation
@@ -437,7 +437,7 @@ For a more detailed explanation check out the following documentation
 
 = 3.53.0 - 24 November 2026 =
 
-- New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & GSAP features.
+- New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & Happy Animation features.
 - Update: Updated Slick & Chart.js libraries.
 - Update: Improved Happy Addons Dashboard with feature search and counts.
 - Fix: Resolved stored XSS and broken access control vulnerabilities.
