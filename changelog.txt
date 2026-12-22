@@ -1,3 +1,13 @@
+= 4.0.0 - December 22, 2026 =
+
+- Update: Updated build dependencies and improved WordPress.org compliance, security, and compatibility and overall plugin standards.
+- Update: Moved GSAP-dependent widgets and features to Happy Addons Pro.
+- Update: Replaced Magnific Popup and TweenMax dependencies with in-house implementations.
+- Update: Updated bundled libraries and replaced externally loaded CDN assets with local assets.
+- Update: Added external service disclosures and improved setup wizard transparency.
+- Fix: Improved review links, internationalization, PHP compatibility, and cross-platform filename handling.
+- Fix: Resolved security issues across multiple widgets.
+
 = 3.54.1 - 07 December 2026 =
 
 - Fix : Resolved compatibility issues with JetWidgets for Elementor and WooCommerce.

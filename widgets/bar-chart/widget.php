@@ -67,7 +67,7 @@ class Bar_Chart extends Base {
 		$this->add_control(
 			'chart_position',
 			[
-				'label'   => __( '', 'happy-elementor-addons' ),
+				'label'   => '',
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'bar',
 				'options' => [
@@ -1298,7 +1298,7 @@ class Bar_Chart extends Base {
 	}
 
 	public function initial( $settings ) {
-		$data_settings = json_encode(
+		$data_settings = wp_json_encode(
 			[
 				// Saved widgets store 'horizontalBar', which is now a bar chart with indexAxis 'y'.
 				'type'    => 'bar',
@@ -1495,9 +1495,9 @@ class Bar_Chart extends Base {
 			]
 		);
 		?>
-		<div <?php echo $this->get_render_attribute_string( 'container' ); ?>>
+		<div <?php $this->print_render_attribute_string( 'container' ); ?>>
 
-			<canvas <?php echo $this->get_render_attribute_string( 'canvas' ); ?>></canvas>
+			<canvas <?php $this->print_render_attribute_string( 'canvas' ); ?>></canvas>
 
 		</div>
 

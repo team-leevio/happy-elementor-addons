@@ -23,12 +23,10 @@ trait Creative_Button_Markup {
 		$btn_txt = esc_html( $settings['button_text'] );
 		// $magnatic_datajk = $this->$magnatic_data;
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt</a>
-		</div>
-EOF;
-        echo $markup;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '</a>
+		</div>';
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_symbolab_markup($settings){
@@ -42,12 +40,10 @@ EOF;
 		$btn_txt = esc_html( $settings['button_text'] );
 		$icon = $settings['icon']['value'] ? esc_attr( $settings['icon']['value'] ) : 'hm hm-happyaddons';
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt<i aria-hidden="true" class="$icon"></i></a>
-		</div>
-EOF;
-        echo $markup;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '<i aria-hidden="true" class="' . $icon . '"></i></a>
+		</div>';
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_iconica_markup($settings){
@@ -61,12 +57,10 @@ EOF;
 		$btn_txt = esc_html( $settings['button_text'] );
 		$icon = $settings['icon']['value'] ? esc_attr( $settings['icon']['value'] ) : 'hm hm-happyaddons';
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr><span>$btn_txt</span><i aria-hidden="true" class="$icon"></i></a>
-		</div>
-EOF;
-        echo $markup;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '><span>' . $btn_txt . '</span><i aria-hidden="true" class="' . $icon . '"></i></a>
+		</div>';
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_montino_markup($settings){
@@ -90,12 +84,10 @@ EOF;
 			$btn_txt = esc_html($btn_txt);
 		}
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt</a>
-		</div>
-EOF;
-        echo $markup;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '</a>
+		</div>';
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function render_hermosa_markup($settings){
@@ -122,12 +114,10 @@ EOF;
 			$btn_txt = esc_html($btn_txt);
 		}
 
-		$markup = <<<EOF
-		<div $wrap_attr>
-			<a $btn_attr>$btn_txt</a>
-		</div>
-EOF;
-        echo $markup;
+		$markup = '		<div ' . $wrap_attr . '>
+			<a ' . $btn_attr . '>' . $btn_txt . '</a>
+		</div>';
+        echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when the markup is built.
     }
 
     public function split_word( $text ){

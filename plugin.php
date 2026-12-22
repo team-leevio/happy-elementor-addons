@@ -4,12 +4,13 @@
  * Plugin Name: Happy Elementor Addons
  * Plugin URI: https://happyaddons.com/
  * Description: <a href="https://happyaddons.com/">Happy Addons for Elementor</a> Is the Best Elementor Addons Comes With 44+ Free Elementor Widgets Including Table Builder, Testimonial, Event Calendar,Slider,News Ticker, Image Grid, etc & Features Like Elementor Equal Height, Text Stroke, Shape Dividers, Floating Effect, Grid Layout, 500+ Elementor Icons, 450+ Template Packs & More.
- * Version: 3.54.1
+ * Version: 4.0.0
  * Author: Leevio
  * Author URI: https://happyaddons.com/
+ * Requires Plugins: elementor
  * Elementor tested up to: 4.4
  * Elementor Pro tested up to: 4.4
- * License: GPLv2
+ * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: happy-elementor-addons
  * Domain Path: /i18n/
@@ -39,9 +40,9 @@ defined('ABSPATH') || die();
 
 
 if ( defined( 'HAPPY_ADDONS_DEV' ) && true == HAPPY_ADDONS_DEV ) {
- 	define('HAPPY_ADDONS_VERSION', '3.54.1' . time() );
+	define('HAPPY_ADDONS_VERSION', '4.0.0' . time() );
 } else {
- 	define( 'HAPPY_ADDONS_VERSION', '3.54.1' );
+	define( 'HAPPY_ADDONS_VERSION', '4.0.0' );
 }
 define('HAPPY_ADDONS__FILE__', __FILE__);
 define('HAPPY_ADDONS_DIR_PATH', plugin_dir_path(HAPPY_ADDONS__FILE__));
@@ -58,7 +59,7 @@ define('HAPPY_ADDONS_MINIMUM_PHP_VERSION', '8.1');
  *
  * @return void Some voids are not really void, you have to explore to figure out why not!
  */
-function ha_let_the_journey_begin() {
+function ha_let_the_journey_begin() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
     require(HAPPY_ADDONS_DIR_PATH . 'inc/functions.php');
 	include_once( HAPPY_ADDONS_DIR_PATH . 'inc/functions-extensions.php' );
 
@@ -93,7 +94,7 @@ add_action('plugins_loaded', 'ha_let_the_journey_begin');
  *
  * @return void
  */
-function ha_required_php_version_missing_notice() {
+function ha_required_php_version_missing_notice() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
     $notice = sprintf(
         /* translators: 1: Plugin name 2: PHP 3: Required PHP version */
         esc_html__('"%1$s" requires "%2$s" version %3$s or greater.', 'happy-elementor-addons'),
@@ -102,7 +103,7 @@ function ha_required_php_version_missing_notice() {
         HAPPY_ADDONS_MINIMUM_PHP_VERSION
     );
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**
@@ -110,7 +111,7 @@ function ha_required_php_version_missing_notice() {
  *
  * @return void
  */
-function ha_elementor_missing_notice() {
+function ha_elementor_missing_notice() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 
     if (file_exists(WP_PLUGIN_DIR . '/elementor/elementor.php')) {
         $notice_title = __('Activate Elementor', 'happy-elementor-addons');
@@ -128,7 +129,7 @@ function ha_elementor_missing_notice() {
         '<a href="' . esc_url($notice_url) . '">' . $notice_title . '</a>'
     ));
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**
@@ -136,7 +137,7 @@ function ha_elementor_missing_notice() {
  *
  * @return void
  */
-function ha_required_elementor_version_missing_notice() {
+function ha_required_elementor_version_missing_notice() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 
     $notice_title = __('Update Elementor', 'happy-elementor-addons');
     $notice_url = wp_nonce_url(self_admin_url('update.php?action=upgrade-plugin&plugin=elementor/elementor.php'), 'upgrade-plugin_elementor/elementor.php');
@@ -150,7 +151,7 @@ function ha_required_elementor_version_missing_notice() {
         HAPPY_ADDONS_MINIMUM_ELEMENTOR_VERSION
     );
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**
@@ -159,7 +160,7 @@ function ha_required_elementor_version_missing_notice() {
  *
  * @return void
  */
-function ha_pro_chart_compatibility_notice() {
+function ha_pro_chart_compatibility_notice() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
     if (!defined('HAPPY_ADDONS_PRO_VERSION') || version_compare(HAPPY_ADDONS_PRO_VERSION, '4.5.0', '>=')) {
         return;
     }
@@ -175,7 +176,7 @@ function ha_pro_chart_compatibility_notice() {
         '<a href="' . esc_url($notice_url) . '">' . esc_html($notice_title) . '</a>'
     );
 
-    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', $notice);
+    printf('<div class="notice notice-warning is-dismissible"><p style="padding: 13px 0">%1$s</p></div>', wp_kses_post( $notice ) );
 }
 
 /**
@@ -183,7 +184,7 @@ function ha_pro_chart_compatibility_notice() {
  *
  * @return void
  */
-function ha_register_activation_hook() {
+function ha_register_activation_hook() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
     add_option(HAPPY_ADDONS_REDIRECTION_FLAG, true);
 
     // add plugin activation time

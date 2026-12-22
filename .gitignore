@@ -241,3 +241,6 @@ ARCHITECTURE_OVERVIEW.md
 *.md
 !README.md
 !**/README.md
+
+# Local PHPCS config
+/phpcs.xml.dist

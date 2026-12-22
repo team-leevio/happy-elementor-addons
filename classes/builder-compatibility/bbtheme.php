@@ -58,7 +58,7 @@ class Bbtheme {
 		?>
 			<header id="masthead" itemscope="itemscope" itemtype="https://schema.org/WPHeader">
 				<div class="ekit-template-content-markup ekit-template-content-header">
-					<?php echo Theme_Builder::render_builder_data($this->header); ?>
+					<?php echo Theme_Builder::render_builder_data($this->header); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template. ?>
 				</div>
 			</header>
 			<style>
@@ -80,7 +80,7 @@ class Bbtheme {
 			do_action('happyaddons/template/before_footer'); ?>
 
 				<footer itemscope="itemscope" itemtype="https://schema.org/WPFooter">
-				<?php echo Theme_Builder::render_builder_data($this->footer); ; ?>
+				<?php echo Theme_Builder::render_builder_data($this->footer); ; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template. ?>
 				</footer>
 
 			<?php

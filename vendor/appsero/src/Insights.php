@@ -167,6 +167,27 @@ class Insights {
 
         add_filter( 'cron_schedules', array( $this, 'add_weekly_schedule' ) );
         add_action( $this->client->slug . '_tracker_send_event', array( $this, 'send_tracking_data' ) );
+
+        // Keep the weekly event in sync with the stored consent.
+        add_action( 'init', array( $this, 'sync_schedule_with_consent' ) );
+    }
+
+    /**
+     * Make sure the weekly tracking event exists only while consent is granted.
+     *
+     * Cancels a stale event when consent is off (or was never given) and
+     * restores it when consent is on but the event is missing.
+     *
+     * @return void
+     */
+    public function sync_schedule_with_consent() {
+        $hook_name = $this->client->slug . '_tracker_send_event';
+
+        if ( $this->tracking_allowed() ) {
+            $this->schedule_event();
+        } elseif ( wp_next_scheduled( $hook_name ) ) {
+            $this->clear_schedule_event();
+        }
     }
 
     /**
@@ -177,7 +198,8 @@ class Insights {
      * @return void
      */
     public function send_tracking_data( $override = false ) {
-        if ( ! $this->tracking_allowed() && ! $override ) {
+        // Nothing is ever sent without explicit consent; $override is kept for backward compatibility only.
+        if ( ! $this->tracking_allowed() ) {
             return;
         }
 
@@ -311,8 +333,10 @@ class Insights {
             'Number of users in your site',
             'Site language',
             'Number of active and inactive plugins',
+            'Active theme details',
             'Site name and URL',
             'Your name and email address',
+            'The IP address of your server (looked up through icanhazip.com)',
         );
 
         if ( $this->plugin_data ) {
@@ -433,9 +457,8 @@ class Insights {
 
         $policy_url = 'https://appsero.com/privacy-policy/';
 
-        $notice .= ' (<a class="' . $this->client->slug . '-insights-data-we-collect" href="#">' . $this->client->__trans( 'what we collect' ) . '</a>)';
-        $notice .= '<p class="description" style="display:none;">' . implode( ', ', $this->data_we_collect() ) . '. ';
-        $notice .= 'We are using Appsero to collect your data. <a href="' . $policy_url . '" target="_blank">Learn more</a> about how Appsero collects and handle your data.</p>';
+        $notice .= '<p class="description">' . esc_html( $this->client->__trans( 'If you allow it, the following is sent to Appsero and to us:' ) ) . ' ' . esc_html( implode( ', ', $this->data_we_collect() ) ) . '. ';
+        $notice .= 'We are using Appsero to collect your data. <a href="' . esc_url( $policy_url ) . '" target="_blank" rel="noopener">Learn more</a> about how Appsero collects and handle your data.</p>';
 
         echo '<div class="updated"><p>';
         echo wp_kses_post( $notice );
@@ -443,12 +466,6 @@ class Insights {
         echo '&nbsp;<a href="' . esc_url( $optin_url ) . '" class="button-primary button-large">' . esc_html( $this->client->__trans( 'Allow' ) ) . '</a>';
         echo '&nbsp;<a href="' . esc_url( $optout_url ) . '" class="button-secondary button-large">' . esc_html( $this->client->__trans( 'No thanks' ) ) . '</a>';
         echo '</p></div>';
-
-        echo "<script type='text/javascript'>jQuery('." . esc_js( $this->client->slug ) . "-insights-data-we-collect').on('click', function(e) {
-                e.preventDefault();
-                jQuery(this).parents('.updated').find('p.description').slideToggle('fast');
-            });
-            </script>";
     }
 
     /**
@@ -571,9 +588,9 @@ class Insights {
     public function optout() {
         update_option( $this->client->slug . '_allow_tracking', 'no' );
         update_option( $this->client->slug . '_tracking_notice', 'hide' );
+        delete_option( $this->client->slug . '_tracking_last_send' );
 
-        $this->send_tracking_skipped_request();
-
+        // Opting out must not contact the tracking server, only cancel future sends.
         $this->clear_schedule_event();
 
         do_action( $this->client->slug . '_tracker_optout' );
@@ -859,7 +876,9 @@ class Insights {
             wp_send_json_error( 'You are not allowed for this task' );
         }
 
-        $data                = $this->get_tracking_data();
+        // Without consent, only the reason the user typed is sent; no site, theme, plugin or admin data.
+        $data = $this->tracking_allowed() ? $this->get_tracking_data() : array( 'hash' => $this->client->hash );
+
         $data['reason_id']   = sanitize_text_field( wp_unslash( $_POST['reason_id'] ) );
         $data['reason_info'] = isset( $_REQUEST['reason_info'] ) ? trim( sanitize_text_field( wp_unslash( $_REQUEST['reason_info'] ) ) ) : '';
 
@@ -925,7 +944,7 @@ class Insights {
                     <p class="wd-dr-modal-reasons-bottom">
                         <?php
                         echo sprintf(
-                            $this->client->__trans( 'We share your data with <a href="%1$s" target="_blank">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.' ),
+                            $this->client->__trans( 'If you submit, the reason you give is sent to <a href="%1$s" target="_blank">Appsero</a> to make product improvements (together with the diagnostic data described in the plugin readme only if you have opted in to sharing it). <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.' ),
                             esc_url( 'https://appsero.com/' ),
                             esc_url( 'https://appsero.com/privacy-policy' )
                         );
@@ -1078,26 +1097,6 @@ class Insights {
         }
 
         return $site_name;
-    }
-
-    /**
-     * Send request to appsero if user skip to send tracking data
-     */
-    private function send_tracking_skipped_request() {
-        $skipped = get_option( $this->client->slug . '_tracking_skipped' );
-
-        $data = [
-            'hash'               => $this->client->hash,
-            'previously_skipped' => false,
-        ];
-
-        if ( $skipped === 'yes' ) {
-            $data['previously_skipped'] = true;
-        } else {
-            update_option( $this->client->slug . '_tracking_skipped', 'yes' );
-        }
-
-        $this->client->send_request( $data, 'tracking-skipped' );
     }
 
     /**

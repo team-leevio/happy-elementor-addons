@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 namespace Happy_Addons\Elementor\Classes\Builder_Compatibility;
 
 use Happy_Addons\Elementor\Classes\Theme_Builder;

@@ -6,7 +6,7 @@ const Wizard = {
 			hasCache: false,
 			currentPage: "welcome",
 			userType: "normal",
-			hasConsent: true,
+			hasConsent: window.HappyWizard.consent === "yes",
 			steps: [
 				{
 					key: "welcome",
@@ -30,7 +30,7 @@ const Wizard = {
 				},
 				{
 					key: "contribute",
-					name: "Contribute",
+					name: "Data sharing",
 					isComplete: false,
 				},
 				{
@@ -114,6 +114,9 @@ const Wizard = {
 						if(data.data.features_disabled){
 							this.disabledFeatures = data.data.features_disabled;
 						}
+						if(data.data.consent){
+							this.hasConsent = data.data.consent === "yes";
+						}
 						this.loaded = true;
 					}else{
 						this.fetchPreset(this.userType);
@@ -155,7 +158,7 @@ const Wizard = {
 			let data = {
 				'widget' : this.disabledWidgets,
 				'features' : this.disabledFeatures,
-				'consent' : (this.consent)?'yes':'no'
+				'consent' : (this.hasConsent)?'yes':'no'
 			}
 
 			if(mode == "cache"){

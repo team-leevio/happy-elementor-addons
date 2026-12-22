@@ -215,9 +215,9 @@ class Archive_Title extends Base {
         }
 
         printf('<%1$s %2$s>%3$s</%1$s>',
-			ha_escape_tags($settings['archive_title_tag']),
-			$this->get_render_attribute_string('title'),
-			get_the_archive_title()
+			ha_escape_tags($settings['archive_title_tag']), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+			$this->get_render_attribute_string('title'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+			wp_kses_post( get_the_archive_title() )
 		);
 	}
 }

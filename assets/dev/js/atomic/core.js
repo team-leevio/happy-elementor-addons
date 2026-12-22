@@ -3,22 +3,14 @@
  *
  * Atomic elements do not fire frontend/element_ready/*, so every component
  * here is found in the DOM and tracked in a single WeakMap:
- *  - Appearing Image Animation / Text Animation: elements listed in
+ *  - Features registered by add-ons: elements listed in
  *    window.HappyAtomic.features (keyed by the element's data-id).
  *  - In the Elementor editor the canvas renders Atomic elements client side, so
- *    PHP never sees them: Appearing Image Animation reads its settings from the
- *    editor instead (window.HappyAtomic.defaults tells which features are on).
+ *    PHP never sees them: those features read their settings from the editor
+ *    instead (window.HappyAtomic.defaults tells which features are on).
  */
 (function (w, d) {
 	'use strict';
-
-	if (typeof gsap === 'undefined') {
-		return;
-	}
-
-	if (typeof ScrollTrigger !== 'undefined') {
-		gsap.registerPlugin(ScrollTrigger);
-	}
 
 	var MOBILE_QUERY = '(max-width: 767px)';
 	var instances = new WeakMap();
@@ -54,14 +46,6 @@
 		} catch (e) {
 			return {};
 		}
-	}
-
-	function triggerStart(config) {
-		if ('custom' === config.trigger_point) {
-			return config.custom_trigger_start || 'top 80%';
-		}
-
-		return String(config.trigger_point || 'top-center').replace('-', ' ');
 	}
 
 	/* ------------------------------------------------------------------ *

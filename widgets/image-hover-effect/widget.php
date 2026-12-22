@@ -81,7 +81,6 @@ class Image_Hover_Effect extends Base {
 			[
 				'label' => __('Image ALT Tag', 'happy-elementor-addons'),
 				'type' => Controls_Manager::TEXT,
-				'default' => __('Image hover effect image', 'happy-elementor-addons'),
 				'placeholder' => __('Type here image alt tag value', 'happy-elementor-addons'),
 				'dynamic' => ['active' => true,],
 			]
@@ -405,7 +404,7 @@ class Image_Hover_Effect extends Base {
 				'label' => __('Background', 'happy-elementor-addons'),
 				'show_label' => true,
 				'types' => ['classic', 'gradient'],
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'classic' => 'image'
 				],
 				'selector' => '{{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig, {{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig.ha-effect-sadie .ha-ihe-caption::before',
@@ -429,7 +428,7 @@ class Image_Hover_Effect extends Base {
 				'label' => __('Background', 'happy-elementor-addons'),
 				'show_label' => true,
 				'types' => ['classic', 'gradient'],
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'classic' => 'image'
 				],
 				'selector' => '{{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig:hover, {{WRAPPER}} .ha-ihe-wrapper .ha-ihe-fig.ha-effect-sadie:hover .ha-ihe-caption::before',
@@ -453,22 +452,27 @@ class Image_Hover_Effect extends Base {
 			$url_rel[] = 'nofollow';
 		}
 		$url_rel_attr = $url_rel ? ' rel="' . esc_attr( implode( ' ', $url_rel ) ) . '"' : '';
+
+		$image_alt = isset( $settings['hover_image_alt_tag'] ) ? trim( $settings['hover_image_alt_tag'] ) : '';
+		if ( '' === $image_alt && ! empty( $settings['hover_image']['id'] ) ) {
+			$image_alt = trim( (string) get_post_meta( $settings['hover_image']['id'], '_wp_attachment_image_alt', true ) );
+		}
 ?>
 		<div class="ha-ihe-wrapper grid">
 			<figure class="ha-ihe-fig <?php echo esc_attr($settings['hover_effect']); ?>">
-				<img class="ha-ihe-img" src="<?php echo esc_url($settings['hover_image']['url']); ?>" alt="<?php echo esc_attr($settings['hover_image_alt_tag']); ?>" />
+				<img class="ha-ihe-img" src="<?php echo esc_url($settings['hover_image']['url']); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" />
 				<figcaption class="ha-ihe-caption">
 					<?php if ($settings['hover_effect'] == 'ha-effect-lily') : ?>
 						<div>
 						<?php endif; ?>
 						<?php
 						printf( '<%1$s class="ha-ihe-title">%2$s</%1$s>',
-							ha_escape_tags( $settings['title_tag'], 'h2' ),
-							ha_kses_intermediate($settings['hover_title'])
+							ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+							ha_kses_intermediate($settings['hover_title']) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses().
 						);
 						?>
 						<?php if ($settings['hover_effect'] != 'ha-effect-honey') : ?>
-							<p class="ha-ihe-desc"><?php echo ha_kses_intermediate($settings['hover_description']); ?></p>
+							<p class="ha-ihe-desc"><?php echo ha_kses_intermediate($settings['hover_description']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 						<?php endif; ?>
 						<?php if ($settings['hover_effect'] == 'ha-effect-lily') : ?>
 						</div>

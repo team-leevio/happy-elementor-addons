@@ -273,7 +273,7 @@ class Skills extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}} .ha-skill'
@@ -362,7 +362,7 @@ class Skills extends Base {
             ?>
             <div class="ha-skill ha-skill--<?php echo esc_attr( $settings['view'] ); ?> elementor-repeater-item-<?php echo esc_attr( $skill['_id'] ); ?>">
                 <div class="ha-skill-level" data-level="<?php echo esc_attr( $skill['level']['size'] ); ?>">
-                    <div class="ha-skill-info"><span <?php echo $this->get_render_attribute_string( $name_key ); ?>><?php echo esc_html( $skill['name'] ); ?></span><span class="ha-skill-level-text"></span></div>
+                    <div class="ha-skill-info"><span <?php $this->print_render_attribute_string( $name_key ); ?>><?php echo esc_html( $skill['name'] ); ?></span><span class="ha-skill-level-text"></span></div>
                 </div>
             </div>
             <?php

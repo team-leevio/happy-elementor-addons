@@ -113,7 +113,7 @@ class Horizontal_Timeline extends Base {
 			[
 				'name' => 'thumbnail',
 				'default' => 'medium',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'custom'
 				]
 			]
@@ -1187,7 +1187,7 @@ class Horizontal_Timeline extends Base {
 		$this->add_render_attribute( 'wrapper', 'class', 'ha-horizontal-timeline-wrapper' );
 		$this->add_render_attribute( 'wrapper', 'class', 'ha-carousel' );
 		?>
-		<div <?php echo $this->get_render_attribute_string( 'wrapper' ); ?>>
+		<div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
 
 			<?php foreach ( $settings['timeline'] as $timeline ) : ?>
 				<div class="ha-horizontal-timeline-block elementor-repeater-item-<?php echo esc_attr( $timeline['_id'] ); ?>">
@@ -1218,8 +1218,8 @@ class Horizontal_Timeline extends Base {
 										$magnific_popup = 'data-mfp-src="' . esc_url($timeline['image']['url']) . '"';
 									}
 								?>
-								<div class="ha-horizontal-timeline-image" <?php echo $magnific_popup;?>>
-									<?php echo Group_Control_Image_Size::get_attachment_image_html( $timeline, 'thumbnail', 'image' ); ?>
+								<div class="ha-horizontal-timeline-image" <?php echo $magnific_popup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_url(). ?>>
+									<?php echo Group_Control_Image_Size::get_attachment_image_html( $timeline, 'thumbnail', 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
 								</div>
 							<?php endif; ?>
 
@@ -1229,8 +1229,8 @@ class Horizontal_Timeline extends Base {
 									$this->add_link_attributes( 'event_link', $timeline['event_link'] );
 									if ( $timeline['event_title'] ) {
 										printf( '<%2$s class="ha-horizontal-timeline-title"><a %1$s>%3$s</a></%2$s>',
-											$this->get_render_attribute_string( 'event_link' ),
-											ha_escape_tags( $settings['title_tag'], 'h2' ),
+											$this->get_render_attribute_string( 'event_link' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+											ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 											esc_html( $timeline['event_title'] )
 										);
 									}
@@ -1239,7 +1239,7 @@ class Horizontal_Timeline extends Base {
 
 									if ( $timeline['event_title'] ) {
 										printf( '<%1$s class="ha-horizontal-timeline-title">%2$s</%1$s>',
-											ha_escape_tags( $settings['title_tag'], 'h2' ),
+											ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 											esc_html( $timeline['event_title'] )
 										);
 									}

@@ -105,7 +105,7 @@
 					'Paste icon code from <a target="_blank" href="%1$s">lordicon.com</a> <br /><br /> <a target="_blank" href="%2$s">Learn how to get Lordicon CDN</a><br><br>
                 Example: https://cdn.lordicon.com/lupuorrc.json', esc_url( 'https://lordicon.com/' ), esc_url( 'https://happyaddons.com/docs/happy-addons-for-elementor/widgets/lord-icon' )
 				),
-				'default'     => 'https://cdn.lordicon.com/lupuorrc.json',
+				'default'     => HAPPY_ADDONS_ASSETS . 'lottie/lupuorrc.json',
 				'condition'   => [
 					'icon_method' => 'cdn',
 				],
@@ -344,7 +344,7 @@
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'icon_shadow',
-				'exclude'  => [
+				'exclude'  => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-lordicon-wrapper',

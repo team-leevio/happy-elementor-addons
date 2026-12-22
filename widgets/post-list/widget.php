@@ -287,7 +287,7 @@ class Post_List extends Base {
 			[
 				'name'      => 'post_image',
 				'default'   => 'thumbnail',
-				'exclude'   => [
+				'exclude'   => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'custom',
 				],
 				'condition' => [
@@ -425,12 +425,12 @@ class Post_List extends Base {
 				'default'   => 'site_default',
 				'options' => [
                     'site_default' => esc_html__('Site Default', 'happy-elementor-addons'),
-                    'format_1' => esc_html__( date('F j, Y'), 'happy-elementor-addons'),
-                    'format_2' => esc_html__( date('M j, Y'), 'happy-elementor-addons'),
-                    'format_3' => esc_html__( date('Y-m-d'), 'happy-elementor-addons'),
-                    'format_4' => esc_html__( date('m/d/Y'), 'happy-elementor-addons'),
-                    'format_5' => esc_html__( date('d/m/Y'), 'happy-elementor-addons'),
-                    'format_6' => esc_html__( date('d.m.Y'), 'happy-elementor-addons'),
+                    'format_1' => esc_html( gmdate('F j, Y') ),
+                    'format_2' => esc_html( gmdate('M j, Y') ),
+                    'format_3' => esc_html( gmdate('Y-m-d') ),
+                    'format_4' => esc_html( gmdate('m/d/Y') ),
+                    'format_5' => esc_html( gmdate('d/m/Y') ),
+                    'format_6' => esc_html( gmdate('d.m.Y') ),
                 ],
 				'condition' => [
 					'meta'      => 'yes',
@@ -1354,7 +1354,7 @@ class Post_List extends Base {
 									if ( 'top' !== $settings['meta_position'] && $title ) {
 										printf(
 											'<%1$s %2$s>%3$s</%1$s>',
-											ha_escape_tags( $settings['title_tag'], 'h2' ),
+											ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 											'class="ha-post-list-title"',
 											esc_html( $title )
 										);
@@ -1436,7 +1436,7 @@ class Post_List extends Base {
 									if ( 'top' === $settings['meta_position'] && $title ) {
 										printf(
 											'<%1$s %2$s>%3$s</%1$s>',
-											ha_escape_tags( $settings['title_tag'] ),
+											ha_escape_tags( $settings['title_tag'] ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 											'class="ha-post-list-title"',
 											esc_html( $title )
 										);
@@ -1448,12 +1448,12 @@ class Post_List extends Base {
 											if ( has_excerpt( $post->ID ) ) {
 												printf(
 													'<p>%1$s</p>',
-													wp_trim_words( get_the_excerpt( $post->ID ) )
+													esc_html( wp_trim_words( get_the_excerpt( $post->ID ) ) )
 												);
 											} else {
 												printf(
 													'<p>%1$s</p>',
-													wp_trim_words( get_the_content( null, false, $post->ID ), 25, '.' )
+													esc_html( wp_trim_words( get_the_content( null, false, $post->ID ), 25, '.' ) )
 												);
 											}
 											?>
@@ -1469,9 +1469,9 @@ class Post_List extends Base {
 		else :
 			printf(
 				'%1$s %2$s %3$s',
-				__( 'No ', 'happy-elementor-addons' ),
+				esc_html__( 'No ', 'happy-elementor-addons' ),
 				esc_html( $settings['post_type'] ),
-				__( 'Found', 'happy-elementor-addons' )
+				esc_html__( 'Found', 'happy-elementor-addons' )
 			);
 		endif;
 	}

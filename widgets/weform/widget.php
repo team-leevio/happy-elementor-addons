@@ -75,7 +75,7 @@ class WeForm extends Base {
                 [
                     'type' => Controls_Manager::RAW_HTML,
                     'raw' => sprintf(
-                        __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
+                        /* translators: %2$s: dynamic value, %1$s: dynamic value, %1$s: dynamic value */ __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
                         '<a href="'.esc_url( admin_url( 'plugin-install.php?s=weForms&tab=search&type=term' ) ).'" target="_blank" rel="noopener">weForms</a>',
                         ha_get_current_user_display_name()
                     ),
@@ -99,7 +99,7 @@ class WeForm extends Base {
 					'label' => __( 'Select Your Form', 'happy-elementor-addons' ),
 					'type' => Controls_Manager::SELECT,
 					'label_block' => true,
-					'options' => ['' => __( '', 'happy-elementor-addons' ) ] + \ha_get_we_forms(),
+					'options' => ['' => '' ] + \ha_get_we_forms(),
 				]
 			);
 
@@ -286,7 +286,7 @@ class WeForm extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'field_focus_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}} .wpuf-form-add.wpuf-style ul.wpuf-form .wpuf-fields input:focus:not(.weforms_submit_btn), {{WRAPPER}} .wpuf-form-add.wpuf-style ul.wpuf-form .wpuf-fields textarea:focus',
@@ -742,7 +742,7 @@ class WeForm extends Base {
         $settings = $this->get_settings_for_display();
 
         if ( ! empty( $settings['form_id'] ) ) {
-            echo ha_do_shortcode( 'weforms', [
+            echo ha_do_shortcode( 'weforms', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by the form plugin shortcode.
                 'id' => $settings['form_id'],
             ] );
 		}

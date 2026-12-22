@@ -82,7 +82,7 @@ class Assets_Cache {
 
 	public function delete() {
 		if ( $this->cache_exists() ) {
-			unlink( $this->get_file_name() );
+			wp_delete_file( $this->get_file_name() );
 		}
 	}
 
@@ -90,7 +90,7 @@ class Assets_Cache {
 		$files = glob( $this->get_cache_dir() . '*' );
 		foreach ( $files as $file ) {
 			if ( is_file( $file ) ) {
-				unlink( $file );
+				wp_delete_file( $file );
 			}
 		}
 	}
@@ -215,7 +215,7 @@ class Assets_Cache {
 			wp_mkdir_p( $this->get_cache_dir() );
 		}
 
-		file_put_contents( $this->get_file_name(), $css );
+		file_put_contents( $this->get_file_name(), $css ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- writes the generated CSS cache inside the uploads directory.
 	}
 
 	protected function get_css( $files_name, $is_pro = false ) {
@@ -226,7 +226,8 @@ class Assets_Cache {
 			$file_path = ha_safe_apply_filters( 'happyaddons_get_styles_file_path', $file_path, $file_name, $is_pro );
 
 			if ( is_readable( $file_path ) ) {
-				$css .= file_get_contents( $file_path );
+				// Merged CSS lives in uploads, so relative plugin image paths must be absolute.
+				$css .= str_replace( 'url(../../imgs/', 'url(' . HAPPY_ADDONS_ASSETS . 'imgs/', file_get_contents( $file_path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads a local plugin CSS file, not a remote URL.
 			};
 		}
 

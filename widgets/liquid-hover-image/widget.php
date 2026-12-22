@@ -647,7 +647,7 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 
 			$this->add_render_attribute( 'lhi_img_wrap', [
 				'class'         => ['ha-lhi-image-area'],
-				'data-settings' => [json_encode( $data_json )]
+				'data-settings' => [wp_json_encode( $data_json )]
 			] );
 			// liquid-hover-image
 		?>

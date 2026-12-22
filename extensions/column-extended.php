@@ -47,7 +47,7 @@ class Column_Extended {
                     '{{WRAPPER}}.elementor-column' => '-webkit-box-ordinal-group: calc({{VALUE}} + 1 ); -ms-flex-order:{{VALUE}}; order: {{VALUE}};',
                 ],
                 'description' => sprintf(
-                    __( 'Column ordering is a great addition for responsive design. You can learn more about CSS order property from %sMDN%s.', 'happy-elementor-addons' ),
+                    /* translators: %1$s: dynamic value, %2$s: dynamic value */ __( 'Column ordering is a great addition for responsive design. You can learn more about CSS order property from %1$sMDN%2$s.', 'happy-elementor-addons' ),
                     '<a
 href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Ordering_Flex_Items#The_order_property" target="_blank">',
                     '</a>'

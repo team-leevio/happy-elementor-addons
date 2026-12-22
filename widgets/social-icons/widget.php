@@ -919,7 +919,7 @@ class Social_Icons extends Base {
 			}
 		}
 		?>
-		<div class="ha-social-icons-wrapper <?php echo $sticky_class; ?>">
+		<div class="ha-social-icons-wrapper <?php echo esc_attr( $sticky_class ); ?>">
 			<?php
 			foreach ($social_list as $key => $icons) {
 				$icon         = $icons['ha_social_icon']['value'];
@@ -944,19 +944,19 @@ class Social_Icons extends Base {
 					$this->add_render_attribute($link_attr, 'class', 'ha-social-icon--custom-label');
 				}
 				?>
-				<a <?php echo $this->get_render_attribute_string($link_attr); ?>>
+				<a <?php $this->print_render_attribute_string( $link_attr ); ?>>
 					<?php
 					Icons_Manager::render_icon($icons['ha_social_icon']);
 					// Icons_Manager::render_icon( $icons['new_social_icons'], [ 'aria-hidden' => 'true' ] );
 					if (!empty($social_title) && '' != $social_title) {
-						echo "<span class='ha-social-icon-label'>" . $social_title . "</span>";
+						echo "<span class='ha-social-icon-label'>" . esc_html( $social_title ) . "</span>";
 					}
 
 					?>
 				</a>
 				<?php
 				if ('yes' === $enable_separator) {
-					echo "<span class='ha-social-icon-separator'> " . $separators . " </span>";
+					echo "<span class='ha-social-icon-separator'> " . esc_html( $separators ) . " </span>";
 				}
 			}
 			?>

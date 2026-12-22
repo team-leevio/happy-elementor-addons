@@ -195,7 +195,7 @@ class Atomic_Manager {
 					'widget' === $kind ? $manager->register( new $class() ) : $manager->register_element_type( new $class() );
 				}
 			} catch ( \Throwable $e ) {
-				error_log( sprintf( '[Happy Addons] Atomic widget "%s" failed to register: %s', $key, $e->getMessage() ) );
+				error_log( sprintf( '[Happy Addons] Atomic widget "%s" failed to register: %s', $key, $e->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 			}
 		}
 	}
@@ -245,7 +245,7 @@ class Atomic_Manager {
 					$class::instance()->init();
 				}
 			} catch ( \Throwable $e ) {
-				error_log( sprintf( '[Happy Addons] Atomic feature "%s" failed to init: %s', $key, $e->getMessage() ) );
+				error_log( sprintf( '[Happy Addons] Atomic feature "%s" failed to init: %s', $key, $e->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 			}
 		}
 	}
@@ -258,10 +258,17 @@ class Atomic_Manager {
 		$suffix = ha_is_script_debug_enabled() ? '.' : '.min.';
 
 		if ( ! wp_script_is( self::SCRIPT_HANDLE, 'registered' ) ) {
+			// Older Happy Addons Pro releases expect this runtime to load the animation
+			// library they register themselves. Nothing is added when no one registered it.
+			$deps = array_values( array_filter( [ 'gsap', 'scroll-trigger' ], function ( $handle ) {
+				return wp_script_is( $handle, 'registered' );
+			} ) );
+			$deps[] = 'imagesloaded';
+
 			wp_register_script(
 				self::SCRIPT_HANDLE,
 				HAPPY_ADDONS_ASSETS . 'js/happy-addons-atomic' . $suffix . 'js',
-				[ 'gsap', 'scroll-trigger', 'split-text', 'imagesloaded' ],
+				$deps,
 				HAPPY_ADDONS_VERSION,
 				true
 			);
@@ -286,39 +293,6 @@ class Atomic_Manager {
 				[ self::SCRIPT_HANDLE ],
 				HAPPY_ADDONS_VERSION,
 				true
-			);
-		}
-
-		// Happy Mouse Cursor: runtime for the Atomic elements; the cursor is the shared MouseFollower.
-		// The Atomic assets can be registered before the Classic ones, and a script whose dependency is missing is dropped.
-		if ( ! wp_script_is( 'dom-purify', 'registered' ) ) {
-			wp_register_script( 'dom-purify', HAPPY_ADDONS_ASSETS . 'vendor/dom-purify/purify.min.js', [], '3.4.18', false );
-		}
-
-		if ( ! wp_script_is( 'mouse-follower', 'registered' ) ) {
-			wp_register_script( 'mouse-follower', HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js', [ 'gsap', 'dom-purify' ], HAPPY_ADDONS_VERSION, true );
-		}
-
-		if ( ! wp_style_is( 'mouse-follower', 'registered' ) ) {
-			wp_register_style( 'mouse-follower', HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.css', [], HAPPY_ADDONS_VERSION );
-		}
-
-		if ( ! wp_script_is( 'happy-atomic-custom-mouse-cursor', 'registered' ) ) {
-			wp_register_script(
-				'happy-atomic-custom-mouse-cursor',
-				HAPPY_ADDONS_ASSETS . 'js/happy-atomic-custom-mouse-cursor' . $suffix . 'js',
-				[ self::SCRIPT_HANDLE, 'mouse-follower' ],
-				HAPPY_ADDONS_VERSION,
-				true
-			);
-		}
-
-		if ( ! wp_style_is( 'happy-atomic-cmc', 'registered' ) ) {
-			wp_register_style(
-				'happy-atomic-cmc',
-				HAPPY_ADDONS_ASSETS . 'css/widgets/custom-mouse-cursor.min.css',
-				[ 'mouse-follower' ],
-				HAPPY_ADDONS_VERSION
 			);
 		}
 
@@ -434,8 +408,6 @@ class Atomic_Manager {
 		}
 
 		$styles = [
-			'happy-atomic-aia'         => 'appearing-image-animation',
-			'happy-atomic-hta'         => 'heading-text-animation',
 			'happy-atomic-tooltip'     => 'tooltip',
 			'happy-atomic-shape-divider' => 'shape-divider',
 		];
@@ -493,7 +465,7 @@ class Atomic_Manager {
 		$defaults = [];
 
 		foreach ( Atomic_Registry::features() as $key => $item ) {
-			$previewed = in_array( $key, [ 'appearing-image-animation', 'text-animation' ], true ) || ! empty( $item['editor_preview'] );
+			$previewed = ! empty( $item['editor_preview'] );
 
 			if ( ! $previewed || ! self::is_feature_available( $key ) || ! in_array( $key, self::get_active( 'features' ), true ) ) {
 				continue;
@@ -571,14 +543,6 @@ class Atomic_Manager {
 	public static function enqueue_preview_styles() {
 		self::register_assets();
 
-		if ( in_array( 'appearing-image-animation', self::get_active( 'features' ), true ) ) {
-			wp_enqueue_style( 'happy-atomic-aia' );
-		}
-
-		if ( in_array( 'text-animation', self::get_active( 'features' ), true ) ) {
-			wp_enqueue_style( 'happy-atomic-hta' );
-		}
-
 		foreach ( Atomic_Registry::features() as $key => $item ) {
 			if ( ! empty( $item['style'] ) && self::is_feature_available( $key ) && in_array( $key, self::get_active( 'features' ), true ) ) {
 				wp_enqueue_style( $item['style'] );
@@ -589,7 +553,7 @@ class Atomic_Manager {
 	/**
 	 * Store a feature config for an element and make sure the assets load.
 	 *
-	 * @param string $feature appearing-image-animation|text-animation
+	 * @param string $feature Atomic feature key.
 	 * @param string $element_id
 	 * @param array  $config
 	 */
@@ -601,7 +565,7 @@ class Atomic_Manager {
 		wp_enqueue_script( self::SCRIPT_HANDLE );
 
 		$item  = Atomic_Registry::features()[ $feature ] ?? [];
-		$style = $item['style'] ?? ( 'appearing-image-animation' === $feature ? 'happy-atomic-aia' : 'happy-atomic-hta' );
+		$style = $item['style'] ?? '';
 
 		if ( $style ) {
 			wp_enqueue_style( $style );
@@ -648,7 +612,7 @@ class Atomic_Manager {
 		}, $ids );
 
 		echo '<style id="happy-atomic-prehide">@media (prefers-reduced-motion:no-preference){'
-			. implode( ',', $selectors )
+			. implode( ',', $selectors ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ids are stripped to [A-Za-z0-9_-] above.
 			. '{visibility:hidden;animation:ha-atomic-reveal 0s 3s forwards}}@keyframes ha-atomic-reveal{to{visibility:visible}}</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 		wp_add_inline_script(

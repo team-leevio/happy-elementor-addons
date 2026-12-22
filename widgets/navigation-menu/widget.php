@@ -364,7 +364,7 @@ class Navigation_Menu extends Base {
 				'name'     => 'nav_menu_item_background',
 				'label'    => __( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
-				'exclude'  => ['image'],
+				'exclude'  => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-navigation-menu-wrapper ul.menu > li, {{WRAPPER}} .ha-navigation-burger-menu ul.menu li',
 			]
 		);
@@ -399,7 +399,7 @@ class Navigation_Menu extends Base {
 				'name'     => 'nav_menu_item_hover_background',
 				'label'    => __( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
-				'exclude'  => ['image'],
+				'exclude'  => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-navigation-menu-wrapper ul.menu > li:hover, {{WRAPPER}} .ha-navigation-burger-menu ul.menu li:hover',
 			]
 		);
@@ -434,7 +434,7 @@ class Navigation_Menu extends Base {
 				'name'     => 'nav_menu_item_active_background',
 				'label'    => __( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
-				'exclude'  => ['image'],
+				'exclude'  => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-nav-menu ul.menu > li.active',
 			]
 		);
@@ -470,7 +470,7 @@ class Navigation_Menu extends Base {
 				'name'     => 'nav_submenu_wrap_background',
 				'label'    => __( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
-				'exclude'  => ['image'],
+				'exclude'  => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-navigation-menu-wrapper ul.sub-menu',
 			]
 		);
@@ -705,7 +705,7 @@ class Navigation_Menu extends Base {
 		        'name' => 'nav_submenu_item_hover_background',
 		        'label' => __('Background', 'happy-elementor-addons'),
 		        'types' => ['classic', 'gradient'],
-		        'exclude' => ['image'],
+		        'exclude' => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 		        'selector' => '{{WRAPPER}} .ha-navigation-menu-wrapper ul.sub-menu > li:hover',
 		    ]
 		);
@@ -751,7 +751,7 @@ class Navigation_Menu extends Base {
 				'name'     => 'nav_menu_res_item_hover_background',
 				'label'    => __( 'Icon Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
-				'exclude'  => ['image'],
+				'exclude'  => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				// 'selector' => '{{WRAPPER}} .ha-navigation-burger-menu .ha-menu-toggler, {{WRAPPER}} .ha-nav-humberger-wrapper',
 				'selector' => '{{WRAPPER}} .ha-navigation-burger-menu .ha-menu-toggler',
 			]
@@ -916,7 +916,7 @@ class Navigation_Menu extends Base {
 				'name'     => 'nav_menu_res_item_background',
 				'label'    => __( 'Background', 'happy-elementor-addons' ),
 				'types'    => ['classic', 'gradient'],
-				'exclude'  => ['image'],
+				'exclude'  => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} .ha-navigation-burger-menu ul.menu li.menu-item',
 			]
 		);

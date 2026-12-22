@@ -123,7 +123,7 @@ class Floating_Effects extends Atomic_Feature_Base {
 				'min'     => 0,
 				'max'     => 10000,
 				'step'    => 100,
-				'label'   => sprintf( __( '%s Duration (ms)', 'happy-elementor-addons' ), $spec['label'] ),
+				'label'   => sprintf( /* translators: %s: dynamic value */ __( '%s Duration (ms)', 'happy-elementor-addons' ), $spec['label'] ),
 				'show'    => $show,
 			];
 
@@ -133,7 +133,7 @@ class Floating_Effects extends Atomic_Feature_Base {
 				'min'     => 0,
 				'max'     => 5000,
 				'step'    => 100,
-				'label'   => sprintf( __( '%s Delay (ms)', 'happy-elementor-addons' ), $spec['label'] ),
+				'label'   => sprintf( /* translators: %s: dynamic value */ __( '%s Delay (ms)', 'happy-elementor-addons' ), $spec['label'] ),
 				'show'    => $show,
 			];
 		}

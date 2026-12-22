@@ -150,15 +150,15 @@ class Assets_Manager {
 		// Magnific popup
 		wp_register_style(
 			'magnific-popup',
-			HAPPY_ADDONS_ASSETS . 'vendor/magnific-popup/magnific-popup.css',
+			HAPPY_ADDONS_ASSETS . 'vendor/ha-lightbox/ha-lightbox.css',
 			null,
 			HAPPY_ADDONS_VERSION
 		);
 
 		wp_register_script(
 			'jquery-magnific-popup',
-			HAPPY_ADDONS_ASSETS . 'vendor/magnific-popup/jquery.magnific-popup.min.js',
-			null,
+			HAPPY_ADDONS_ASSETS . 'vendor/ha-lightbox/ha-lightbox.js',
+			['jquery'],
 			HAPPY_ADDONS_VERSION,
 			true
 		);
@@ -177,7 +177,7 @@ class Assets_Manager {
 			'chart-js',
 			HAPPY_ADDONS_ASSETS . 'vendor/chart/chart.umd.min.js',
 			['jquery'],
-			HAPPY_ADDONS_VERSION,
+			'4.6.3',
 			true
 		);
 
@@ -212,7 +212,7 @@ class Assets_Manager {
 		wp_register_script(
 			'ha-fullcalendar-locales',
 			HAPPY_ADDONS_ASSETS . 'vendor/fullcalendar/locales-all.min.js',
-			['jquery'],
+			['ha-fullcalendar'],
 			HAPPY_ADDONS_VERSION,
 			true
 		);
@@ -243,12 +243,21 @@ class Assets_Manager {
 		);
 
 
+		// Calendly embed script (remote service script; documented under "External services" in readme.txt)
+		wp_register_script(
+			'ha-calendly-widget',
+			'https://assets.calendly.com/assets/external/widget.js',
+			[],
+			null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- remote script, no local version to append.
+			true
+		);
+
 		// Happy addons PDF JS
 		wp_register_script(
 			'pdf-js',
-			'//cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.7/pdfobject.min.js',
+			HAPPY_ADDONS_ASSETS . 'vendor/pdfobject/pdfobject.min.js',
 			[],
-			HAPPY_ADDONS_VERSION,
+			'2.3.1',
 			false
 		);
 
@@ -266,34 +275,7 @@ class Assets_Manager {
 			'dom-purify',
 			HAPPY_ADDONS_ASSETS . 'vendor/dom-purify/purify.min.js',
 			[],
-			'3.4.18',
-			false
-		);
-
-		// tweenmax js
-		wp_register_script(
-			'tweenmax',
-			HAPPY_ADDONS_ASSETS . 'vendor/tween-max.min.js',
-			[],
-			'3.12.5',
-			false
-		);
-
-		// gsap js
-		wp_register_script(
-			'gsap',
-			HAPPY_ADDONS_ASSETS . 'vendor/gsap/gsap.min.js',
-			[],
-			'3.12.5',
-			false
-		);
-
-		// motionpath js
-		wp_register_script(
-			'motionpath',
-			HAPPY_ADDONS_ASSETS . 'vendor/motionpath.js',
-			[],
-			'3.12.5',
+			'3.5.1',
 			false
 		);
 
@@ -333,78 +315,6 @@ class Assets_Manager {
 			true
 		);
 
-		// mouse follower js
-		wp_register_script(
-			'mouse-follower',
-			HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.js',
-			['gsap', 'dom-purify'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-
-		// Scroll Trigger
-		wp_register_script(
-			'scroll-trigger',
-			HAPPY_ADDONS_ASSETS . 'vendor/scroll-trigger/scroll-trigger.min.js',
-			['gsap'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-		
-		// Morph SVG Plugin
-		wp_register_script(
-			'morph-svg-plugin',
-			HAPPY_ADDONS_ASSETS . 'vendor/morph-svg-plugin/morph-svg-plugin.min.js',
-			['gsap'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-		
-		// Draw SVGP SVG Plugin
-		wp_register_script(
-			'draw-svg-plugin',
-			HAPPY_ADDONS_ASSETS . 'vendor/draw-svg/draw-svg-plugin.min.js',
-			['gsap'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-		
-		// Motion Path Plugin
-		wp_register_script(
-			'motion-path-plugin',
-			HAPPY_ADDONS_ASSETS . 'vendor/motion-path-plugin/MotionPathPlugin.min.js',
-			['gsap'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-
-		// Scroll Magic
-		wp_register_script(
-			'scroll-magic',
-			HAPPY_ADDONS_ASSETS . 'vendor/scroll-magic/scroll-magic.js',
-			['gsap'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-
-		// Split Type
-		wp_register_script(
-			'split-type',
-			HAPPY_ADDONS_ASSETS . 'vendor/split-type/split-type.min.js',
-			['gsap', 'scroll-trigger'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-
-		// Split Text
-		wp_register_script(
-			'split-text',
-			HAPPY_ADDONS_ASSETS . 'vendor/split-text/split-text.min.js',
-			['gsap'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-
 		// imagesloaded.pkgd.min.js
 		wp_register_script(
 			'imagesloaded',
@@ -414,28 +324,11 @@ class Assets_Manager {
 			true
 		);
 		
-		// gsap observer js
-		wp_register_script(
-			'observer',
-			HAPPY_ADDONS_ASSETS . 'vendor/gsap-observer/observer.min.js',
-			['gsap'],
-			HAPPY_ADDONS_VERSION,
-			true
-		);
-
 		// Main assets
 		wp_register_style(
 			'happy-elementor-addons',
 			HAPPY_ADDONS_ASSETS . 'css/main' . $suffix . 'css',
 			['elementor-frontend'],
-			HAPPY_ADDONS_VERSION
-		);
-
-		// mouse follower css
-		wp_register_style(
-			'mouse-follower',
-			HAPPY_ADDONS_ASSETS . 'vendor/mouse-follower/mouse-follower.min.css',
-			[],
 			HAPPY_ADDONS_VERSION
 		);
 
@@ -601,8 +494,8 @@ class Assets_Manager {
 			'editor_nonce'            => wp_create_nonce('ha_editor_nonce'),
 			'dark_stylesheet_url'     => self::get_dark_stylesheet_url(),
 			'i18n' => [
-				'promotionDialogHeader'     => esc_html__('%s Widget', 'happy-elementor-addons'),
-				'promotionDialogMessage'    => esc_html__('Use %s widget with other exclusive pro widgets and 100% unique features to extend your toolbox and build sites faster and better.', 'happy-elementor-addons'),
+				'promotionDialogHeader'     => /* translators: %s: dynamic value */ esc_html__('%s Widget', 'happy-elementor-addons'),
+				'promotionDialogMessage'    => /* translators: %s: dynamic value */ esc_html__('Use %s widget with other exclusive pro widgets and 100% unique features to extend your toolbox and build sites faster and better.', 'happy-elementor-addons'),
 				'promotionDialogBtnTxt'    => esc_html__('Upgrade Now', 'happy-elementor-addons'),
 				'templatesEmptyTitle'       => esc_html__('No Templates Found', 'happy-elementor-addons'),
 				'templatesEmptyMessage'     => esc_html__('Try different category or sync for new templates.', 'happy-elementor-addons'),

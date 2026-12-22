@@ -158,7 +158,7 @@ namespace Happy_Addons\Elementor\Widget;
                     'Paste icon code from <a target="_blank" href="%1$s">lordicon.com</a> <br /><br /> <a target="_blank" href="%2$s">Learn how to get Lordicon CDN</a><br><br>
                 Example: https://cdn.lordicon.com/lupuorrc.json', esc_url('https://lordicon.com/'), esc_url('https://happyaddons.com/docs/happy-addons-for-elementor/widgets/lord-icon')
                 ),
-                'default'     => 'https://cdn.lordicon.com/lupuorrc.json',
+                'default'     => HAPPY_ADDONS_ASSETS . 'lottie/lupuorrc.json',
                 'condition'   => [
 					'icon_method' => 'cdn',
 					'icon_type' => 'lordicon',
@@ -598,7 +598,7 @@ namespace Happy_Addons\Elementor\Widget;
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'icon_shadow',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-icon-box-icon'
@@ -942,7 +942,7 @@ namespace Happy_Addons\Elementor\Widget;
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'badge_box_shadow',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-badge',
@@ -954,7 +954,7 @@ namespace Happy_Addons\Elementor\Widget;
 			[
 				'name' => 'badge_typography',
 				'label' => __( 'Typography', 'happy-elementor-addons' ),
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'font_family',
 					'line_height'
 				],
@@ -992,7 +992,7 @@ namespace Happy_Addons\Elementor\Widget;
 		 *
 		 * @param Widget_Base $this The current widget.
 		 */
-		do_action( 'elementor/widget/before_render_content', $this );
+		do_action( 'elementor/widget/before_render_content', $this ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 		ob_start();
 
@@ -1024,7 +1024,7 @@ namespace Happy_Addons\Elementor\Widget;
 			$this->add_link_attributes( 'icon_box', $link );
 		}
 		?>
-		<<?php echo $tag; ?> <?php echo $this->get_render_attribute_string( 'icon_box' ); ?>>
+		<<?php echo tag_escape( $tag ); ?> <?php $this->print_render_attribute_string( 'icon_box' ); ?>>
 			<?php
 
 			/**
@@ -1037,11 +1037,11 @@ namespace Happy_Addons\Elementor\Widget;
 			 * @param string      $widget_content The content of the widget.
 			 * @param Widget_Base $this           The widget.
 			 */
-			$widget_content = apply_filters( 'elementor/widget/render_content', $widget_content, $this );
+			$widget_content = apply_filters( 'elementor/widget/render_content', $widget_content, $this ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
-			echo $widget_content; // XSS ok.
+			echo $widget_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the widget's own rendered markup.
 			?>
-		</<?php echo $tag; ?>>
+		</<?php echo tag_escape( $tag ); ?>>
 		<?php
 	}
 
@@ -1140,9 +1140,9 @@ namespace Happy_Addons\Elementor\Widget;
 
 		if ( $settings['title' ] ) :
 			printf( '<%1$s %2$s>%3$s</%1$s>',
-				ha_escape_tags( $settings['title_tag'], 'h2' ),
-				$this->get_render_attribute_string( 'title' ),
-				ha_kses_basic( $settings['title' ] )
+				ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+				$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+				ha_kses_basic( $settings['title' ] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 				);
 		endif;
 	}

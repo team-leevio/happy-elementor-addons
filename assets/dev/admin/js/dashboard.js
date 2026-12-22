@@ -173,6 +173,41 @@
 						$all.show();
 						break;
 				}
+
+				// Every GSAP item is Pro: drop the GSAP titles that have nothing
+				// left to list, and say why on the GSAP menu.
+				var $root = $scope.length ? $scope : $widgetsList;
+
+				$root.find('.ha-gsap-heading').each(function () {
+					var $heading = $(this),
+						$freeInGroup = $heading.nextUntil('h2').filter('.ha-dashboard-widgets__item').not('.item--is-pro');
+
+					$heading.toggle('free' !== filter || $freeInGroup.length > 0);
+				});
+
+				$root.find('.ha-gsap-free-empty').toggle('free' === filter && 0 === $free.length);
+
+				// Explain the other titles that the filter leaves with nothing under them.
+				var $matches = 'free' === filter ? $free : ( 'pro' === filter ? $pro : $all ),
+					$pageEmpty = $root.find('.ha-filter-empty').hide().filter('[data-filter="' + filter + '"]'),
+					nothingLeft = 0 === $matches.length && $pageEmpty.length > 0;
+
+				$pageEmpty.toggle(nothingLeft);
+				$root.find('.ha-section-empty').remove();
+
+				$root.find('.ha-dashboard-widgets > h2').not('.ha-gsap-heading').each(function () {
+					var $heading = $(this),
+						$group = $heading.nextUntil('h2').filter('.ha-dashboard-widgets__item'),
+						isEmpty = $group.length > 0 && 0 === $group.filter($matches).length;
+
+					$heading.toggle(!nothingLeft);
+
+					if (isEmpty && !nothingLeft) {
+						$('<p class="ha-section-empty" style="width:100%;margin:0 10px 20px;"></p>')
+							.text('free' === filter ? HappyDashboard.noFreeInSection : HappyDashboard.noProInSection)
+							.insertAfter($heading);
+					}
+				});
 			}
 
 
@@ -277,6 +312,10 @@
 				$item.toggle( '' === searchValue || title.indexOf(searchValue) > -1 );
 			});
 
+			// The search lists matches of every filter.
+			$scope.find('.ha-gsap-free-empty, .ha-filter-empty').hide();
+			$scope.find('.ha-section-empty').remove();
+
 			// Hide group titles while searching, as on the Widgets tab
 			$headings.toggle( '' === searchValue );
 		}, 500));
@@ -294,11 +333,6 @@
 			preloader: false,
 
 			fixedContentPos: false
-		});
-
-		$('.btn-how-to-contribute').on('click', function (event) {
-			event.preventDefault();
-			$(this).next().show();
 		});
 
 

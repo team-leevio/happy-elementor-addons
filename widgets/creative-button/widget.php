@@ -532,6 +532,7 @@ class Creative_Button extends Base {
 			Group_Control_Border::get_type(),
 			[
 				'name'       => 'button_border',
+				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'exclude'    => ['color'], //remove border color
 				'selector'   => '{{WRAPPER}} .ha-creative-btn, {{WRAPPER}} .ha-creative-btn.ha-eft--bloom div',
 				'conditions' => [

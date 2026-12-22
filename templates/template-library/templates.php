@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 <script type="text/template" id="tmpl-haTemplateLibrary__header-back">
 	<i class="eicon-" aria-hidden="true"></i>
-	<span><?php echo __( 'Back to Library', 'happy-elementor-addons' ); ?></span>
+	<span><?php echo esc_html__( 'Back to Library', 'happy-elementor-addons' ); ?></span>
 </script>
 
 <script type="text/template" id="tmpl-haTemplateLibrary__header-menu">
@@ -137,12 +137,12 @@ defined( 'ABSPATH' ) || exit;
 
 <script type="text/template" id="tmpl-haTemplateLibrary__empty">
 	<div class="elementor-template-library-blank-icon">
-		<img src="<?php echo ELEMENTOR_ASSETS_URL . 'images/no-search-results.svg'; ?>" class="elementor-template-library-no-results" />
+		<img src="<?php echo esc_url( ELEMENTOR_ASSETS_URL . 'images/no-search-results.svg' ); ?>" class="elementor-template-library-no-results" />
 	</div>
 	<div class="elementor-template-library-blank-title"></div>
 	<div class="elementor-template-library-blank-message"></div>
 	<div class="elementor-template-library-blank-footer">
 		<?php esc_html_e( 'Want to learn more about the Happy Library?', 'happy-elementor-addons' ); ?>
-		<a class="elementor-template-library-blank-footer-link" href="https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/happy-templates/" target="_blank"><?php echo __( 'Click here', 'happy-elementor-addons' ); ?></a>
+		<a class="elementor-template-library-blank-footer-link" href="https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/happy-templates/" target="_blank"><?php echo esc_html__( 'Click here', 'happy-elementor-addons' ); ?></a>
 	</div>
 </script>

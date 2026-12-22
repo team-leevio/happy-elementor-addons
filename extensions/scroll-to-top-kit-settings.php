@@ -437,6 +437,7 @@ class Scroll_To_Top_Kit_Setings extends Tab_Base {
 			Group_Control_Border::get_type(),
 			[
 				'name'      => 'ha_scroll_to_top_button_border',
+				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'exclude'   => ['color'], //remove border color
 				'selector'  => '{{WRAPPER}} .ha-scroll-to-top-wrap .ha-scroll-to-top-button',
 				'condition' => [
@@ -487,7 +488,7 @@ class Scroll_To_Top_Kit_Setings extends Tab_Base {
 			[
 				'name'      => 'ha_scroll_to_top_button_bg_color',
 				'types'     => [ 'classic', 'gradient' ],
-				'exclude'   => [ 'image' ],
+				'exclude'   => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector'  => '.ha-scroll-to-top-wrap .ha-scroll-to-top-button',
 				'condition' => [
 					'ha_scroll_to_top_global' => 'yes',
@@ -544,7 +545,7 @@ class Scroll_To_Top_Kit_Setings extends Tab_Base {
 			[
 				'name'      => 'ha_scroll_to_top_button_bg_hvr_color',
 				'types'     => [ 'classic', 'gradient' ],
-				'exclude'   => [ 'image' ],
+				'exclude'   => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector'  => '.ha-scroll-to-top-wrap .ha-scroll-to-top-button:hover',
 				'condition' => [
 					'ha_scroll_to_top_global' => 'yes',
@@ -590,7 +591,7 @@ class Scroll_To_Top_Kit_Setings extends Tab_Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'      => 'ha_scroll_to_top_button_box_shadow',
-				'exclude'   => [
+				'exclude'   => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector'  => '.ha-scroll-to-top-wrap .ha-scroll-to-top-button',

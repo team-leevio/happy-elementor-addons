@@ -1,30 +1,8 @@
 	/* ------------------------------------------------------------------ *
 	 * Boot + lifecycle
 	 * ------------------------------------------------------------------ */
-	// Features that also run in the editor preview: Atomic element type, setting
-	// prefix, runtime class and the node that gets animated.
-	var EDITOR_FEATURES = [
-		{
-			key: 'appearing-image-animation',
-			type: 'e-image',
-			prefix: 'ha_aia_',
-			Runtime: AppearingImage,
-			target: function (node) {
-				return node.querySelector('img');
-			}
-		},
-		{
-			key: 'text-animation',
-			type: 'e-heading',
-			prefix: 'ha_hta_',
-			Runtime: TextAnimation,
-			target: function (node) {
-				return node.matches('[data-interaction-id]') ? node : node.querySelector('[data-interaction-id]');
-			}
-		}
-	];
-
 	// Features added by other plugins (Happy Addons Pro) through HappyAtomic.registerFeature().
+	// `type` (Atomic element type), `prefix` (setting prefix) and `target` enable the editor preview.
 	var external = [];
 	var booted = false;
 
@@ -46,9 +24,9 @@
 			return;
 		}
 
-		var features = EDITOR_FEATURES.concat(external.filter(function (feature) {
+		var features = external.filter(function (feature) {
 			return feature.type;
-		})).filter(function (feature) {
+		}).filter(function (feature) {
 			return defaults[feature.key];
 		});
 
@@ -133,11 +111,11 @@
 
 		var features = (w.HappyAtomic && w.HappyAtomic.features) || {};
 
-		[['appearing-image-animation', AppearingImage], ['text-animation', TextAnimation]].concat(external.map(function (feature) {
+		external.map(function (feature) {
 			// In the editor the settings scan owns these: a runtime built here from
 			// the saved config is destroyed and rebuilt by that scan, over and over.
 			return isEditor() && feature.type ? null : [feature.key, feature.Runtime];
-		})).filter(Boolean).forEach(function (item) {
+		}).filter(Boolean).forEach(function (item) {
 			var configs = features[item[0]] || {};
 
 			Object.keys(configs).forEach(function (id) {

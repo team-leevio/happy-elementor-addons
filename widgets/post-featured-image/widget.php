@@ -386,9 +386,9 @@ class Post_Featured_Image extends Base {
 				} else if (! empty( $settings['custom_link']['url'] )){
 					$this->add_link_attributes('single_link', $settings['custom_link']);
 				}
-				echo '<a '.$this->get_render_attribute_string( 'single_link' ).'>';
+				echo '<a '.$this->get_render_attribute_string( 'single_link' ).'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
 			}
-			echo '<img src="' . Utils::get_placeholder_image_src() . '" alt="place holder image">';
+			echo '<img src="' . esc_url( Utils::get_placeholder_image_src() ) . '" alt="place holder image">';
 			if (!empty($settings['enable_link'])) {
 				echo '</a>';
 			}
@@ -406,7 +406,7 @@ class Post_Featured_Image extends Base {
 					} else if (! empty( $settings['custom_link']['url'] )){
 						$this->add_link_attributes('single_link', $settings['custom_link']);
 					}
-					echo '<a '.$this->get_render_attribute_string( 'single_link' ).'>';
+					echo '<a '.$this->get_render_attribute_string( 'single_link' ).'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
 				}
 
 				if ($settings['post_feature_image_size'] == 'custom') {

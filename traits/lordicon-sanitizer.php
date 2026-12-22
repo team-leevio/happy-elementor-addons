@@ -42,17 +42,18 @@
 				return $url;
 			}
 
+			$check = set_url_scheme( $url, 'https' );
+			$bases = [ set_url_scheme( HAPPY_ADDONS_ASSETS, 'https' ) ];
+
 			if ( $allow_uploads ) {
-				$check   = set_url_scheme( $url, 'https' );
 				$uploads = wp_get_upload_dir();
-				$bases   = [
-					set_url_scheme( $uploads['baseurl'], 'https' ),
-					set_url_scheme( HAPPY_ADDONS_ASSETS, 'https' ),
-				];
-				foreach ( $bases as $base ) {
-					if ( 0 === strpos( $check, trailingslashit( $base ) ) && false === strpos( $check, '..' ) ) {
-						return $url;
-					}
+				$bases[] = set_url_scheme( $uploads['baseurl'], 'https' );
+			}
+
+			// Files bundled with this plugin (e.g. the default icon) are always trusted.
+			foreach ( $bases as $base ) {
+				if ( 0 === strpos( $check, trailingslashit( $base ) ) && false === strpos( $check, '..' ) ) {
+					return $url;
 				}
 			}
 

@@ -276,7 +276,7 @@ class Post_Info extends Base {
 			[
 				'label' => __( 'Comments', 'happy-elementor-addons' ),
 				'type' => Controls_Manager::TEXT,
-				'placeholder' => __( '%s Comments', 'happy-elementor-addons' ),
+				'placeholder' => /* translators: %s: dynamic value */ __( '%s Comments', 'happy-elementor-addons' ),
 				'condition' => [
 					'comments_custom_strings' => 'yes',
 					'type' => 'comments',
@@ -797,7 +797,7 @@ class Post_Info extends Base {
 					$default_strings = [
 						'string_no_comments' => __( 'No Comments', 'happy-elementor-addons' ),
 						'string_one_comment' => __( 'One Comment', 'happy-elementor-addons' ),
-						'string_comments' => __( '%s Comments', 'happy-elementor-addons' ),
+						'string_comments' => /* translators: %s: dynamic value */ __( '%s Comments', 'happy-elementor-addons' ),
 					];
 
 					if ( 'yes' === $repeater_item['comments_custom_strings'] ) {
@@ -819,7 +819,15 @@ class Post_Info extends Base {
 					if ( 0 === $num_comments ) {
 						$item_data['text'] = $default_strings['string_no_comments'];
 					} else {
-						$item_data['text'] = sprintf( _n( $default_strings['string_one_comment'], $default_strings['string_comments'], $num_comments, 'happy-elementor-addons' ), $num_comments );
+						$custom_strings = 'yes' === $repeater_item['comments_custom_strings'];
+						if ( $custom_strings ) {
+							// User-defined text from the widget controls (not translatable by the plugin).
+							$comment_format = 1 === $num_comments ? $default_strings['string_one_comment'] : $default_strings['string_comments'];
+							$item_data['text'] = sprintf( $comment_format, $num_comments );
+						} else {
+							/* translators: %s: number of comments */
+							$item_data['text'] = sprintf( _n( '%s Comment', '%s Comments', $num_comments, 'happy-elementor-addons' ), number_format_i18n( $num_comments ) );
+						}
 					}
 
 					if ( 'yes' === $repeater_item['link'] ) {
@@ -917,9 +925,9 @@ class Post_Info extends Base {
 		}
 
 		?>
-		<li <?php echo $this->get_render_attribute_string( $item_key ); ?>>
+		<li <?php $this->print_render_attribute_string( $item_key ); ?>>
 			<?php if ( $has_link ) : ?>
-			<a <?php echo $this->get_render_attribute_string( $link_key ); ?>>
+			<a <?php $this->print_render_attribute_string( $link_key ); ?>>
 				<?php endif; ?>
 				<?php $this->render_item_icon_or_image( $item_data, $repeater_item, $repeater_index ); ?>
 				<?php $this->render_item_text( $item_data, $repeater_index ); ?>
@@ -964,7 +972,7 @@ class Post_Info extends Base {
 				$this->add_render_attribute( $image_data, 'src', $item_data['image'] );
 				$this->add_render_attribute( $image_data, 'alt', $item_data['text'] );
 				?>
-					<img class="ha-avatar" <?php echo $this->get_render_attribute_string( $image_data ); ?>>
+					<img class="ha-avatar" <?php $this->print_render_attribute_string( $image_data ); ?>>
 				<?php elseif ( $show_icon ) : ?>
 					<?php if ( $is_new || $migrated ) :
 						Icons_Manager::render_icon( $item_data['selected_icon'], [ 'aria-hidden' => 'true' ] );
@@ -986,7 +994,7 @@ class Post_Info extends Base {
 		}
 
 		?>
-		<span <?php echo $this->get_render_attribute_string( $repeater_setting_key ); ?>>
+		<span <?php $this->print_render_attribute_string( $repeater_setting_key ); ?>>
 			<?php if ( ! empty( $item_data['text_prefix'] ) ) : ?>
 				<span class="ha-post-info__item-prefix"><?php echo esc_html( $item_data['text_prefix'] ); ?></span>
 			<?php endif; ?>
@@ -1005,7 +1013,7 @@ class Post_Info extends Base {
 					endif;
 				endforeach;
 
-				echo implode( ', ', $terms_list );
+				echo implode( ', ', $terms_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each entry is escaped when built.
 				?>
 				</span>
 			<?php else : ?>
@@ -1044,8 +1052,8 @@ class Post_Info extends Base {
 
 		$this->add_render_attribute( 'icon_list', 'class', [ 'ha-icon-list-items', 'ha-post-info' ] );
 		?>
-		<ul <?php echo $this->get_render_attribute_string( 'icon_list' ); ?>>
-			<?php echo $items_html; ?>
+		<ul <?php $this->print_render_attribute_string( 'icon_list' ); ?>>
+			<?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- buffered output of render_item(), escaped there. ?>
 		</ul>
 		<?php
 	}

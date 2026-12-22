@@ -109,7 +109,7 @@ class Conditions_Cache {
             'posts_per_page' => -1,
             'post_type' => $post_types,
             'fields' => 'ids',
-            'meta_key' => '_ha_display_cond',
+            'meta_key' => '_ha_display_cond', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- finds posts that carry display conditions, to rebuild the cache.
         ]);
 
         foreach ($query->posts as $post_id) {

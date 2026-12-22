@@ -852,14 +852,14 @@ class Whatsapp_Button extends Base
 		$this->start_controls_tab(
 			'_tab_close_button_normal',
 			[
-				'label' => __('Normal', 'happy-addons-pro'),
+				'label' => __('Normal', 'happy-elementor-addons'),
 			]
 		);
 
 		$this->add_control(
 			'close_button_color',
 			[
-				'label'     => __('Color', 'happy-addons-pro'),
+				'label'     => __('Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close' => 'color: {{VALUE}}',
@@ -870,7 +870,7 @@ class Whatsapp_Button extends Base
 		$this->add_control(
 			'close_button_bg_color',
 			[
-				'label'     => __('Background Color', 'happy-addons-pro'),
+				'label'     => __('Background Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close' => 'background: {{VALUE}}',
@@ -882,14 +882,14 @@ class Whatsapp_Button extends Base
 		$this->start_controls_tab(
 			'_tab_close_button_hover',
 			[
-				'label' => __('Hover', 'happy-addons-pro'),
+				'label' => __('Hover', 'happy-elementor-addons'),
 			]
 		);
 
 		$this->add_control(
 			'close_button_hover_color',
 			[
-				'label'     => __('Color', 'happy-addons-pro'),
+				'label'     => __('Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close:hover' => 'color: {{VALUE}}',
@@ -900,7 +900,7 @@ class Whatsapp_Button extends Base
 		$this->add_control(
 			'nav_active_bg_color',
 			[
-				'label'     => __('Background Color', 'happy-addons-pro'),
+				'label'     => __('Background Color', 'happy-elementor-addons'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} button.ha-whatsapp-popup__close:hover' => 'background: {{VALUE}}',
@@ -1318,7 +1318,7 @@ class Whatsapp_Button extends Base
 		$settings = $this->get_settings_for_display();
 
 		$phone   = ! empty($settings['phone_number']) ? preg_replace('/[^0-9]/', '', $settings['phone_number']) : '';
-		$message = ! empty($settings['pre_filled_message']) ? urlencode($settings['pre_filled_message']) : '';
+		$message = ! empty($settings['pre_filled_message']) ? rawurlencode($settings['pre_filled_message']) : '';
 		$target  = ! empty($settings['open_in']) ? $settings['open_in'] : '_blank';
 
 		if (empty($phone)) {
@@ -1352,7 +1352,7 @@ class Whatsapp_Button extends Base
 		$chat_theme = ! empty($settings['chat_theme']) ? $settings['chat_theme'] : 'general';
 		$this->add_render_attribute('wrapper', 'class', 'ha-whatsapp--chat-theme-' . $chat_theme);
 ?>
-		<div <?php echo $this->get_render_attribute_string('wrapper'); ?>>
+		<div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
 			<?php if ('floating_chat' === $button_type) : ?>
 				<div class="ha-whatsapp-popup">
 					<div class="ha-whatsapp-popup__header">

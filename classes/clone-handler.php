@@ -45,7 +45,7 @@ class Clone_Handler {
             $actions[self::ACTION] = sprintf(
                 '<a href="%1$s" title="%2$s"><span class="screen-reader-text">%2$s</span>%3$s</a>',
                 esc_url( self::get_url( $post->ID, 'list' ) ),
-                sprintf( esc_attr__( 'Clone - %s', 'happy-elementor-addons' ), esc_attr( $post->post_title ) ),
+                sprintf( /* translators: %s: dynamic value */ esc_attr__( 'Clone - %s', 'happy-elementor-addons' ), esc_attr( $post->post_title ) ),
                 esc_html__( 'Happy Clone', 'happy-elementor-addons' )
             );
         }
@@ -63,12 +63,12 @@ class Clone_Handler {
             return;
         }
 
-        $_uri = $_SERVER['REQUEST_URI'];
+        $_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
         // Resolve finder clone request issue
         if ( stripos( $_uri, '&amp;' ) !== false ) {
             $_uri       = html_entity_decode( $_uri );
-            $_uri       = parse_url( $_uri, PHP_URL_QUERY );
+            $_uri       = wp_parse_url( $_uri, PHP_URL_QUERY );
             $valid_args = ['_wpnonce', 'post_id', 'ref'];
             parse_str( $_uri, $args );
 
@@ -81,31 +81,33 @@ class Clone_Handler {
             }
         }
 
-        $nonce   = isset( $_GET['_wpnonce'] ) ? $_GET['_wpnonce'] : '';
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- the nonce is read here and verified right below.
+        $nonce   = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
         $post_id = isset( $_GET['post_id'] ) ? absint( $_GET['post_id'] ) : 0;
-        $ref     = isset( $_GET['ref'] ) ? sanitize_text_field( $_GET['ref'] ) : '';
+        $ref     = isset( $_GET['ref'] ) ? sanitize_text_field( wp_unslash( $_GET['ref'] ) ) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
         if ( ! wp_verify_nonce( $nonce, self::ACTION ) ) {
-            wp_die( __( 'Sorry, your nonce did not verify.', 'happy-elementor-addons' ), 403 );
+            wp_die( esc_html__( 'Sorry, your nonce did not verify.', 'happy-elementor-addons' ), 403 );
         }
 
         if ( !$post_id || !get_post( $post_id ) ) {
-            wp_die( __( 'Invalid post.' ) );
+            wp_die( esc_html__( 'Invalid post.', 'happy-elementor-addons' ) );
         }
 
         if ( !current_user_can( 'edit_post', $post_id ) ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( esc_html__( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         $post_status = get_post_status( $post_id );
         $same_author = self::is_the_same_author( $post_id );
 
         if ( ( 'private' == $post_status || 'draft' == $post_status ) && !$same_author ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( esc_html__( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         if ( post_password_required( $post_id ) && !$same_author ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( esc_html__( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         if ( null === ( ( $post = get_post( $post_id ) ) ) ) {
@@ -115,7 +117,7 @@ class Clone_Handler {
         $post_type_object = get_post_type_object( $post->post_type );
 
         if ( ! $post_type_object || ! current_user_can( $post_type_object->cap->create_posts ) ) {
-            wp_die( __( 'Sorry, you are not allowed to clone this item.' ) );
+            wp_die( esc_html__( 'Sorry, you are not allowed to clone this item.', 'happy-elementor-addons' ) );
         }
 
         $post               = sanitize_post( $post, 'db' );
@@ -181,7 +183,7 @@ class Clone_Handler {
             'post_content'   => $post->post_content,
             'post_password'  => $post->post_password,
             'comment_status' => $post->comment_status,
-            'post_title'     => sprintf( __( '%s - [Cloned #%d]', 'happy-elementor-addons' ), $post->post_title,
+            'post_title'     => sprintf( /* translators: %1$s: dynamic value, %2$d: dynamic value */ __( '%1$s - [Cloned #%2$d]', 'happy-elementor-addons' ), $post->post_title,
                 $post->ID )
         ];
 
@@ -213,6 +215,7 @@ class Clone_Handler {
     protected static function duplicate_meta_entries( $post, $duplicated_post_id ) {
         global $wpdb;
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- copies every meta row of a post, which has no WordPress API; the result must not be cached.
         $entries = $wpdb->get_results(
             $wpdb->prepare( "SELECT meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id = %d", $post->ID )
         );

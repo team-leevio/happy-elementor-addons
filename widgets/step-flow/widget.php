@@ -774,14 +774,14 @@ class Step_Flow extends Base {
 
 		<?php
 		printf( '<%1$s %2$s>%3$s</%1$s>',
-			ha_escape_tags( $settings['title_tag'], 'h2' ),
-			$this->get_render_attribute_string( 'title' ),
-			$title
+			ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+			$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+			$title // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered by ha_kses_basic() when built.
 		);
 		?>
 
 		<?php if ( $settings['description'] ) : ?>
-			<p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo ha_kses_intermediate( $settings['description'] ); ?></p>
+			<p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo ha_kses_intermediate( $settings['description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 		<?php endif; ?>
 
 		<?php

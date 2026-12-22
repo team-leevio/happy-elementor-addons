@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 /**
  * Dashboard pro tab template
  */
@@ -8,7 +9,7 @@ defined( 'ABSPATH' ) || die();
 <div class="ha-dashboard-panel">
     <div class="ha-home-banner">
         <div class="ha-home-banner__content">
-            <img class="ha-home-banner__logo" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/halogo.svg" alt="">
+            <img class="ha-home-banner__logo" src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/admin/halogo.svg" alt="">
             <span class="ha-home-banner__divider"></span>
             <h2><span><?php esc_html_e('What\'s Inside ', 'happy-elementor-addons'); ?></span><br><?php esc_html_e('HappyAddons Pro', 'happy-elementor-addons'); ?></h2>
         </div>
@@ -23,22 +24,22 @@ defined( 'ABSPATH' ) || die();
 
         <div class="ha-row ha-py-5 ha-pt-0 ha-align-items-center">
             <div class="ha-col ha-col-6">
-                <img class="ha-img-fluid ha-title-icon-size" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/cross-domain.svg" alt="">
+                <img class="ha-img-fluid ha-title-icon-size" src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/admin/cross-domain.svg" alt="">
                 <h3 class="ha-feature-title"><?php esc_html_e('Cross Domain Copy Paste', 'happy-elementor-addons'); ?></h3>
                 <p class="f18"><?php esc_html_e('Do Cross-Domain Widget Copy Paste within different websites!
                     You can easily copy any widgets from your previously designed website and paste it to your newly created website.', 'happy-elementor-addons'); ?></p>
             </div>
             <div class="ha-col ha-col-6">
-                <img class="ha-img-fluid ha-pl-2" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/pa-1.png" alt="">
+                <img class="ha-img-fluid ha-pl-2" src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/admin/pa-1.png" alt="">
             </div>
         </div>
 
         <div class="ha-row ha-py-5 ha-pt-0 ha-align-items-center">
             <div class="ha-col ha-col-6">
-                <img class="ha-img-fluid ha-pr-2" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/pa-2.png" alt="">
+                <img class="ha-img-fluid ha-pr-2" src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/admin/pa-2.png" alt="">
             </div>
             <div class="ha-col ha-col-6">
-                <img class="ha-img-fluid ha-title-icon-size" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/preset.svg" alt="">
+                <img class="ha-img-fluid ha-title-icon-size" src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/admin/preset.svg" alt="">
                 <h3 class="ha-feature-title"><?php esc_html_e('Preset', 'happy-elementor-addons'); ?></h3>
                 <p class="f16"><?php esc_html_e('400+ Preset Library for Widgets with Drop Down facility. Experience the Instagram Photo Editing like experience in Elementor!', 'happy-elementor-addons'); ?></p>
             </div>
@@ -46,12 +47,12 @@ defined( 'ABSPATH' ) || die();
 
         <div class="ha-row ha-py-5 ha-pt-0 ha-align-items-center">
             <div class="ha-col ha-col-6">
-                <img class="ha-img-fluid ha-title-icon-size" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/nesting.svg" alt="">
+                <img class="ha-img-fluid ha-title-icon-size" src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/admin/nesting.svg" alt="">
                 <h3 class="ha-feature-title"><?php esc_html_e('Unlimited Section Nesting', 'happy-elementor-addons'); ?></h3>
                 <p class="f18"><?php esc_html_e('Don’t you wish to use multiple sections at the same time in Elementor? With HappyAddons, now you can. Create as many sections as you want and organize your elements more effectively.', 'happy-elementor-addons'); ?></p>
             </div>
             <div class="ha-col ha-col-6">
-                <img class="ha-img-fluid ha-pl-2" src="<?php echo HAPPY_ADDONS_ASSETS; ?>imgs/admin/pa-3.png" alt="">
+                <img class="ha-img-fluid ha-pl-2" src="<?php echo esc_url( HAPPY_ADDONS_ASSETS ); ?>imgs/admin/pa-3.png" alt="">
             </div>
         </div>
 
@@ -72,7 +73,7 @@ defined( 'ABSPATH' ) || die();
                 $demo = isset( $widget['demo'] ) ? $widget['demo'] : 'https://happyaddons.com/go/get-pro';
                 ?>
                 <div class="ha-col ha-col-4">
-                    <a class="ha-pro-widget" href="<?php echo esc_url( $demo ); ?>" target="_blank" rel="noopener"><i class="<?php echo $icon; ?>"></i> <?php echo $title; ?></a>
+                    <a class="ha-pro-widget" href="<?php echo esc_url( $demo ); ?>" target="_blank" rel="noopener"><i class="<?php echo esc_attr( $icon ); ?>"></i> <?php echo esc_html( $title ); ?></a>
                 </div>
                 <?php
             endforeach;

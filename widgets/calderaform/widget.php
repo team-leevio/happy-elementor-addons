@@ -69,7 +69,7 @@ class CalderaForm extends Base {
                 [
                     'type' => Controls_Manager::RAW_HTML,
                     'raw' => sprintf(
-                        __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
+                        /* translators: %2$s: dynamic value, %1$s: dynamic value, %1$s: dynamic value */ __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
                         '<a href="'.esc_url( admin_url( 'plugin-install.php?s=Caldera+Forms&tab=search&type=term' ) ).'" target="_blank" rel="noopener">Caldera Forms</a>',
                         ha_get_current_user_display_name()
                     ),
@@ -93,7 +93,7 @@ class CalderaForm extends Base {
 					'label' => __( 'Select Your Form', 'happy-elementor-addons' ),
 					'type' => Controls_Manager::SELECT,
 					'label_block' => true,
-					'options' => ['' => __( '', 'happy-elementor-addons' ) ] + \ha_get_caldera_form(),
+					'options' => ['' => '' ] + \ha_get_caldera_form(),
 				]
 			);
 
@@ -247,7 +247,7 @@ class CalderaForm extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'field_focus_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}} .form-group input:focus:not(.btn), {{WRAPPER}} .form-group textarea:focus',
@@ -575,7 +575,7 @@ class CalderaForm extends Base {
         $settings = $this->get_settings_for_display();
 
         if ( ! empty( $settings['form_id'] ) ) {
-            echo ha_do_shortcode( 'caldera_form', [
+            echo ha_do_shortcode( 'caldera_form', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by the form plugin shortcode.
                 'id' => $settings['form_id'],
             ] );
 		}

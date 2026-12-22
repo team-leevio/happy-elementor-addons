@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 
 /**
  * Dashboard analytics tab template
@@ -30,22 +31,22 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 			<p class="f16 step">
 				<?php
 					printf( '<strong>%s</strong> %s <a href="%s" target="_blank">%s</a> %s',
-						__( 'Step - 1:', 'happy-elementor-addons' ),
-						__( 'Go to dashboard>Elementor>Settings>Experiment tab and tick "Usage Data Sharing" (last option) then save the change.', 'happy-elementor-addons' ),
-						admin_url( 'admin.php?page=elementor-settings#tab-experiments' ),
-						__( 'Click here', 'happy-elementor-addons' ),
-						__( 'to go to the page.', 'happy-elementor-addons' )
+						esc_html__( 'Step - 1:', 'happy-elementor-addons' ),
+						esc_html__( 'Go to dashboard>Elementor>Settings>Experiment tab and tick "Usage Data Sharing" (last option) then save the change.', 'happy-elementor-addons' ),
+						esc_url( admin_url( 'admin.php?page=elementor-settings#tab-experiments' ) ),
+						esc_html__( 'Click here', 'happy-elementor-addons' ),
+						esc_html__( 'to go to the page.', 'happy-elementor-addons' )
 					);
 				?>
 			</p>
 			<p class="f16 step" style="margin: 0 0;">
 				<?php
 					printf( '<strong>%s</strong> %s <a href="%s" target="_blank">%s</a> %s',
-						__( 'Step - 2:', 'happy-elementor-addons' ),
-						__( 'Go to dashboard>Elementor>System Info>Elements Usage and press the "Recalculate" button.', 'happy-elementor-addons' ),
-						admin_url( 'admin.php?page=elementor-system-info' ),
-						__( 'Click here', 'happy-elementor-addons' ),
-						__( 'to go to the page.', 'happy-elementor-addons' )
+						esc_html__( 'Step - 2:', 'happy-elementor-addons' ),
+						esc_html__( 'Go to dashboard>Elementor>System Info>Elements Usage and press the "Recalculate" button.', 'happy-elementor-addons' ),
+						esc_url( admin_url( 'admin.php?page=elementor-system-info' ) ),
+						esc_html__( 'Click here', 'happy-elementor-addons' ),
+						esc_html__( 'to go to the page.', 'happy-elementor-addons' )
 					);
 				?>
 			</p>
@@ -55,17 +56,17 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 		<div class="ha-dashboard-panel__header flex-content used-widgets">
 			<div class="ha-dashboard-panel__header-content">
 				<h2><?php esc_html_e( 'Used Widgets', 'happy-elementor-addons' ); ?></h2>
-				<?php if( $total_used_widget_count ): ?>
-					<p class="f16" style="margin: 0 0;"><?php printf( esc_html__( 'You are using only %s %s widgets. %s', 'happy-elementor-addons' ), '<strong>', $total_used_widget_count,  '</strong>' ); ?></p>
+				<?php if( absint( $total_used_widget_count ) ): ?>
+					<p class="f16" style="margin: 0 0;"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( 'You are using only %1$s %2$s widgets. %3$s', 'happy-elementor-addons' ), '<strong>', absint( $total_used_widget_count ),  '</strong>' ); ?></p>
 				<?php else: ?>
 					<p class="f16"><?php printf( esc_html__( 'No used widget found!', 'happy-elementor-addons' ) ); ?></p>
 				<?php endif; ?>
 			</div>
 
 			<div class="ha-dashboard-panel__header-summary">
-				<div class="data"><?php printf( esc_html__('Total Widget: %s', 'happy-elementor-addons' ), $total_widgets_count);?></div>
-				<div class="data"><?php printf( esc_html__('Used: %s', 'happy-elementor-addons' ), $total_used_widget_count);?></div>
-				<div class="data"><?php printf( esc_html__('Unused: %s', 'happy-elementor-addons' ), $total_unuse_widget_count);?></div>
+				<div class="data"><?php printf( /* translators: %s: value or HTML tag */ esc_html__('Total Widget: %s', 'happy-elementor-addons' ), absint( $total_widgets_count ) );?></div>
+				<div class="data"><?php printf( /* translators: %s: value or HTML tag */ esc_html__('Used: %s', 'happy-elementor-addons' ), absint( $total_used_widget_count ) );?></div>
+				<div class="data"><?php printf( /* translators: %s: value or HTML tag */ esc_html__('Unused: %s', 'happy-elementor-addons' ), absint( $total_unuse_widget_count ) );?></div>
 			</div>
 		</div>
 
@@ -77,9 +78,9 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 					<fieldset>
 					<?php
 						if( isset( $widgets[$key]['is_pro'] ) && $widgets[$key]['is_pro'] ){
-							printf( esc_html__('%sPRO%s', 'happy-elementor-addons' ), '<legend class="pro">', '</legend>');
+							printf( /* translators: %1$s: value, %2$s: value or HTML tag */ esc_html__('%1$sPRO%2$s', 'happy-elementor-addons' ), '<legend class="pro">', '</legend>');
 						}else{
-							printf( esc_html__('%sFREE%s', 'happy-elementor-addons' ), '<legend class="free">', '</legend>');
+							printf( /* translators: %1$s: value, %2$s: value or HTML tag */ esc_html__('%1$sFREE%2$s', 'happy-elementor-addons' ), '<legend class="free">', '</legend>');
 						}
 					?>
 						<div class="widget_inner">
@@ -99,8 +100,8 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 		<div class="ha-dashboard-panel__header flex-content unused-widgets">
 			<div class="ha-dashboard-panel__header-content">
 				<h2><?php esc_html_e( 'Unused Widgets', 'happy-elementor-addons' ); ?></h2>
-				<?php if( $total_unuse_widget_count ): ?>
-					<p class="f16"><?php printf( esc_html__( '%s %s widgets %s are unused right now. You can disable this to make the site faster.', 'happy-elementor-addons' ), '<strong>', absint( $total_unuse_widget_count ),  '</strong>' ); ?></p>
+				<?php if( absint( $total_unuse_widget_count ) ): ?>
+					<p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( '%1$s %2$s widgets %3$s are unused right now. You can disable this to make the site faster.', 'happy-elementor-addons' ), '<strong>', absint( absint( $total_unuse_widget_count ) ),  '</strong>' ); ?></p>
 				<?php else: ?>
 					<p class="f16"><?php printf( esc_html__( 'No unused widget found!', 'happy-elementor-addons' ) ); ?></p>
 				<?php endif; ?>
@@ -122,9 +123,9 @@ $disable_btn = count( $unuse_widget ) == count( array_intersect( $unuse_widget, 
 					<fieldset>
 					<?php
 						if( isset( $widgets[$data]['is_pro'] ) && $widgets[$data]['is_pro'] ){
-							printf( esc_html__('%sPRO%s', 'happy-elementor-addons' ), '<legend class="pro">', '</legend>');
+							printf( /* translators: %1$s: value, %2$s: value or HTML tag */ esc_html__('%1$sPRO%2$s', 'happy-elementor-addons' ), '<legend class="pro">', '</legend>');
 						}else{
-							printf( esc_html__('%sFREE%s', 'happy-elementor-addons' ), '<legend class="free">', '</legend>');
+							printf( /* translators: %1$s: value, %2$s: value or HTML tag */ esc_html__('%1$sFREE%2$s', 'happy-elementor-addons' ), '<legend class="free">', '</legend>');
 						}
 					?>
 						<div class="widget_inner">

@@ -53,7 +53,7 @@ class Content_Switcher extends Base {
 
 	public function select_elementor_page( $type ) {
 		$args  = [
-			'tax_query'      => [
+			'tax_query'      => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- filters posts by the taxonomy terms chosen in the widget.
 				[
 					'taxonomy' => 'elementor_library_type',
 					'field'    => 'slug',
@@ -262,7 +262,7 @@ class Content_Switcher extends Base {
 					[
 						'title'         => __( 'Primary', 'happy-elementor-addons' ),
 						'content_type'  => 'plain_content',
-						'plain_content' => __( 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.' ),
+						'plain_content' => __( 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.', 'happy-elementor-addons' ),
 						'active'        => 'yes',
 					],
 					[
@@ -1252,16 +1252,22 @@ class Content_Switcher extends Base {
 							<div id="<?php echo esc_attr( $item['_id'] ); ?>" class="ha-cs-content-section <?php echo esc_attr( ( $item['active'] == 'yes' ) ? 'active' : '' ); ?>">
 								<?php
 								if ( $item['content_type'] == 'plain_content' ) {
-									echo ha_kses_intermediate( $item['plain_content'] );
-								} elseif ( $item['content_type'] == 'saved_section' && ha_is_renderable_template( $item['saved_section'] ) ) {
-									$item['saved_section'] = apply_filters('wpml_object_id', $item['saved_section'], 'elementor_library');
-									echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_section'] );
-								} elseif ( $item['content_type'] == 'saved_container' && ha_is_renderable_template( $item['saved_container'] ) ) {
-									$item['saved_container'] = apply_filters('wpml_object_id', $item['saved_container'], 'elementor_library');
-									echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_container'] );
-								} elseif ( $item['content_type'] == 'saved_page' && ha_is_renderable_template( $item['saved_pages'] ) ) {
-									$item['saved_pages'] = apply_filters('wpml_object_id', $item['saved_pages'], 'elementor_library');
-									echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_pages'] );
+									echo ha_kses_intermediate( $item['plain_content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses().
+								} elseif ( $item['content_type'] == 'saved_section' ) {
+									$item['saved_section'] = apply_filters('wpml_object_id', $item['saved_section'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+									if ( ha_is_renderable_template( $item['saved_section'] ) ) {
+										echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_section'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+									}
+								} elseif ( $item['content_type'] == 'saved_container' ) {
+									$item['saved_container'] = apply_filters('wpml_object_id', $item['saved_container'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+									if ( ha_is_renderable_template( $item['saved_container'] ) ) {
+										echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_container'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+									}
+								} elseif ( $item['content_type'] == 'saved_page' ) {
+									$item['saved_pages'] = apply_filters('wpml_object_id', $item['saved_pages'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+									if ( ha_is_renderable_template( $item['saved_pages'] ) ) {
+										echo ha_elementor()->frontend->get_builder_content_for_display( $item['saved_pages'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+									}
 								}
 								?>
 							</div>
@@ -1272,16 +1278,22 @@ class Content_Switcher extends Base {
 						<div id="<?php echo esc_attr( $primary['_id'] ); ?>" class="ha-cs-content-section primary <?php echo esc_attr( ( $primary['active'] == 'yes' ) ? 'active' : '' ); ?>">
 							<?php
 							if ( $primary['content_type'] == 'plain_content' ) {
-								echo ha_kses_intermediate( $primary['plain_content'] );
-							} elseif ( $primary['content_type'] == 'saved_section' && ha_is_renderable_template( $primary['saved_section'] ) ) {
-								$primary['saved_section'] = apply_filters('wpml_object_id', $primary['saved_section'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_section'] );
-							} elseif ( $primary['content_type'] == 'saved_container' && ha_is_renderable_template( $primary['saved_container'] ) ) {
-								$primary['saved_container'] = apply_filters('wpml_object_id', $primary['saved_container'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_container'] );
-							} elseif ( $primary['content_type'] == 'saved_page' && ha_is_renderable_template( $primary['saved_pages'] ) ) {
-								$primary['saved_pages'] = apply_filters('wpml_object_id', $primary['saved_pages'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_pages'] );
+								echo ha_kses_intermediate( $primary['plain_content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses().
+							} elseif ( $primary['content_type'] == 'saved_section' ) {
+								$primary['saved_section'] = apply_filters('wpml_object_id', $primary['saved_section'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+								if ( ha_is_renderable_template( $primary['saved_section'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_section'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+								}
+							} elseif ( $primary['content_type'] == 'saved_container' ) {
+								$primary['saved_container'] = apply_filters('wpml_object_id', $primary['saved_container'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+								if ( ha_is_renderable_template( $primary['saved_container'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_container'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+								}
+							} elseif ( $primary['content_type'] == 'saved_page' ) {
+								$primary['saved_pages'] = apply_filters('wpml_object_id', $primary['saved_pages'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+								if ( ha_is_renderable_template( $primary['saved_pages'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $primary['saved_pages'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+								}
 							}
 							?>
 						</div>
@@ -1289,16 +1301,22 @@ class Content_Switcher extends Base {
 						<div id="<?php echo esc_attr( $secondary['_id'] ); ?>" class="ha-cs-content-section secondary <?php echo esc_attr( ( $secondary['active'] == 'yes' ) ? 'active' : '' ); ?>">
 							<?php
 							if ( $secondary['content_type'] == 'plain_content' ) {
-								echo ha_kses_intermediate( $secondary['plain_content'] );
-							} elseif ( $secondary['content_type'] == 'saved_section' && ha_is_renderable_template( $secondary['saved_section'] ) ) {
-								$secondary['saved_section'] = apply_filters('wpml_object_id', $secondary['saved_section'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_section'] );
-							} elseif ( $secondary['content_type'] == 'saved_container' && ha_is_renderable_template( $secondary['saved_container'] ) ) {
-								$secondary['saved_container'] = apply_filters('wpml_object_id', $secondary['saved_container'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_container'] );
-							} elseif ( $secondary['content_type'] == 'saved_page' && ha_is_renderable_template( $secondary['saved_pages'] ) ) {
-								$secondary['saved_pages'] = apply_filters('wpml_object_id', $secondary['saved_pages'], 'elementor_library');
-								echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_pages'] );
+								echo ha_kses_intermediate( $secondary['plain_content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses().
+							} elseif ( $secondary['content_type'] == 'saved_section' ) {
+								$secondary['saved_section'] = apply_filters('wpml_object_id', $secondary['saved_section'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+								if ( ha_is_renderable_template( $secondary['saved_section'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_section'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+								}
+							} elseif ( $secondary['content_type'] == 'saved_container' ) {
+								$secondary['saved_container'] = apply_filters('wpml_object_id', $secondary['saved_container'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+								if ( ha_is_renderable_template( $secondary['saved_container'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_container'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+								}
+							} elseif ( $secondary['content_type'] == 'saved_page' ) {
+								$secondary['saved_pages'] = apply_filters('wpml_object_id', $secondary['saved_pages'], 'elementor_library'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
+								if ( ha_is_renderable_template( $secondary['saved_pages'] ) ) {
+									echo ha_elementor()->frontend->get_builder_content_for_display( $secondary['saved_pages'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor rendered template.
+								}
 							}
 							?>
 						</div>

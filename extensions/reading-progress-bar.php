@@ -44,7 +44,7 @@ class Reading_Progress_Bar {
         if (file_exists($extension_js)) {
             wp_add_inline_script(
                 'elementor-frontend',
-                file_get_contents($extension_js)
+                file_get_contents($extension_js) // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reads a local plugin script.
             );
         }
     }
@@ -194,7 +194,7 @@ class Reading_Progress_Bar {
 			}*/
 
 			?>
-				<div class="hm-crp-wrapper ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(json_encode($settings_data)); ?>" style="opacity:0">
+				<div class="hm-crp-wrapper ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(wp_json_encode($settings_data)); ?>" style="opacity:0">
 					<svg class="hm-circular-progress" width="60" height="60" viewBox="0 0 100 100">
 						<circle class="hm-progress-background" cx="50" cy="50" r="45"></circle>
 						<circle class="hm-progress-circle" cx="50" cy="50" r="45"></circle>
@@ -202,11 +202,11 @@ class Reading_Progress_Bar {
 					<div class="hm-progress-percent-text">0%</div>
 				</div>
 
-			<div id="hm_vrp_bar_wrapper" class="hm-vrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(json_encode($settings_data)); ?>" style="opacity:0">
+			<div id="hm_vrp_bar_wrapper" class="hm-vrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(wp_json_encode($settings_data)); ?>" style="opacity:0">
 				<div class="hm-vrp-bar"></div>
 			</div>
 
-			<div id="hm_hrp_bar_wrapper" class="hm-hrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(json_encode($settings_data)); ?>" style="opacity:0">
+			<div id="hm_hrp_bar_wrapper" class="hm-hrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(wp_json_encode($settings_data)); ?>" style="opacity:0">
 				<div class="hm-hrp-bar">
 					<span class="hm-tool-tip hm-tool-tip-<?php echo esc_attr($horizontal_position); ?>">0%</span>
 				</div>
@@ -479,7 +479,7 @@ class Reading_Progress_Bar {
 			wp_enqueue_script( 'happy-reading-progress-bar' );
 
 			if( 'circle' === $progress_bar_type ) { ?>
-				<div class="hm-crp-wrapper ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(json_encode($settings_data)); ?>">
+				<div class="hm-crp-wrapper ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(wp_json_encode($settings_data)); ?>">
 					<svg class="hm-circular-progress" width="60" height="60" viewBox="0 0 100 100">
 						<circle class="hm-progress-background" cx="50" cy="50" r="45"></circle>
 						<circle class="hm-progress-circle" cx="50" cy="50" r="45"></circle>
@@ -489,11 +489,11 @@ class Reading_Progress_Bar {
 					<?php } ?>
 				</div>
 			<?php } else if ('vertical' === $progress_bar_type) { ?>
-			<div id="hm_vrp_bar_wrapper" class="hm-vrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(json_encode($settings_data)); ?>">
+			<div id="hm_vrp_bar_wrapper" class="hm-vrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(wp_json_encode($settings_data)); ?>">
 				<div class="hm-vrp-bar"></div>
 			</div>
 			<?php } else { ?>
-			<div id="hm_hrp_bar_wrapper" class="hm-hrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(json_encode($settings_data)); ?>">
+			<div id="hm_hrp_bar_wrapper" class="hm-hrp-bar-container ha-reading-progress-bar" data-ha_rpbsettings="<?php echo esc_attr(wp_json_encode($settings_data)); ?>">
 				<div class="hm-hrp-bar">
 					<span class="hm-tool-tip hm-tool-tip-<?php echo esc_attr($horizontal_position); ?>">0%</span>
 				</div>

@@ -55,7 +55,7 @@ class Scroll_To_Top {
 		}
 
 		if ( ! empty( $text ) ) {
-			do_action( 'wpml_register_single_string', self::WPML_DOMAIN, self::WPML_STT_NAME, (string) $text );
+			do_action( 'wpml_register_single_string', self::WPML_DOMAIN, self::WPML_STT_NAME, (string) $text ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 		}
 	}
 
@@ -134,9 +134,9 @@ class Scroll_To_Top {
 					// One-time bootstrap for kits saved before WPML registration
 					// existed; afterwards the Kit-save hook keeps it updated.
 					if ( function_exists( 'icl_st_is_registered_string' ) && ! icl_st_is_registered_string( self::WPML_DOMAIN, self::WPML_STT_NAME ) ) {
-						do_action( 'wpml_register_single_string', self::WPML_DOMAIN, self::WPML_STT_NAME, $stt_text );
+						do_action( 'wpml_register_single_string', self::WPML_DOMAIN, self::WPML_STT_NAME, $stt_text ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 					}
-					$stt_text = apply_filters( 'wpml_translate_single_string', $stt_text, self::WPML_DOMAIN, self::WPML_STT_NAME );
+					$stt_text = apply_filters( 'wpml_translate_single_string', $stt_text, self::WPML_DOMAIN, self::WPML_STT_NAME ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 				}
 				$stt_icon_html = "<span>" . wp_kses_post( $stt_text ) . "</span>";
 			}
@@ -145,7 +145,7 @@ class Scroll_To_Top {
 
 			$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
 			if( (bool)$elementor_page ) {
-				printf( '%1$s', $scroll_to_top_html );
+				printf( '%1$s', $scroll_to_top_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_attr(), esc_url() and wp_kses_post() values.
 			}
 
 			wp_add_inline_script(
@@ -172,7 +172,7 @@ class Scroll_To_Top {
 
 				$elementor_page = get_post_meta( get_the_ID(), '_elementor_edit_mode', true );
 				if( (bool)$elementor_page ) {
-					printf( '%1$s', $scroll_to_top_html );
+					printf( '%1$s', $scroll_to_top_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_attr(), esc_url() and wp_kses_post() values.
 				}
 			}
 			?>

@@ -444,7 +444,7 @@ class Data_Table extends Base {
 				'name' => 'row_thumbnail',
 				'default' => 'thumbnail',
 				'separator' => 'none',
-				'exclude' => [ 'custom' ],
+				'exclude' => [ 'custom' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'condition' => [
 					'row_media' => 'image',
 					'row_column_type' => 'column'
@@ -728,7 +728,7 @@ class Data_Table extends Base {
             [
                 'name' => 'head_background_color',
 				'types' => [ 'classic', 'gradient' ],
-				'exclude' => [ 'image' ],
+				'exclude' => [ 'image' ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                 'selector' => '{{WRAPPER}} .ha-table .ha-table__head-column-cell',
             ]
         );
@@ -1158,9 +1158,9 @@ class Data_Table extends Base {
 							$this->add_render_attribute( $column_repeater_key, 'colspan', $column_cell['column_span'] );
 						}
 						?>
-						<th <?php echo $this->get_render_attribute_string( $column_repeater_key ); ?>>
+						<th <?php $this->print_render_attribute_string( $column_repeater_key ); ?>>
 							<div class="ha-table__head-column-cell-wrap">
-								<div class="ha-table__head-column-cell-text"><?php echo ha_kses_basic( $column_cell['column_name'] ); ?></div>
+								<div class="ha-table__head-column-cell-text"><?php echo ha_kses_basic( $column_cell['column_name'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></div>
 									<?php if ( $column_cell['column_media'] == 'icon' && ! empty( $column_cell['column_icons'] ) ) : ?>
 										<div class="ha-table__head-column-cell-icon">
 											<?php Icons_Manager::render_icon( $column_cell['column_icons'] ); ?>
@@ -1174,7 +1174,7 @@ class Data_Table extends Base {
 										$this->add_render_attribute( 'column_image', 'title', Control_Media::get_image_title( $column_cell['column_image'] ) );
 										?>
 										<div class="ha-table__head-column-cell-icon">
-											<?php echo Group_Control_Image_Size::get_attachment_image_html( $column_cell, 'column_thumbnail', 'column_image' ); ?>
+											<?php echo Group_Control_Image_Size::get_attachment_image_html( $column_cell, 'column_thumbnail', 'column_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
 										</div>
 									<?php endif; ?>
 							</div>
@@ -1205,15 +1205,15 @@ class Data_Table extends Base {
 									$this->add_link_attributes( $row_link_key, $table_cell[$j]['cell_link'] );
 								}
 							?>
-								<td <?php echo $this->get_render_attribute_string( $row_span_repeater_key ); ?>>
+								<td <?php $this->print_render_attribute_string( $row_span_repeater_key ); ?>>
 									<div class="ha-table__body-row-cell-wrap">
 										<div class="ha-table__body-row-cell-text">
 											<?php if ( ! empty( $table_cell[$j]['cell_link']['url'] ) ) : ?>
 												<a <?php $this->print_render_attribute_string( $row_link_key ); ?>>
-												 	<?php echo ha_kses_basic( $table_cell[$j]['title'] );  ?>
+												 	<?php echo ha_kses_basic( $table_cell[$j]['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?>
 												</a>
 											<?php else:
-												echo ha_kses_basic( $table_cell[$j]['title'] );
+												echo ha_kses_basic( $table_cell[$j]['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 											endif;
 											?>
 										</div>

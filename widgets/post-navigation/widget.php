@@ -336,7 +336,7 @@ class Post_Navigation extends Base {
             [
                 'name' => 'label_typography',
                 'selector' => '{{WRAPPER}} span.post-navigation__prev--label, {{WRAPPER}} span.post-navigation__next--label',
-                'exclude' => ['line_height'],
+                'exclude' => ['line_height'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
             ]
         );
 
@@ -402,7 +402,7 @@ class Post_Navigation extends Base {
             [
                 'name' => 'title_typography',
                 'selector' => '{{WRAPPER}} span.post-navigation__prev--title, {{WRAPPER}} span.post-navigation__next--title',
-                'exclude' => ['line_height'],
+                'exclude' => ['line_height'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
             ]
         );
 

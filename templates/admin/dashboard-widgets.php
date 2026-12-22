@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 /**
  * Dashboard widgets tab template
  */
@@ -12,7 +13,7 @@ $gsap_widgets = self::get_gsap_widgets();
 
 $total_widgets_count = count( $widgets );
 
-if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
+if ( ! ha_has_pro() && ! empty( absint( $total_widgets_count ) ) ) {
 	$total_widgets_count = ( $total_widgets_count - 2 );
 }
 
@@ -21,7 +22,7 @@ if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
     <div class="ha-dashboard-panel__header">
         <div class="ha-dashboard-panel__header-content">
             <h2><?php esc_html_e( 'Happy Widgets', 'happy-elementor-addons' ); ?></h2>
-            <p class="f16"><?php printf( esc_html__( 'Here is the list of our all %s widgets. You can enable or disable widgets from here to optimize loading speed and Elementor editor experience. %sAfter enabling or disabling any widget make sure to click the Save Changes button.%s', 'happy-elementor-addons' ), $total_widgets_count, '<strong>', '</strong>' ); ?></p>
+            <p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( 'Here is the list of our all %1$s widgets. You can enable or disable widgets from here to optimize loading speed and Elementor editor experience. %2$sAfter enabling or disabling any widget make sure to click the Save Changes button.%3$s', 'happy-elementor-addons' ), absint( $total_widgets_count ), '<strong>', '</strong>' ); ?></p>
 
             <div class="ha-action-list">
                 <button type="button" class="ha-action--btn" data-filter="*"><?php esc_html_e( 'All', 'happy-elementor-addons' ); ?></button>
@@ -36,8 +37,17 @@ if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
     </div>
 
     <div class="ha-dashboard-widgets ha-dashboard-widgets--tab">
+        <?php /* Shown by the Free / Pro filter when it leaves nothing to list. */ ?>
+        <div class="ha-filter-empty" data-filter="free" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'All widgets are Pro', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no free widgets. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
+        <div class="ha-filter-empty" data-filter="pro" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'No Pro widgets', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no Pro widgets. You will find them under the Free filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
         <?php if ( ! empty( $gsap_widgets ) ) : ?>
-            <h2 style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Widgets', 'happy-elementor-addons' ); ?></h2>
+            <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'Animation Widgets', 'happy-elementor-addons' ); ?></h2>
             <?php foreach ( $gsap_widgets as $widget_key => $widget_data ) :
                 $is_pro = ! empty( $widget_data['is_pro'] );
                 $is_placeholder = $is_pro && ! ha_has_pro();
@@ -62,8 +72,8 @@ if ( ! ha_has_pro() && ! empty( $total_widgets_count ) ) {
 				if( $widgets ):
 					printf('<h2 %s>%s %s</h2>',
 						"style='width: 100%; margin-left: 10px;'",
-						ucwords(str_replace('-', ' ', $cat)),
-						__( 'Widgets', 'happy-elementor-addons' )
+						esc_html( ucwords( str_replace( '-', ' ', $cat ) ) ),
+						esc_html__( 'Widgets', 'happy-elementor-addons' )
 					);
 					foreach ( $widgets as $widget_key => $widget_data ) :
 						if ( isset( $gsap_widgets[ $widget_key ] ) ) { continue; }

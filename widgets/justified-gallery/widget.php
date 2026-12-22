@@ -108,7 +108,7 @@ class Justified_Gallery extends Base {
 				'type' => Controls_Manager::REPEATER,
 				'fields' => $repeater->get_controls(),
 				'show_label' => false,
-				/** translators: 1: Filter name */
+				/* translators: 1: Filter name */
 				'title_field' => sprintf( __( 'Filter Group: %1$s', 'happy-elementor-addons' ), '{{filter}}' ),
 				'default' => [
 					[
@@ -124,7 +124,7 @@ class Justified_Gallery extends Base {
 				'name' => 'thumbnail',
 				'default' => 'medium_large',
 				'separator' => 'before',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'custom'
 				]
 			]
@@ -320,7 +320,7 @@ class Justified_Gallery extends Base {
 			[
 				'name' => 'popup_image',
 				'default' => 'large',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'custom'
 				],
 				'condition' => [
@@ -642,7 +642,7 @@ class Justified_Gallery extends Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'button_box_shadow',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-filter__item'
@@ -859,7 +859,7 @@ class Justified_Gallery extends Base {
 			printf(
 				'<div %s>%s</div>',
 				'style="margin: 1rem;padding: 1rem 1.25rem;border-left: 5px solid #f5c848;color: #856404;background-color: #fff3cd;"',
-				__( 'Please select an image first to render the grid properly', 'happy-elementor-addons' )
+				esc_html__( 'Please select an image first to render the grid properly', 'happy-elementor-addons' )
 			);
 		}
 	}
@@ -890,7 +890,7 @@ class Justified_Gallery extends Base {
 		}
 
 		if ( $settings['show_filter'] === 'yes' ) : ?>
-			<div class="ha-filter hajs-filter" data-default-filter="<?php echo $this->_default_filter; ?>" role="navigation" aria-label="<?php echo esc_attr_x( 'Gallery filter', 'Gallery filter aria label', 'happy-elementor-addons' ); ?>">
+			<div class="ha-filter hajs-filter" data-default-filter="<?php echo esc_attr( $this->_default_filter ); ?>" role="navigation" aria-label="<?php echo esc_attr_x( 'Gallery filter', 'Gallery filter aria label', 'happy-elementor-addons' ); ?>">
 				<?php if ( $settings['show_all_filter'] ) : ?>
 					<button class="ha-filter__item" type="button" data-filter="*"><?php echo esc_html( $settings['all_filter_label'] ); ?></button></li>
 				<?php endif; ?>
@@ -900,14 +900,14 @@ class Justified_Gallery extends Base {
 			</div>
 		<?php endif; ?>
 
-		<div <?php echo $this->get_render_attribute_string( 'grid_wrap' ); ?>>
+		<div <?php $this->print_render_attribute_string( 'grid_wrap' ); ?>>
 			<?php foreach ( $gallery['items'] as $id => $filter_str ) :
 				$caption = $settings['show_caption'] ? esc_attr( wp_get_attachment_caption( $id ) )  : '';
 				$popup = $has_popup ? sprintf( 'href="#" data-mfp-src="%s"', esc_url( wp_get_attachment_image_url( $id, $settings['popup_image_size'] ) ) ) : '';
 				?>
-				<<?php echo $item_html_tag; ?> <?php echo $popup; ?> class="ha-justified-grid__item ha-js-lightbox <?php echo esc_attr( $filter_str ); ?>" title="<?php echo $caption; ?>">
+				<<?php echo tag_escape( $item_html_tag ); ?> <?php echo $popup; ?> class="ha-justified-grid__item ha-js-lightbox <?php echo esc_attr( $filter_str ); ?>" title="<?php echo esc_attr( $caption ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every dynamic part is escaped when built. ?>">
 					<?php echo wp_get_attachment_image( $id, $settings['thumbnail_size'], false, ['class' => 'elementor-animation-' . esc_attr( $settings['image_hover_animation'] ) ] ); ?>
-				</<?php echo $item_html_tag; ?>>
+				</<?php echo tag_escape( $item_html_tag ); ?>>
 			<?php endforeach; ?>
 		</div>
 

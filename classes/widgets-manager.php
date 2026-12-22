@@ -243,14 +243,14 @@ class Widgets_Manager {
 				'demo'      => '',
 			],
 			'edd-category-carousel'     => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Category Carousel', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Category-Carousel',
 				'is_pro' => true,
 				'demo'      => '',
 			],
 			'edd-category-grid'         => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Category Grid', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Category-Carousel',
 				'is_pro' => true,
@@ -278,14 +278,14 @@ class Widgets_Manager {
 				'demo'      => '',
 			],
 			'edd-product-carousel'      => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Product Carousel', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Product-Carousel',
 				'is_pro' => true,
 				'demo'      => '',
 			],
 			'edd-product-grid'          => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Product Grid', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-product-grid',
 				'is_pro' => true,
@@ -306,7 +306,7 @@ class Widgets_Manager {
 				'demo'      => '',
 			],
 			'edd-single-product'        => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Single Product', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Category-Carousel',
 				'is_pro' => true,
@@ -357,7 +357,7 @@ class Widgets_Manager {
 			],
 			'happy-nested-hover-list' => [
 				'cat'       => 'general',
-				'title'     => __('Hover Accordion', 'happy-addons-pro'),
+				'title'     => __('Hover Accordion', 'happy-elementor-addons'),
 				'icon'      => 'hm hm-list',
 				'demo'      => 'https://demo.happyaddons.com/#/',
 				'is_pro' => true,
@@ -659,7 +659,7 @@ class Widgets_Manager {
 			],
 			'team-hover-grid' => [
 				'cat' => 'creative',
-				'title' => __('Team Hover Grid', 'happy-addons-pro'),
+				'title' => __('Team Hover Grid', 'happy-elementor-addons'),
 				'icon' => 'hm hm-User-Circle',
 				'demo'      => 'https://demo.happyaddons.com/#/',
 				'is_pro' => true,
@@ -708,7 +708,7 @@ class Widgets_Manager {
 			],
 			'visual-tabs' => [
 				'cat'       => 'general',
-				'title'     => __('Visual Tabs', 'happy-addons-pro'),
+				'title'     => __('Visual Tabs', 'happy-elementor-addons'),
 				'icon'      => 'hm hm-cta',
 				'demo'      => 'https://demo.happyaddons.com/#/',
 				'is_pro'    => true,	
@@ -1636,35 +1636,23 @@ class Widgets_Manager {
 				'js' => [],
 				'vendor' => [
 					'css' => [],
-					'js' => ['gsap','three','hover-effect','anime'],
+					'js' => ['three','hover-effect','anime'],
 				],
 			],
 			'text-scroll' => [
 				'cat' => 'creative',
-				'is_active' => true,
-				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/widgets/text-scroll/',
 				'title' => __('Text Scroll', 'happy-elementor-addons'),
 				'icon' => 'hm hm-mouse-scroll-v',
-				'css' => ['text-scroll'],
-				'js' => [],
-				'vendor' => [
-					'css' => [],
-					'js' => ['gsap','scroll-trigger','split-type'],
-				],
+				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/widgets/text-scroll/',
+				'is_pro' => true,
 				'is_gsap' => true,
 			],
 			'svg-draw' => [
 				'cat' => 'creative',
-				'is_active' => true,
-				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/',
 				'title' => __('SVG Line Draw', 'happy-elementor-addons'),
 				'icon' => 'hm hm-pen',
-				'css' => [''],
-				'js' => [],
-				'vendor' => [
-					'css' => [],
-					'js' => ['tweenmax','scroll-trigger','gsap','scroll-magic','motionpath'],
-				],
+				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/',
+				'is_pro' => true,
 				'is_gsap' => true,
 			],
 			'whatsapp-button' => [
@@ -1682,16 +1670,10 @@ class Widgets_Manager {
 			],
 			'image-cycle' => [
 				'cat' => 'creative',
-				'is_active' => true,
-				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/widgets/#/',
 				'title' => __('Image Cycle', 'happy-elementor-addons'),
 				'icon' => 'hm hm-net',
-				'css' => ['image-cycle'],
-				'js' => [],
-				'vendor' => [
-					'css' => [],
-					'js' => ['gsap','imagesloaded'],
-				],
+				'demo' => 'https://happyaddons.com/docs/happy-addons-for-elementor/widgets/#/',
+				'is_pro' => true,
 				'is_gsap' => true,
 			],
 		];
@@ -1709,7 +1691,7 @@ class Widgets_Manager {
 
 	public static function get_default_active_widget() {
 		$default_active = array_filter(self::get_local_widgets_map(), function ($var) {
-			return $var['is_active'] == true;
+			return ! empty( $var['is_active'] );
 		});
 		return array_keys($default_active);
 	}

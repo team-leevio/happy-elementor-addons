@@ -1342,7 +1342,7 @@ class Twitter_Feed extends Base {
 
 		$transient_key = $user_name . $ha_tweets_cash;
 		$twitter_data = get_transient($transient_key);
-		$credentials = base64_encode($consumer_key . ':' . $consumer_secret);
+		$credentials = base64_encode($consumer_key . ':' . $consumer_secret); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- required for the Twitter/X API basic credentials, not obfuscation.
 
 		if ( $twitter_data === false ) {
 			$auth_url = 'https://api.twitter.com/oauth2/token';
@@ -1383,7 +1383,11 @@ class Twitter_Feed extends Base {
 		}
 
 		if ( !empty( $twitter_data ) && !array_key_exists( 'errors', $twitter_data ) && count( $twitter_data ) < $settings['tweets_limit'] ) {
-			$messages[] = __( ' "Number of Tweets to show"  is more than your actual total Tweets\'s number. You have only ' . count( $twitter_data ) . ' Tweets', 'happy-elementor-addons' );
+			$messages[] = sprintf(
+				/* translators: %d: total number of tweets available */
+				__( ' "Number of Tweets to show"  is more than your actual total Tweets\'s number. You have only %d Tweets', 'happy-elementor-addons' ),
+				count( $twitter_data )
+			);
 		}
 		if ( !empty( $twitter_data ) ) {
 			if ( array_key_exists( 'errors', $twitter_data ) ) {
@@ -1492,7 +1496,7 @@ class Twitter_Feed extends Base {
 
 						<div class="ha-tweet-author">
 							<?php if ( $settings['show_user_image'] == 'yes' ) : ?>
-								<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" <?php echo $link_target;?>>
+								<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 									<img
 										src="<?php echo esc_url( $item['user']['profile_image_url_https'] ); ?>"
 										alt="<?php echo esc_attr( $item['user']['name'] ); ?>"
@@ -1503,13 +1507,13 @@ class Twitter_Feed extends Base {
 
 							<div class="ha-tweet-user">
 								<?php if ( $settings['show_name'] == 'yes' ) : ?>
-									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-author-name" <?php echo $link_target;?>>
+									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-author-name" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 										<?php echo esc_html( $item['user']['name'] ); ?>
 									</a>
 								<?php endif; ?>
 
 								<?php if ( $settings['show_user_name'] == 'yes' ) : ?>
-									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-username" <?php echo $link_target;?>>
+									<a href="<?php echo esc_url( 'https://twitter.com/'.$user_name ); ?>" class="ha-tweet-username" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 										<?php echo esc_html( $settings['user_name'] ); ?>
 									</a>
 								<?php endif; ?>
@@ -1521,7 +1525,7 @@ class Twitter_Feed extends Base {
 								<?php echo esc_html( $description ); ?>
 
 								<?php if ( $settings['read_more'] == 'yes' ) : ?>
-									<a href="<?php echo esc_url( '//twitter.com/' . $item['user']['screen_name'] . '/status/' . $item['id'] ); ?>" <?php echo $link_target;?>>
+									<a href="<?php echo esc_url( '//twitter.com/' . $item['user']['screen_name'] . '/status/' . $item['id'] ); ?>" <?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of two hard-coded attribute strings. ?>>
 										<?php echo esc_html( $settings['read_more_text'] ); ?>
 									</a>
 								<?php endif; ?>
@@ -1529,7 +1533,7 @@ class Twitter_Feed extends Base {
 
 							<?php if ( $settings['show_date'] == 'yes' ) : ?>
 								<div class="ha-tweet-date">
-									<?php echo esc_html( date("M d Y, g:i a", strtotime( $item['created_at'] ) ) ); ?>
+									<?php echo esc_html( gmdate("M d Y, g:i a", strtotime( $item['created_at'] ) ) ); ?>
 								</div>
 							<?php endif; ?>
 						</div>

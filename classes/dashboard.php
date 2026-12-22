@@ -29,7 +29,10 @@ class Dashboard {
     static $wizard_slug = '';
 
     public static function is_page() {
-        return ( isset( $_GET['page'] ) && ( sanitize_text_field($_GET['page']) === self::PAGE_SLUG || sanitize_text_field($_GET['page']) === self::LICENSE_PAGE_SLUG ) );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of the current admin page slug.
+        $page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+
+        return self::PAGE_SLUG === $page || self::LICENSE_PAGE_SLUG === $page;
     }
 
     public static function remove_all_notices() {
@@ -42,12 +45,14 @@ class Dashboard {
     public static function activation_redirect() {
         if ( get_option( HAPPY_ADDONS_REDIRECTION_FLAG, false ) ) {
 			delete_option( HAPPY_ADDONS_REDIRECTION_FLAG );
-			exit( esc_url( wp_safe_redirect( ha_get_dashboard_link() ) ) );
+			wp_safe_redirect( ha_get_dashboard_link() );
+			exit;
 		}
 
 		if ( get_option( HAPPY_ADDONS_WIZARD_REDIRECTION_FLAG, false ) == 'initiate' ) {
 			update_option( HAPPY_ADDONS_WIZARD_REDIRECTION_FLAG, 'running' );
-			exit( esc_url( wp_safe_redirect( ha_get_setup_wizard_link() ) ) );
+			wp_safe_redirect( ha_get_setup_wizard_link() );
+			exit;
 		}
     }
 
@@ -81,7 +86,7 @@ class Dashboard {
         if ( ! check_ajax_referer( self::WIDGETS_NONCE, 'nonce' ) ) {
             wp_send_json_error();
         }
-        $posted_data = ! empty( $_POST['data'] ) ? $_POST['data'] : '';
+        $posted_data = ! empty( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parsed into an array that is sanitized recursively below.
         $data = [];
         parse_str( $posted_data, $data );
         $data = ha_sanitize_array_recursively( $data );
@@ -187,7 +192,7 @@ class Dashboard {
                 'vue-js-3',
                 HAPPY_ADDONS_ASSETS . 'vendor/vue3/vue.global.prod.js',
                 null,
-                '3',
+                '3.5.48',
                 true
             );
 
@@ -199,6 +204,8 @@ class Dashboard {
                 true
             );
 
+            $appsero = \Happy_Addons\Elementor\Base::instance()->appsero;
+
             wp_localize_script(
                 'happy-elementor-addons-wizard',
                 'HappyWizard',
@@ -207,6 +214,7 @@ class Dashboard {
                     'ajaxUrl' => admin_url( 'admin-ajax.php' ),
                     'apiBase' => get_rest_url( null, 'happy/v1' ),
                     'haAdmin' => admin_url( 'admin.php?page=happy-addons#pro' ),
+                    'consent' => ( $appsero && $appsero->insights()->tracking_allowed() ) ? 'yes' : 'no',
                 ]
             );
 
@@ -250,15 +258,15 @@ class Dashboard {
          */
         wp_enqueue_style(
             'magnific-popup',
-            HAPPY_ADDONS_ASSETS . 'vendor/magnific-popup/magnific-popup.css',
+            HAPPY_ADDONS_ASSETS . 'vendor/ha-lightbox/ha-lightbox.css',
             null,
             HAPPY_ADDONS_VERSION
         );
 
         wp_enqueue_script(
             'jquery-magnific-popup',
-            HAPPY_ADDONS_ASSETS . 'vendor/magnific-popup/jquery.magnific-popup.min.js',
-            null,
+            HAPPY_ADDONS_ASSETS . 'vendor/ha-lightbox/ha-lightbox.js',
+            ['jquery'],
             HAPPY_ADDONS_VERSION,
             true
         );
@@ -280,6 +288,8 @@ class Dashboard {
                 'action' => self::WIDGETS_NONCE,
                 'saveChangesLabel' => esc_html__( 'Save Changes', 'happy-elementor-addons' ),
                 'savedLabel' => esc_html__( 'Changes Saved', 'happy-elementor-addons' ),
+                'noFreeInSection' => esc_html__( 'There is nothing free in this section. Everything here is Pro, you will find it under the Pro filter.', 'happy-elementor-addons' ),
+                'noProInSection' => esc_html__( 'There is nothing Pro in this section. Everything here is free, you will find it under the Free filter.', 'happy-elementor-addons' ),
             ]
         );
     }
@@ -317,6 +327,8 @@ class Dashboard {
 		$widgets = self::get_widgets();
 		array_walk($widgets, function($item, $key){
 			$item["cat"] = isset($item["cat"]) ? $item["cat"] : 'general'; // this code will be remove after next 2 release
+			// Pro registers some categories by label ("Easy Digital Downloads"), use one slug per group.
+			$item["cat"] = str_replace( ' ', '-', strtolower( $item["cat"] ) );
 		    self::$catwise_widget_map[$item["cat"]][$key] = [
 		        'demo' => isset($item["demo"])? $item["demo"]: '',
 		        'title' => $item["title"],
@@ -332,7 +344,7 @@ class Dashboard {
     public static function get_free_widget_map_catwise() {
 		$widgets = self::get_real_widgets_map();
 		array_walk($widgets, function($item, $key){
-		    self::$catwise_free_widget_map[$item["cat"]][$key] = [
+		    self::$catwise_free_widget_map[isset($item["cat"]) ? $item["cat"] : 'general'][$key] = [
 		        'demo' => isset($item["demo"])? $item["demo"]: '',
 		        'title' => $item["title"],
 		        'icon' => $item["icon"],
@@ -442,7 +454,7 @@ class Dashboard {
 
                 add_submenu_page(
                     self::PAGE_SLUG,
-                    sprintf( __( '%s - Happy Elementor Addons', 'happy-elementor-addons' ), $data['title'] ),
+                    sprintf( /* translators: %s: dynamic value */ __( '%s - Happy Elementor Addons', 'happy-elementor-addons' ), $data['title'] ),
                     $data['title'],
                     'manage_options',
                     self::PAGE_SLUG . '#' . $key,
@@ -544,7 +556,7 @@ class Dashboard {
                 'renderer' => [ __CLASS__, 'render_extensions' ],
             ],
             'gsap' => [
-                'title' => esc_html__( 'GSAP', 'happy-elementor-addons' ),
+                'title' => esc_html__( 'Animation', 'happy-elementor-addons' ),
                 'renderer' => [ __CLASS__, 'render_gsap' ],
             ],
             'credentials' => [

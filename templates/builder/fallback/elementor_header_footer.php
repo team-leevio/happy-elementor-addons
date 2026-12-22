@@ -14,7 +14,7 @@ get_header();
  *
  * @since 2.0.0
  */
-do_action( 'elementor/page_templates/header-footer/before_content' );
+do_action( 'elementor/page_templates/header-footer/before_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 \Elementor\Plugin::$instance->modules_manager->get_modules( 'page-templates' )->print_callback();
 // while ( have_posts() ) :
@@ -29,6 +29,6 @@ do_action( 'elementor/page_templates/header-footer/before_content' );
  *
  * @since 2.0.0
  */
-do_action( 'elementor/page_templates/header-footer/after_content' );
+do_action( 'elementor/page_templates/header-footer/after_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 get_footer();

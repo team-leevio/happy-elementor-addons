@@ -118,14 +118,12 @@ class Library_Source extends Source_Base {
 			] );
 
 			if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-				update_option( self::LIBRARY_CACHE_KEY, [] );
 				return false;
 			}
 
 			$data = json_decode( wp_remote_retrieve_body( $response ), true );
 
 			if ( empty( $data ) || ! is_array( $data ) ) {
-				update_option( self::LIBRARY_CACHE_KEY, [] );
 				return false;
 			}
 
@@ -191,6 +189,35 @@ class Library_Source extends Source_Base {
 			]
 		);
 
+		if ( is_wp_error( $response ) ) {
+			return new \WP_Error(
+				'ha_template_request_failed',
+				sprintf(
+					/* translators: %s: connection error message */
+					__( 'Could not connect to the HappyAddons template server: %s', 'happy-elementor-addons' ),
+					esc_html( $response->get_error_message() )
+				)
+			);
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+
+		if ( 200 !== $code ) {
+			$hint = ( 403 === $code )
+				? __( 'A security check may be blocking your site\'s server. Please contact support and share your server\'s outgoing IP address', 'happy-elementor-addons' )
+				: __( 'Please try again later, and contact support if the problem continues', 'happy-elementor-addons' );
+
+			return new \WP_Error(
+				'ha_template_bad_response',
+				sprintf(
+					/* translators: 1: HTTP status code, 2: what the user can do */
+					__( 'Could not download the template from the HappyAddons server (HTTP %1$d). %2$s', 'happy-elementor-addons' ),
+					$code,
+					$hint
+				)
+			);
+		}
+
 		return wp_remote_retrieve_body( $response );
 	}
 
@@ -204,10 +231,15 @@ class Library_Source extends Source_Base {
 	public function get_data( array $args, $context = 'display' ) {
 		$data = self::request_template_data( $args['template_id'] );
 
+		if ( is_wp_error( $data ) ) {
+			// Elementor's AJAX handler turns this into the error dialog in the editor.
+			throw new \Exception( esc_html( $data->get_error_message() ) );
+		}
+
 		$data = json_decode( $data, true );
 
 		if ( empty( $data ) || empty( $data['content'] ) ) {
-			throw new \Exception( __( 'Template does not have any content', 'happy-elementor-addons' ) );
+			throw new \Exception( esc_html__( 'Template does not have any content', 'happy-elementor-addons' ) );
 		}
 
 		$data['content'] = $this->replace_elements_ids( $data['content'] );

@@ -152,7 +152,7 @@ class Slider extends Base {
 				'name' => 'thumbnail',
 				'default' => 'medium_large',
 				'separator' => 'before',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'custom'
 				]
 			]
@@ -408,7 +408,7 @@ class Slider extends Base {
 			[
 				'name' => 'content_background',
 				'selector' => '{{WRAPPER}} .ha-slick-content',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'image'
 				]
 			]
@@ -882,7 +882,7 @@ class Slider extends Base {
 				?>
 
 				<div class="ha-slick-slide slick-slide">
-					<<?php echo $item_tag; ?> <?php $this->print_render_attribute_string( $id ); ?>>
+					<<?php echo tag_escape( $item_tag ); ?> <?php $this->print_render_attribute_string( $id ); ?>>
 						<?php if ( $image ) : ?>
 							<img class="ha-slick-img" src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $slide['title'] ); ?>">
 						<?php endif; ?>
@@ -892,17 +892,17 @@ class Slider extends Base {
 								<?php
 									if ( $slide['title'] ) {
 										printf( '<%1$s class="ha-slick-title">%2$s</%1$s>',
-											ha_escape_tags( $settings['title_tag'], 'h2' ),
-											ha_kses_basic( $slide['title'] )
+											ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+											ha_kses_basic( $slide['title'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 										);
 									}
 								?>
 								<?php if ( $slide['subtitle'] ) : ?>
-									<p class="ha-slick-subtitle"><?php echo ha_kses_basic( $slide['subtitle'] ); ?></p>
+									<p class="ha-slick-subtitle"><?php echo ha_kses_basic( $slide['subtitle'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></p>
 								<?php endif; ?>
 							</div>
 						<?php endif; ?>
-					</<?php echo $item_tag; ?>>
+					</<?php echo tag_escape( $item_tag ); ?>>
 				</div>
 
 			<?php endforeach; ?>

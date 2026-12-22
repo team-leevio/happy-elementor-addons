@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 /**
  * Dashboard extensions tab template
  */
@@ -15,7 +16,7 @@ $total_extensions_count = count( $extensions );
     <div class="ha-dashboard-panel__header">
         <div class="ha-dashboard-panel__header-content">
             <h2><?php esc_html_e( 'Happy Extensions', 'happy-elementor-addons' ); ?></h2>
-            <p class="f16"><?php printf( esc_html__( 'Here is the list of our all %s extensions. You can enable or disable extensions from here to optimize loading speed and Elementor editor experience. %sAfter enabling or disabling any extension make sure to click the Save Changes button.%s', 'happy-elementor-addons' ), $total_extensions_count, '<strong>', '</strong>' ); ?></p>
+            <p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( 'Here is the list of our all %1$s extensions. You can enable or disable extensions from here to optimize loading speed and Elementor editor experience. %2$sAfter enabling or disabling any extension make sure to click the Save Changes button.%3$s', 'happy-elementor-addons' ), absint( $total_extensions_count ), '<strong>', '</strong>' ); ?></p>
 
             <div class="ha-action-list">
                 <button type="button" class="ha-action--btn" data-filter="*"><?php esc_html_e( 'All', 'happy-elementor-addons' ); ?></button>
@@ -30,6 +31,15 @@ $total_extensions_count = count( $extensions );
     </div>
 
     <div class="ha-dashboard-widgets">
+        <?php /* Shown by the Free / Pro filter when it leaves nothing to list. */ ?>
+        <div class="ha-filter-empty" data-filter="free" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'All extensions are Pro', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no free extensions. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
+        <div class="ha-filter-empty" data-filter="pro" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'No Pro extensions', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no Pro extensions. You will find them under the Free filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
         <?php
         foreach ( $extensions as $extension_key => $extension_data ) :
             $title = isset( $extension_data['title'] ) ? $extension_data['title'] : '';

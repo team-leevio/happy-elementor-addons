@@ -476,7 +476,7 @@ class News_Ticker extends Base {
 
 		$settings = $this->get_settings_for_display();
 		if ( empty( $settings['selected_posts'] ) ) { ?>
-			<div style="margin: 1rem;padding: 1rem 1.25rem;border-left: 5px solid #f5c848;color: #856404;background-color: #fff3cd;"><?php echo esc_html('Plese select news ticker posts.', 'happy-elementor-addons'); ?></div>
+			<div style="margin: 1rem;padding: 1rem 1.25rem;border-left: 5px solid #f5c848;color: #856404;background-color: #fff3cd;"><?php echo esc_html__( 'Please select news ticker posts.', 'happy-elementor-addons' ); ?></div>
 		<?php }
 
 		$query_args = [
@@ -513,7 +513,7 @@ class News_Ticker extends Base {
 						<li <?php $this->print_render_attribute_string( 'item' ); ?>>
 							<?php
 								printf( '<%1$s class="ha-news-ticker-title"><a href="%2$s">%3$s</a></%1$s>',
-									ha_escape_tags( $settings['title_tag'], 'h2' ),
+									ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 									esc_url( get_the_permalink($key) ),
 									esc_html( $value )
 								);

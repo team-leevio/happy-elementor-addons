@@ -16,7 +16,7 @@ get_header();
  *
  * @since 2.0.0
  */
-do_action( 'elementor/page_templates/header-footer/before_content' );
+do_action( 'elementor/page_templates/header-footer/before_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 if( !\Elementor\Plugin::$instance->preview->is_preview_mode() ){
     do_action( 'happyaddons_theme_builder_render' );
@@ -31,6 +31,6 @@ if( !\Elementor\Plugin::$instance->preview->is_preview_mode() ){
  *
  * @since 2.0.0
  */
-do_action( 'elementor/page_templates/header-footer/after_content' );
+do_action( 'elementor/page_templates/header-footer/after_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 get_footer();

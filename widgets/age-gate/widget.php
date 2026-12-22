@@ -686,7 +686,7 @@ class Age_Gate extends Base {
 				'label' => esc_html__( 'Background', 'happy-elementor-addons' ),
 			    'types' => [ 'classic' ],
 			    'selector' => '{{WRAPPER}} .ha-age-gate-wrapper',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'classic' => 'color' // remove image bg option
 				],
 			]
@@ -1018,7 +1018,7 @@ class Age_Gate extends Base {
 				'name' => 'date_input_bg',
 				'label' => esc_html__( 'Background Type', 'happy-elementor-addons' ),
 			    'types' => [ 'classic', 'gradient' ],
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'classic' => 'image' // remove image bg option
 				],
 			    'selector' => '{{WRAPPER}} .ha-age-gate-boxes .ha-age-gate-form-body .ha-age-gate-date-input',
@@ -2030,14 +2030,14 @@ class Age_Gate extends Base {
 		}
 		?>
 
-		<div <?php echo $this->get_render_attribute_string( 'wrapper' ); ?>>
+		<div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
 			<div class="ha-age-gate-inner-wrapper">
 
-				<div <?php echo $this->get_render_attribute_string( 'box' ); ?>>
+				<div <?php $this->print_render_attribute_string( 'box' ); ?>>
 
 					<div class="ha-age-gate-header">
 						<?php if(!empty($settings['warning_message'])): ?>
-							<div class="ha-age-gate-warning-msg"><?php echo ha_kses_intermediate( $settings['warning_message'] ); ?></div>
+							<div class="ha-age-gate-warning-msg"><?php echo ha_kses_intermediate( $settings['warning_message'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></div>
 						<?php endif; ?>
 
 						<?php if( !empty($settings['header_img']['url']) ): ?>
@@ -2076,7 +2076,7 @@ class Age_Gate extends Base {
 							<?php endif; ?>
 
 							<?php if($settings['age_gate_style']=='confirm-dob'): ?>
-								<input type="date" class="ha-age-gate-date-input" name="ha-age-gate-birth" value="<?php echo date('Y-m-d');?>" min="1900-01-01" max="2100-01-01">
+								<input type="date" class="ha-age-gate-date-input" name="ha-age-gate-birth" value="<?php echo esc_attr( gmdate( 'Y-m-d' ) ); ?>" min="1900-01-01" max="2100-01-01">
 								<button type="submit" class="ha-age-gate-confirm-dob-btn ha-age-gate-btn-ex">
 									<?php
 										if ( $settings['icon_position'] == 'before' && !empty($settings['button_icon']['value']) ) {

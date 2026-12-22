@@ -224,7 +224,7 @@ class Logo_Grid extends Base {
                 'name' => 'thumbnail',
                 'default' => 'large',
                 'separator' => 'before',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'custom'
                 ]
             ]
@@ -500,7 +500,7 @@ class Logo_Grid extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'grid_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}}.ha-logo-grid--tictactoe .ha-logo-grid-wrapper, {{WRAPPER}}.ha-logo-grid--border .ha-logo-grid-wrapper, {{WRAPPER}}.ha-logo-grid--box .ha-logo-grid-item'
@@ -636,7 +636,7 @@ class Logo_Grid extends Base {
 					$this->add_link_attributes( $repeater_key, $item['link'] );
                 }
                 ?>
-                <<?php echo $tag; ?> <?php $this->print_render_attribute_string( $repeater_key ); ?>>
+                <<?php echo tag_escape( $tag ); ?> <?php $this->print_render_attribute_string( $repeater_key ); ?>>
                     <figure class="ha-logo-grid-figure">
                     <?php if ( isset( $image['source'] ) && $image['id'] ) :
 							echo wp_get_attachment_image(
@@ -656,7 +656,7 @@ class Logo_Grid extends Base {
                                 );
                         endif; ?>
                     </figure>
-                </<?php echo $tag; ?>>
+                </<?php echo tag_escape( $tag ); ?>>
             <?php endforeach; ?>
         </div>
 

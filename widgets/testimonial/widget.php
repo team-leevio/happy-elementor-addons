@@ -163,7 +163,7 @@ class Testimonial extends Base {
 			[
 				'name' => 'thumbnail',
 				'default' => 'full',
-				'exclude' => ['custom'],
+				'exclude' => ['custom'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'separator' => 'none',
 			]
 		);
@@ -502,18 +502,18 @@ class Testimonial extends Base {
 		?>
 
 		<div <?php $this->print_render_attribute_string( 'testimonial' ); ?>>
-			<?php echo ha_kses_intermediate( $settings['testimonial'] ); ?>
+			<?php echo ha_kses_intermediate( $settings['testimonial'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?>
 		</div>
 		<div class="ha-testimonial__reviewer">
 			<?php if ( ! empty( $settings['image']['url'] ) ) : ?>
 				<div class="ha-testimonial__reviewer-thumb">
-					<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); ?>
+					<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
 				</div>
 			<?php endif; ?>
 
 			<div class="ha-testimonial__reviewer-meta">
-				<div <?php $this->print_render_attribute_string( 'name' ); ?>><?php echo ha_kses_basic( $settings['name'] ); ?></div>
-				<div <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo ha_kses_basic( $settings['title'] ); ?></div>
+				<div <?php $this->print_render_attribute_string( 'name' ); ?>><?php echo ha_kses_basic( $settings['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></div>
+				<div <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo ha_kses_basic( $settings['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></div>
 			</div>
 		</div>
 		<?php

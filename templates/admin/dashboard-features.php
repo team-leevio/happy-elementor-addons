@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 /**
  * Dashboard features tab template
  */
@@ -32,7 +33,7 @@ foreach ( $features as $feature_key => $feature_data ) {
     <div class="ha-dashboard-panel__header">
         <div class="ha-dashboard-panel__header-content">
             <h2><?php esc_html_e( 'Happy Features', 'happy-elementor-addons' ); ?></h2>
-            <p class="f16"><?php printf( esc_html__( 'Here is the list of our all %s features. You can enable or disable features from here to optimize loading speed and Elementor editor experience. %sAfter enabling or disabling any feature make sure to click the Save Changes button.%s', 'happy-elementor-addons' ), $total_features_count, '<strong>', '</strong>' ); ?></p>
+            <p class="f16"><?php printf( /* translators: %1$s: value, %2$s: value or HTML tag, %3$s: value or HTML tag */ esc_html__( 'Here is the list of our all %1$s features. You can enable or disable features from here to optimize loading speed and Elementor editor experience. %2$sAfter enabling or disabling any feature make sure to click the Save Changes button.%3$s', 'happy-elementor-addons' ), absint( $total_features_count ), '<strong>', '</strong>' ); ?></p>
 
             <div class="ha-action-list">
                 <button type="button" class="ha-action--btn" data-filter="*"><?php esc_html_e( 'All', 'happy-elementor-addons' ); ?></button>
@@ -47,8 +48,17 @@ foreach ( $features as $feature_key => $feature_data ) {
     </div>
 
     <div class="ha-dashboard-widgets ha-dashboard-widgets--tab">
+        <?php /* Shown by the Free / Pro filter when it leaves nothing to list. */ ?>
+        <div class="ha-filter-empty" data-filter="free" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'All features are Pro', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no free features. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
+        <div class="ha-filter-empty" data-filter="pro" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'No Pro features', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no Pro features. You will find them under the Free filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
         <?php if ( ! empty( $gsap_group_keys ) ) : ?>
-            <h2 style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'GSAP Features', 'happy-elementor-addons' ); ?></h2>
+            <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'Animation Features', 'happy-elementor-addons' ); ?></h2>
             <?php foreach ( array_unique( $gsap_group_keys ) as $feature_key ) :
                 $feature_data = $features[ $feature_key ];
                 $title = isset( $feature_data['title'] ) ? $feature_data['title'] : '';

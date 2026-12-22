@@ -923,7 +923,7 @@ class Taxonomy_List extends Base {
 							// $title = "{$title} ({$terms[$index]->count})";
 							if ( $title ) {
 								printf( '<%1$s %2$s>%3$s</%1$s>',
-									ha_escape_tags( $settings['title_tag'], 'h2' ),
+									ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
 									'class="ha-taxonomy-list-title"',
 									esc_html( $title )
 								);
@@ -944,9 +944,9 @@ class Taxonomy_List extends Base {
 		<?php
 		else:
 			printf( '%1$s %2$s %3$s',
-				__( 'No ', 'happy-elementor-addons' ),
+				esc_html__( 'No ', 'happy-elementor-addons' ),
 				esc_html( str_replace( '_', ' ', $settings['taxonomy_type'] ) ),
-				__( 'found', 'happy-elementor-addons' )
+				esc_html__( 'found', 'happy-elementor-addons' )
 			);
 		endif;
 	}

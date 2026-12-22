@@ -532,7 +532,7 @@ class Post_Comments extends Base {
 				'name' => 'pc_button_background',
 				'label' => __('Background', 'happy-elementor-addons'),
 				'types' => ['classic', 'gradient'],
-				'exclude' => ['image'],
+				'exclude' => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} p.form-submit .submit',
 			]
 		);
@@ -564,7 +564,7 @@ class Post_Comments extends Base {
 				'name' => 'pc_button_hover_background',
 				'label' => __('Background', 'happy-elementor-addons'),
 				'types' => ['classic', 'gradient'],
-				'exclude' => ['image'],
+				'exclude' => ['image'], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 				'selector' => '{{WRAPPER}} p.form-submit .submit:hover',
 			]
 		);
@@ -588,11 +588,21 @@ class Post_Comments extends Base {
 		$this->end_controls_section();
 	}
 
+	/**
+	 * Replace square brackets with HTML entities so shortcodes are not executed.
+	 *
+	 * @param string $text
+	 * @return string
+	 */
+	public function neutralize_shortcodes( $text ) {
+		return is_string( $text ) ? str_replace( [ '[', ']' ], [ '&#x5B;', '&#x5D;' ], $text ) : $text;
+	}
+
 	protected function render() {
 		$settings = $this->get_settings();
 
 		if ('custom' === $settings['source_type']) {
-			$post_id = (int) apply_filters( 'wpml_object_id', $settings['source_custom'], 'post', true );
+			$post_id = (int) apply_filters( 'wpml_object_id', $settings['source_custom'], 'post', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
 			// The saved ID is not limited to the picker results: only public posts, or posts the user can edit.
 			$source_post = $post_id ? get_post( $post_id ) : null;
@@ -625,7 +635,20 @@ class Post_Comments extends Base {
 			</section>
 <?php
 		else :
+			// Commenter-supplied text must never be parsed as shortcodes by do_shortcode() on the_content.
+			add_filter( 'get_comment_author', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'comment_text', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'get_comment_excerpt', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'get_comment_author_url', [ $this, 'neutralize_shortcodes' ], 99 );
+			add_filter( 'get_comment_author_link', [ $this, 'neutralize_shortcodes' ], 99 );
+
 			comments_template();
+
+			remove_filter( 'get_comment_author', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'comment_text', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'get_comment_excerpt', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'get_comment_author_url', [ $this, 'neutralize_shortcodes' ], 99 );
+			remove_filter( 'get_comment_author_link', [ $this, 'neutralize_shortcodes' ], 99 );
 		endif;
 
 		if ('custom' === $settings['source_type']) {

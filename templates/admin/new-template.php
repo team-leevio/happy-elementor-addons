@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- file is included inside a method, so these variables are local.
 
 use Happy_Addons\Elementor\Classes\Theme_Builder;
 
@@ -15,7 +16,7 @@ $selected = get_query_var( 'ha_library_type' );
 		<div id="elementor-new-template__description__title">
 			<?php
 			printf(
-				esc_html__( '%1$s Happy Addon %2$s Theme Builder Helps You %3$sWork Efficiently%4$s', 'happy-elementor-addons' ),
+				/* translators: %1$s: dynamic value, %2$s: dynamic value, %3$s: dynamic value, %4$s: dynamic value */ esc_html__( '%1$s Happy Addon %2$s Theme Builder Helps You %3$sWork Efficiently%4$s', 'happy-elementor-addons' ),
 				'<span>',
 				'</span>',
 				'<span>',
@@ -29,7 +30,7 @@ $selected = get_query_var( 'ha_library_type' );
 		<input type="hidden" name="post_type" value="ha_library">
 		<input type="hidden" name="action" value="ha_library_new_post">
 		<?php // PHPCS - a nonce doesn't have to be escaped. ?>
-		<input type="hidden" name="_wpnonce" value="<?php echo wp_create_nonce( 'ha_library_new_post_action' ); ?>">
+		<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'ha_library_new_post_action' ) ); ?>">
 
 		<div id="newViewGroup" x-data="newTemplateForm()" x-init="
 			$watch('selectedSingular', value => {
@@ -126,7 +127,7 @@ foreach ( $types as $value => $type_title ) {
 										$option = '<option value="' . absint( $page->ID ) . '">';
 										$option .= esc_html( $page->post_title );
 										$option .= '</option>';
-										echo $option;
+										echo $option; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with absint() and esc_html().
 									}
 								?>
 								</select>
@@ -198,7 +199,7 @@ c6.6,1.5,13.2,0.2,18.5-2.7c1.2-0.6,1.4-2.3,0.6-3.4C66.3,86.9,62.8,84.8,58.9,83.9
 					<form id="ha-new-template-form" action="<?php esc_url( admin_url( '/edit.php' ) );?>">
 						<input type="hidden" name="post_type" value="ha_library">
 						<input type="hidden" name="action" value="ha_library_new_post">
-						<input type="hidden" name="_wpnonce" value="<?php echo wp_create_nonce( 'ha_library_new_post_action' ); ?>">
+						<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'ha_library_new_post_action' ) ); ?>">
 						<div id="ha-new-template-form__title"><?php echo esc_html__( 'Choose Template Type', 'happy-elementor-addons' ); ?></div>
 							<div id="ha-new-template-form__template-type__wrapper" class="elementor-form-field">
 								<div class="ha-new-template-form__select__wrapper">

@@ -704,7 +704,7 @@ class Review extends Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'image_box_shadow',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-review-figure img',
@@ -737,28 +737,28 @@ class Review extends Base {
 			$settings['hover_animation'] = 'disable-animation'; // hack to prevent image hover animation
 			?>
 			<figure class="ha-review-figure">
-				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); ?>
+				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
 			</figure>
 		<?php endif; ?>
 
 		<div class="ha-review-body">
 			<?php if ( $settings['review_position'] === 'before' && $settings['review'] ) : ?>
 				<div <?php $this->print_render_attribute_string( 'review' ); ?>>
-					<p><?php echo ha_kses_intermediate( $settings['review'] ); ?></p>
+					<p><?php echo ha_kses_intermediate( $settings['review'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 				</div>
 			<?php endif; ?>
 
 			<div class="ha-review-header">
 				<?php if ( $settings['title' ] ) :
 					printf( '<%1$s %2$s>%3$s</%1$s>',
-						ha_escape_tags( $settings['title_tag'], 'h2' ),
-						$this->get_render_attribute_string( 'title' ),
-						ha_kses_basic( $settings['title' ] )
+						ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+						$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+						ha_kses_basic( $settings['title' ] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 						);
 				endif; ?>
 
 				<?php if ( $settings['job_title' ] ) : ?>
-					<div <?php $this->print_render_attribute_string( 'job_title' ); ?>><?php echo ha_kses_basic( $settings['job_title' ] ); ?></div>
+					<div <?php $this->print_render_attribute_string( 'job_title' ); ?>><?php echo ha_kses_basic( $settings['job_title' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses(). ?></div>
 				<?php endif; ?>
 
 				<div <?php $this->print_render_attribute_string( 'ratting' ); ?>>
@@ -778,7 +778,7 @@ class Review extends Base {
 
 			<?php if ( $settings['review_position'] === 'after' && $settings['review'] ) : ?>
 				<div <?php $this->print_render_attribute_string( 'review' ); ?>>
-					<p><?php echo ha_kses_intermediate( $settings['review'] ); ?></p>
+					<p><?php echo ha_kses_intermediate( $settings['review'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 				</div>
 			<?php endif; ?>
 		</div>

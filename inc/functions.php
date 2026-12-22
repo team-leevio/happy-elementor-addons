@@ -18,7 +18,7 @@ defined('ABSPATH') || die();
  *
  * @return string|bool False on failure, the result of the shortcode on success.
  */
-function ha_do_shortcode($tag, array $atts = [], $content = null) {
+function ha_do_shortcode($tag, array $atts = [], $content = null) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	global $shortcode_tags;
 	if (!isset($shortcode_tags[$tag])) {
 		return false;
@@ -32,7 +32,7 @@ function ha_do_shortcode($tag, array $atts = [], $content = null) {
  * @param $class
  * @return string
  */
-function ha_sanitize_html_class_param($class) {
+function ha_sanitize_html_class_param($class) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$classes   = !empty($class) ? explode(' ', $class) : [];
 	$sanitized = [];
 	if (!empty($classes)) {
@@ -43,7 +43,7 @@ function ha_sanitize_html_class_param($class) {
 	return implode(' ', $sanitized);
 }
 
-function ha_is_script_debug_enabled() {
+function ha_is_script_debug_enabled() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG);
 }
 
@@ -52,7 +52,7 @@ function ha_is_script_debug_enabled() {
  * @param array $field_map
  */
 
-function ha_prepare_data_prop_settings(&$settings, $field_map = []) {
+function ha_prepare_data_prop_settings(&$settings, $field_map = []) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$data = [];
 	foreach ($field_map as $key => $data_key) {
 		$setting_value                          = ha_get_setting_value($settings, $key);
@@ -74,7 +74,7 @@ function ha_prepare_data_prop_settings(&$settings, $field_map = []) {
  * @param $keys
  * @return mixed
  */
-function ha_get_setting_value(&$settings, $keys) {
+function ha_get_setting_value(&$settings, $keys) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if (!is_array($keys)) {
 		$keys = explode('.', $keys);
 	}
@@ -84,11 +84,11 @@ function ha_get_setting_value(&$settings, $keys) {
 	return $settings[$keys[0]];
 }
 
-function ha_is_localhost() {
+function ha_is_localhost() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return isset($_SERVER['REMOTE_ADDR']) && in_array($_SERVER['REMOTE_ADDR'], ['127.0.0.1', '::1']);
 }
 
-function ha_get_css_cursors() {
+function ha_get_css_cursors() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return [
 		'default'      => __('Default', 'happy-elementor-addons'),
 		'alias'        => __('Alias', 'happy-elementor-addons'),
@@ -129,7 +129,7 @@ function ha_get_css_cursors() {
 	];
 }
 
-function ha_get_css_blend_modes() {
+function ha_get_css_blend_modes() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return [
 		'normal'      => __('Normal', 'happy-elementor-addons'),
 		'multiply'    => __('Multiply', 'happy-elementor-addons'),
@@ -155,7 +155,7 @@ function ha_get_css_blend_modes() {
  * @param string $operator
  * @return bool
  */
-function ha_is_elementor_version($operator = '<', $version = '2.6.0') {
+function ha_is_elementor_version($operator = '<', $version = '2.6.0') { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return defined('ELEMENTOR_VERSION') && version_compare(ELEMENTOR_VERSION, $version, $operator);
 }
 
@@ -173,7 +173,7 @@ function ha_is_elementor_version($operator = '<', $version = '2.6.0') {
  * @param $new_icon_id
  * @param array $attributes
  */
-function ha_render_icon( $settings = [], $old_icon_id = 'icon', $new_icon_id = 'selected_icon', $attributes = [] ) {
+function ha_render_icon( $settings = [], $old_icon_id = 'icon', $new_icon_id = 'selected_icon', $attributes = [] ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
     // Function is modified by tanvir jonny to support happy-icons and happy-icons-svg library
     // Check if its already migrated
     $migrated = isset( $settings['__fa4_migrated'][$new_icon_id] );
@@ -202,7 +202,7 @@ function ha_render_icon( $settings = [], $old_icon_id = 'icon', $new_icon_id = '
             }
         }
 
-        printf( '<i %s></i>', \Elementor\Utils::render_html_attributes( $attributes ) );
+        printf( '<i %s></i>', \Elementor\Utils::render_html_attributes( $attributes ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor render_html_attributes() escapes the values.
     }
 }
 
@@ -211,7 +211,7 @@ function ha_render_icon( $settings = [], $old_icon_id = 'icon', $new_icon_id = '
  *
  * @return array
  */
-function ha_get_happy_icons() {
+function ha_get_happy_icons() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return \Happy_Addons\Elementor\Classes\Icons_Manager::get_happy_icons();
 }
 
@@ -220,7 +220,7 @@ function ha_get_happy_icons() {
  *
  * @return \Elementor\Plugin
  */
-function ha_elementor() {
+function ha_elementor() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return \Elementor\Plugin::instance();
 }
 
@@ -231,7 +231,7 @@ function ha_elementor() {
  * @return string $default default tag will be return during no matches
  */
 
-function ha_escape_tags($tag, $default = 'span', $extra = []) {
+function ha_escape_tags($tag, $default = 'span', $extra = []) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 
 	$supports = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p'];
 
@@ -250,7 +250,7 @@ function ha_escape_tags($tag, $default = 'span', $extra = []) {
  * @param string $level Allowed levels are basic and intermediate
  * @return array
  */
-function ha_get_allowed_html_tags($level = 'basic') {
+function ha_get_allowed_html_tags($level = 'basic') { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$allowed_html = [
 		'b'      => [
 			'class' => [],
@@ -409,7 +409,7 @@ function ha_get_allowed_html_tags($level = 'basic') {
  * @param string $string
  * @return string
  */
-function ha_kses_intermediate($string = '') {
+function ha_kses_intermediate($string = '') { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return ha_kses_restricted($string, 'intermediate');
 }
 
@@ -421,7 +421,7 @@ function ha_kses_intermediate($string = '') {
  * @param string $string
  * @return string
  */
-function ha_kses_basic($string = '') {
+function ha_kses_basic($string = '') { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return ha_kses_restricted($string, 'basic');
 }
 
@@ -431,16 +431,16 @@ function ha_kses_basic($string = '') {
  * @param string $level Allowed levels are basic and intermediate
  * @return string
  */
-function ha_get_allowed_html_desc($level = 'basic') {
+function ha_get_allowed_html_desc($level = 'basic') { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if (!in_array($level, ['basic', 'intermediate'])) {
 		$level = 'basic';
 	}
 
 	$tags_str = '<' . implode('>,<', array_keys(ha_get_allowed_html_tags($level))) . '>';
-	return sprintf(__('This input field has support for the following HTML tags: %1$s', 'happy-elementor-addons'), '<code>' . esc_html($tags_str) . '</code>');
+	return sprintf(/* translators: %1$s: dynamic value */ __('This input field has support for the following HTML tags: %1$s', 'happy-elementor-addons'), '<code>' . esc_html($tags_str) . '</code>');
 }
 
-function ha_has_pro() {
+function ha_has_pro() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return defined('HAPPY_ADDONS_PRO_VERSION');
 }
 
@@ -453,11 +453,11 @@ function ha_has_pro() {
  * @param mixed ...$args
  * @return mixed
  */
-function ha_safe_apply_filters( $tag, ...$args ) {
+function ha_safe_apply_filters( $tag, ...$args ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	try {
-		return apply_filters( $tag, ...$args );
+		return apply_filters( $tag, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- core, Elementor or WPML hook.
 	} catch ( \Throwable $e ) {
-		error_log( sprintf( '[Happy Addons] Filter "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) );
+		error_log( sprintf( '[Happy Addons] Filter "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 		return isset( $args[0] ) ? $args[0] : null;
 	}
 }
@@ -469,36 +469,36 @@ function ha_safe_apply_filters( $tag, ...$args ) {
  * @param mixed ...$args
  * @return void
  */
-function ha_safe_do_action( $tag, ...$args ) {
+function ha_safe_do_action( $tag, ...$args ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	try {
-		do_action( $tag, ...$args );
+		do_action( $tag, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- core, Elementor or WPML hook.
 	} catch ( \Throwable $e ) {
-		error_log( sprintf( '[Happy Addons] Action "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) );
+		error_log( sprintf( '[Happy Addons] Action "%s" failed: %s in %s:%d', $tag, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- intentional diagnostics for a failing third-party callback.
 	}
 }
 
-function ha_get_b64_icon() {
+function ha_get_b64_icon() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0iI0ZGRiI+PHBhdGggZD0iTTI4LjYgNy44aC44Yy41IDAgLjktLjUuOC0xIDAtLjUtLjUtLjktMS0uOC0zLjUuMy02LjgtMS45LTcuOC01LjMtLjEtLjUtLjYtLjctMS4xLS42cy0uNy42LS42IDEuMWMxLjIgMy45IDQuOSA2LjYgOC45IDYuNnoiLz48cGF0aCBkPSJNMzAgMTEuMWMtLjMtLjYtLjktMS0xLjYtMS0uOSAwLTEuOSAwLTIuOC0uMi00LS44LTctMy42LTguNC03LjEtLjMtLjYtLjktMS4xLTEuNi0xQzguMyAxLjkgMS44IDcuNC45IDE1LjEuMSAyMi4yIDQuNSAyOSAxMS4zIDMxLjIgMjAgMzQuMSAyOSAyOC43IDMwLjggMTkuOWMuNy0zLjEuMy02LjEtLjgtOC44em0tMTEuNiAxLjFjLjEtLjUuNi0uOCAxLjEtLjdsMy43LjhjLjUuMS44LjYuNyAxLjFzLS42LjgtMS4xLjdsLTMuNy0uOGMtLjQtLjEtLjgtLjYtLjctMS4xek0xMC4xIDExYy4yLTEuMSAxLjQtMS45IDIuNS0xLjYgMS4xLjIgMS45IDEuNCAxLjYgMi41LS4yIDEuMS0xLjQgMS45LTIuNSAxLjYtMS0uMi0xLjgtMS4zLTEuNi0yLjV6bTE0LjYgMTAuNkMyMi44IDI2IDE3LjggMjguNSAxMyAyN2MtMy42LTEuMi02LjItNC41LTYuNS04LjItLjEtMSAuOC0xLjcgMS43LTEuNmwxNS40IDIuNWMuOSAwIDEuNCAxIDEuMSAxLjl6Ii8+PHBhdGggZD0iTTE3LjEgMjIuOGMtMS45LS40LTMuNy4zLTQuNyAxLjctLjIuMy0uMS43LjIuOS42LjMgMS4yLjUgMS45LjcgMS44LjQgMy43LjEgNS4xLS43LjMtLjIuNC0uNi4yLS45LS43LS45LTEuNi0xLjUtMi43LTEuN3oiLz48L2c+PC9zdmc+';
 }
 
 /**
  * @param $suffix
  */
-function ha_get_dashboard_link($suffix = '#home') {
+function ha_get_dashboard_link($suffix = '#home') { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return add_query_arg(['page' => 'happy-addons' . $suffix], admin_url('admin.php'));
 }
 
 /**
  * @param $suffix
  */
-function ha_get_setup_wizard_link() {
+function ha_get_setup_wizard_link() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return add_query_arg(['page' => 'happy-addons-setup-wizard'], admin_url('admin.php'));
 }
 
 /**
  * @return mixed
  */
-function ha_get_current_user_display_name() {
+function ha_get_current_user_display_name() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$user = wp_get_current_user();
 	$name = 'user';
 	if ($user->exists() && $user->display_name) {
@@ -513,7 +513,7 @@ function ha_get_current_user_display_name() {
  * @param array $diff_key
  * @return array|string[]|WP_Post_Type[]
  */
-function ha_get_post_types($args = [], $diff_key = []) {
+function ha_get_post_types($args = [], $diff_key = []) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$default = [
 		'public'            => true,
 		'show_in_nav_menus' => true,
@@ -536,7 +536,7 @@ function ha_get_post_types($args = [], $diff_key = []) {
  * @param array $diff_key
  * @return array|string[]|WP_Taxonomy[]
  */
-function ha_get_taxonomies($args = [], $output = 'object', $list = true, $diff_key = []) {
+function ha_get_taxonomies($args = [], $output = 'object', $list = true, $diff_key = []) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 
 	$taxonomies = get_taxonomies($args, $output);
 	if ('object' === $output && $list) {
@@ -556,7 +556,7 @@ if (!function_exists('ha_get_section_icon')) {
 	 *
 	 * @return string
 	 */
-	function ha_get_section_icon() {
+	function ha_get_section_icon() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 		return '<i style="float: right" class="hm hm-happyaddons ha-section-icon"></i>';
 	}
 }
@@ -569,7 +569,7 @@ if (!function_exists('ha_get_section_icon')) {
  * @param string $new_icon_id
  * @param array $attributes
  */
-function ha_render_button_icon($settings = [], $old_icon_id = 'icon', $new_icon_id = 'selected_icon', $attributes = []) {
+function ha_render_button_icon($settings = [], $old_icon_id = 'icon', $new_icon_id = 'selected_icon', $attributes = []) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	// Check if its already migrated
 	$migrated = isset($settings['__fa4_migrated'][$new_icon_id]);
 	// Check if its a new widget without previously selected icon using the old Icon control
@@ -596,7 +596,7 @@ function ha_render_button_icon($settings = [], $old_icon_id = 'icon', $new_icon_
 				$attributes['class'] .= ' ' . $settings[$old_icon_id];
 			}
 		}
-		printf('<i %s></i>', \Elementor\Utils::render_html_attributes($attributes));
+		printf('<i %s></i>', \Elementor\Utils::render_html_attributes($attributes)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor render_html_attributes() escapes the values.
 	}
 }
 
@@ -608,7 +608,7 @@ function ha_render_button_icon($settings = [], $old_icon_id = 'icon', $new_icon_
  * @param array $value
  */
 
-function ha_get_ele_widget_element_settings($elements, $widget_id) {
+function ha_get_ele_widget_element_settings($elements, $widget_id) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 
 	if (is_array($elements)) {
 		foreach ($elements as $d) {
@@ -635,7 +635,7 @@ function ha_get_ele_widget_element_settings($elements, $widget_id) {
  * @param array
  */
 
-function ha_get_ele_widget_settings($post_id, $widget_id) {
+function ha_get_ele_widget_settings($post_id, $widget_id) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 
 	$elementor_data = @json_decode(get_post_meta($post_id, '_elementor_data', true), true);
 
@@ -655,7 +655,7 @@ function ha_get_ele_widget_settings($post_id, $widget_id) {
  * @return void
  * @since 1.0.0
  */
-function ha_get_credentials($key = '') {
+function ha_get_credentials($key = '') { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if (!class_exists('Happy_Addons\Elementor\Classes\Credentials_Manager')) {
 		include_once(HAPPY_ADDONS_DIR_PATH . 'classes/credentials-manager.php');
 	}
@@ -672,12 +672,12 @@ function ha_get_credentials($key = '') {
  * @param string $plugin
  * @return void
  */
-function ha_show_plugin_missing_alert($plugin) {
+function ha_show_plugin_missing_alert($plugin) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if (current_user_can('activate_plugins') && $plugin) {
 		printf(
 			'<div %s>%s</div>',
 			'style="margin: 1rem;padding: 1rem 1.25rem;border-left: 5px solid #f5c848;color: #856404;background-color: #fff3cd;"',
-			$plugin . __(' is missing! Please install and activate ', 'happy-elementor-addons') . $plugin . '.'
+			esc_html( $plugin ) . esc_html__( ' is missing! Please install and activate ', 'happy-elementor-addons' ) . esc_html( $plugin ) . '.'
 		);
 	}
 }
@@ -687,7 +687,7 @@ function ha_show_plugin_missing_alert($plugin) {
  *
  * @return array
  */
-function ha_get_inactive_features() {
+function ha_get_inactive_features() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return get_option('happyaddons_inactive_features', []);
 }
 
@@ -696,7 +696,7 @@ function ha_get_inactive_features() {
  *
  * @return array
  */
-function ha_get_inactive_extensions() {
+function ha_get_inactive_extensions() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return get_option('happyaddons_inactive_extensions', []);
 }
 
@@ -706,7 +706,7 @@ function ha_get_inactive_extensions() {
  * @param int $post_id
  * @return string
  */
-function ha_get_date_link($post_id = null) {
+function ha_get_date_link($post_id = null) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if (empty($post_id)) {
 		$post_id = get_the_ID();
 	}
@@ -725,7 +725,7 @@ function ha_get_date_link($post_id = null) {
  * @param integer $length
  * @return string
  */
-function ha_get_excerpt($post_id = null, $length = 15) {
+function ha_get_excerpt($post_id = null, $length = 15) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if (empty($post_id)) {
 		$post_id = get_the_ID();
 	}
@@ -739,7 +739,7 @@ function ha_get_excerpt($post_id = null, $length = 15) {
  * @param string $name
  * @return string Normalized screen name, or empty string when invalid.
  */
-function ha_twitter_feed_normalize_screen_name( $name ) {
+function ha_twitter_feed_normalize_screen_name( $name ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$name = trim( (string) $name );
 
 	if ( ! preg_match( '/^[A-Za-z0-9_]{1,15}$/', $name ) ) {
@@ -756,7 +756,7 @@ function ha_twitter_feed_normalize_screen_name( $name ) {
  * @param int|string $id
  * @return bool
  */
-function ha_is_renderable_template( $id ) {
+function ha_is_renderable_template( $id ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$id = absint( $id );
 
 	if ( ! $id ) {
@@ -766,7 +766,7 @@ function ha_is_renderable_template( $id ) {
 	return 'publish' === get_post_status( $id ) && 'elementor_library' === get_post_type( $id );
 }
 
-function ha_sanitize_array_recursively($array) {
+function ha_sanitize_array_recursively($array) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 
 	if ( ! is_array( $array ) ) {
 		return sanitize_text_field( (string) $array );
@@ -789,7 +789,7 @@ function ha_sanitize_array_recursively($array) {
  * @param string $id
  * @return string
  */
-function ha_safe_element_id( $id ) {
+function ha_safe_element_id( $id ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $id );
 }
 
@@ -799,7 +799,7 @@ function ha_safe_element_id( $id ) {
  * @param string $post_type
  * @return bool
  */
-function ha_is_queryable_post_type( $post_type ) {
+function ha_is_queryable_post_type( $post_type ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$object = is_string( $post_type ) ? get_post_type_object( $post_type ) : null;
 
 	return $object && ( $object->public || is_post_type_viewable( $object ) );
@@ -811,7 +811,7 @@ function ha_is_queryable_post_type( $post_type ) {
  * @param string $taxonomy
  * @return bool
  */
-function ha_is_queryable_taxonomy( $taxonomy ) {
+function ha_is_queryable_taxonomy( $taxonomy ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$object = is_string( $taxonomy ) ? get_taxonomy( $taxonomy ) : false;
 
 	return $object && ( $object->public || $object->publicly_queryable );
@@ -824,7 +824,7 @@ function ha_is_queryable_taxonomy( $taxonomy ) {
  * @param string $taxonomy
  * @return bool
  */
-function ha_is_valid_post_tab_query( $post_type, $taxonomy ) {
+function ha_is_valid_post_tab_query( $post_type, $taxonomy ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if ( ! is_string( $post_type ) || ! is_string( $taxonomy ) ) {
 		return false;
 	}
@@ -847,7 +847,7 @@ function ha_is_valid_post_tab_query( $post_type, $taxonomy ) {
  * @param string $meta_key
  * @return bool
  */
-function ha_is_displayable_meta_key( $meta_key ) {
+function ha_is_displayable_meta_key( $meta_key ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if ( ! is_string( $meta_key ) || '' === $meta_key ) {
 		return false;
 	}
@@ -865,10 +865,48 @@ function ha_is_displayable_meta_key( $meta_key ) {
  *
  * @return int
  */
-function ha_get_current_document_id() {
+function ha_get_current_document_id() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$document = \Elementor\Plugin::$instance->documents->get_current();
 
 	return (int) ( $document ? $document->get_main_id() : get_the_ID() );
+}
+
+/**
+ * Fixed window throttle for the public (nopriv) AJAX endpoints. A nonce that
+ * is printed on the front end does not limit who may call them or how often.
+ *
+ * @param string $bucket Endpoint name.
+ * @param int    $max    Requests allowed per visitor in one window.
+ * @param int    $window Seconds.
+ * @return bool False when the visitor is over the limit.
+ */
+function ha_rate_limit( $bucket, $max = 60, $window = MINUTE_IN_SECONDS ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- ha_ is the prefix of the plugin's global helper API.
+	// 0 turns the throttle off, e.g. when all visitors share a proxy IP.
+	$max = (int) apply_filters( 'happyaddons_rate_limit', $max, $bucket );
+
+	if ( $max < 1 ) {
+		return true;
+	}
+
+	$ip     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$packed = filter_var( $ip, FILTER_VALIDATE_IP ) ? inet_pton( $ip ) : '';
+
+	// An IPv6 visitor owns a whole /64.
+	if ( 16 === strlen( (string) $packed ) ) {
+		$packed = substr( $packed, 0, 8 );
+	}
+
+	// The window number is part of the key, so later hits cannot extend a window.
+	$key  = 'ha_rl_' . md5( $bucket . '|' . $packed . '|' . floor( time() / $window ) );
+	$hits = (int) get_transient( $key );
+
+	if ( $hits >= $max ) {
+		return false;
+	}
+
+	set_transient( $key, $hits + 1, $window );
+
+	return true;
 }
 
 /**
@@ -878,7 +916,7 @@ function ha_get_current_document_id() {
  * @param string $widget_id
  * @return string
  */
-function ha_widget_cache_id( $post_id, $widget_id ) {
+function ha_widget_cache_id( $post_id, $widget_id ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	return absint( $post_id ) . '_' . ha_safe_element_id( $widget_id );
 }
 
@@ -888,7 +926,7 @@ function ha_widget_cache_id( $post_id, $widget_id ) {
  * @param int $post_id
  * @return bool
  */
-function ha_can_view_widget_post( $post_id ) {
+function ha_can_view_widget_post( $post_id ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$post_id = absint( $post_id );
 
 	if ( ! $post_id || ! get_post( $post_id ) ) {
@@ -908,7 +946,7 @@ function ha_can_view_widget_post( $post_id ) {
  * @param int $post_id
  * @return bool
  */
-function ha_can_use_global_credentials( $post_id ) {
+function ha_can_use_global_credentials( $post_id ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	$author_id  = (int) get_post_field( 'post_author', absint( $post_id ) );
 	$capability = apply_filters( 'happyaddons_global_credentials_capability', 'publish_pages' );
 
@@ -922,7 +960,7 @@ function ha_can_use_global_credentials( $post_id ) {
  * @param mixed  $value
  * @param int    $expiration
  */
-function ha_set_transient_if_changed( $key, $value, $expiration ) {
+function ha_set_transient_if_changed( $key, $value, $expiration ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if ( get_transient( $key ) !== $value ) {
 		set_transient( $key, $value, $expiration );
 	}
@@ -935,7 +973,7 @@ function ha_set_transient_if_changed( $key, $value, $expiration ) {
  * @param string $css_declaration
  * @return bool
  */
-function ha_kses_disallow_overlay_css( $allow_css, $css_declaration ) {
+function ha_kses_disallow_overlay_css( $allow_css, $css_declaration ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	if ( preg_match( '/^\s*position\s*:/i', $css_declaration )
 		&& ! preg_match( '/^\s*position\s*:\s*(static|relative|absolute|inherit|initial|unset)\s*(!\s*important\s*)?$/i', $css_declaration ) ) {
 		return false;
@@ -951,7 +989,7 @@ function ha_kses_disallow_overlay_css( $allow_css, $css_declaration ) {
  * @param string $level
  * @return string
  */
-function ha_kses_restricted( $string, $level ) {
+function ha_kses_restricted( $string, $level ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- public ha_ API, renaming would break callers.
 	add_filter( 'safecss_filter_attr_allow_css', 'ha_kses_disallow_overlay_css', 10, 2 );
 	$output = wp_kses( $string, ha_get_allowed_html_tags( $level ) );
 	remove_filter( 'safecss_filter_attr_allow_css', 'ha_kses_disallow_overlay_css', 10 );

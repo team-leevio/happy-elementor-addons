@@ -5,11 +5,10 @@ import gulpCsso from "gulp-csso";
 import gulpRename from "gulp-rename";
 import gulpBabel from "gulp-babel";
 import gulpUglify from "gulp-uglify";
-import gulpCsscomb from "gulp-csscomb";
 import gulpAutoPrefixer from "gulp-autoprefixer";
-import gulpPlumberNotifier from "gulp-plumber-notifier";
+import gulpPlumber from "gulp-plumber";
 import gulpConcat from "gulp-concat";
-import gulpClean from "gulp-clean";
+import { deleteAsync as del } from "del";
 import gulpZip from "gulp-zip";
 import fs from "fs";
 import through from "through2";
@@ -73,8 +72,6 @@ const atomicJSDir = "assets/dev/js/atomic/";
 // closure, the last closes it), and the editor script is built on its own.
 const atomicRuntimeJSFiles = [
 	"core",
-	"appearing-image-animation",
-	"text-animation",
 	"lifecycle",
 ].map((name) => atomicJSDir + name + ".js");
 const atomicEditorJSFile = atomicJSDir + "editor.js";
@@ -89,7 +86,6 @@ const buildSrcFiles = [
 	"!./dist/*",
 	"!./**/_*/",
 	"!./node_modules/**",
-	"!./.csscomb.json",
 	"!./.distignore",
 	"!./.editorconfig",
 	"!./.vscode/**",
@@ -120,10 +116,9 @@ const atomicSassFiles = "assets/dev/sass/atomic/**/*.scss";
 
 function makeFrontendCSS() {
 	return src([frontendSassFiles, "!" + atomicSassFiles])
-		.pipe(gulpPlumberNotifier())
+		.pipe(gulpPlumber())
 		.pipe(compileSass())
 		.pipe(gulpAutoPrefixer(AUTOPREFIXER_BROWSERS))
-		.pipe(gulpCsscomb())
 		.pipe(gulpCsso())
 		.pipe(gulpRename({ suffix: ".min" }))
 		.pipe(dest("assets/css/widgets"))
@@ -135,7 +130,7 @@ function makeFrontendCSS() {
 
 function makeAtomicCSS() {
 	return src(atomicSassFiles)
-		.pipe(gulpPlumberNotifier())
+		.pipe(gulpPlumber())
 		.pipe(compileSass())
 		.pipe(gulpAutoPrefixer(AUTOPREFIXER_BROWSERS))
 		// Unminified copy too: Atomic_Manager::register_assets() asks for it while SCRIPT_DEBUG is on.
@@ -147,10 +142,9 @@ function makeAtomicCSS() {
 
 function makeBackendCSS() {
 	return src(backendSassFiles)
-		.pipe(gulpPlumberNotifier())
+		.pipe(gulpPlumber())
 		.pipe(compileSass())
 		.pipe(gulpAutoPrefixer(AUTOPREFIXER_BROWSERS))
-		.pipe(gulpCsscomb())
 		.pipe(dest("assets/admin/css"))
 		.pipe(gulpCsso())
 		.pipe(gulpRename({ suffix: ".min" }))
@@ -159,7 +153,7 @@ function makeBackendCSS() {
 
 function makeFrontendJS() {
 	return src(frontendJSFiles)
-		.pipe(gulpPlumberNotifier())
+		.pipe(gulpPlumber())
 		.pipe(
 			gulpBabel({
 				presets: ["@babel/env"],
@@ -187,7 +181,7 @@ function minifyJS(stream) {
 function makeAtomicRuntimeJS() {
 	return minifyJS(
 		src(atomicRuntimeJSFiles)
-			.pipe(gulpPlumberNotifier())
+			.pipe(gulpPlumber())
 			.pipe(gulpConcat("happy-addons-atomic.js")),
 	);
 }
@@ -195,7 +189,7 @@ function makeAtomicRuntimeJS() {
 function makeAtomicEditorJS() {
 	return minifyJS(
 		src(atomicEditorJSFile)
-			.pipe(gulpPlumberNotifier())
+			.pipe(gulpPlumber())
 			.pipe(gulpRename("happy-atomic-editor.js")),
 	);
 }
@@ -204,7 +198,7 @@ const makeAtomicJS = series(makeAtomicRuntimeJS, makeAtomicEditorJS);
 
 function makeBackendJS() {
 	return src(backendJSFiles)
-		.pipe(gulpPlumberNotifier())
+		.pipe(gulpPlumber())
 		.pipe(
 			gulpBabel({
 				presets: ["@babel/env"],
@@ -232,30 +226,21 @@ function startWatching() {
 	watch(backendJSFiles, makeBackendJS);
 }
 
-function deleteOld__old() {
-	return src(["assets/css", "assets/admin", "assets/js"], {
-		read: false,
-	}).pipe(gulpClean({ force: true }));
-}
-
 function deleteOld() {
 	const paths = ["assets/css", "assets/admin", "assets/js"];
-
-	// Filter paths that exist
 	const existingPaths = paths.filter((path) => fs.existsSync(path));
 
-	if (existingPaths.length > 0) {
-		return src(existingPaths, {
-			read: false,
-		}).pipe(gulpClean({ force: true }));
-	} else {
+	if (existingPaths.length === 0) {
 		console.log("No paths exist to clean.");
-		return Promise.resolve(); // Return a resolved promise to avoid breaking the Gulp task chain
+		return Promise.resolve();
 	}
+
+	return del(existingPaths, { force: true });
 }
 
 function buildZip() {
-	return src(buildSrcFiles, { base: "./" })
+	// encoding: false keeps images and fonts byte-for-byte; gulp 5 decodes as UTF-8 by default.
+	return src(buildSrcFiles, { base: "./", encoding: false })
 		.pipe(
 			gulpRename(function (file) {
 				file.dirname = packageName + "/" + file.dirname;
@@ -266,14 +251,11 @@ function buildZip() {
 }
 
 function buildRelease() {
-	return src(buildSrcFiles).pipe(dest("./dist/build"));
+	return src(buildSrcFiles, { encoding: false }).pipe(dest("./dist/build"));
 }
 
 function deleteBuild() {
-	return src(["./dist"], {
-		read: false,
-		allowEmpty: true,
-	}).pipe(gulpClean({ force: true }));
+	return del(["./dist"], { force: true });
 }
 
 export const build = series(

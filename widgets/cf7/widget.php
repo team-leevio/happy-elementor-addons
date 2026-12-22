@@ -68,7 +68,7 @@ class CF7 extends Base {
                 [
                     'type' => Controls_Manager::RAW_HTML,
                     'raw' => sprintf(
-                        __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
+                        /* translators: %2$s: dynamic value, %1$s: dynamic value, %1$s: dynamic value */ __( 'Hello %2$s, looks like %1$s is missing in your site. Please click on the link below and install/activate %1$s. Make sure to refresh this page after installation or activation.', 'happy-elementor-addons' ),
                         '<a href="'.esc_url( admin_url( 'plugin-install.php?s=Contact+Form+7&tab=search&type=term' ) )
                         .'" target="_blank" rel="noopener">Contact Form 7</a>',
                         ha_get_current_user_display_name()
@@ -93,7 +93,7 @@ class CF7 extends Base {
 					'label' => __( 'Select Your Form', 'happy-elementor-addons' ),
 					'type' => Controls_Manager::SELECT,
 					'label_block' => true,
-					'options' => ['' => __( '', 'happy-elementor-addons' ) ] + \ha_get_cf7_forms(),
+					'options' => ['' => '' ] + \ha_get_cf7_forms(),
 				]
 			);
 
@@ -306,7 +306,7 @@ class CF7 extends Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'field_focus_box_shadow',
-                'exclude' => [
+                'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
                     'box_shadow_position',
                 ],
                 'selector' => '{{WRAPPER}} .wpcf7-form-control:not(.wpcf7-submit):focus',
@@ -563,9 +563,9 @@ class CF7 extends Base {
 
         if ( ! empty( $settings['form_id'] ) ) {
             // Translate the form ID to the current language (returns the original ID when WPML is inactive)
-            $form_id = apply_filters( 'wpml_object_id', $settings['form_id'], 'wpcf7_contact_form', true );
+            $form_id = apply_filters( 'wpml_object_id', $settings['form_id'], 'wpcf7_contact_form', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core, Elementor or WPML hook.
 
-            echo ha_do_shortcode( 'contact-form-7', [
+            echo ha_do_shortcode( 'contact-form-7', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup rendered by the form plugin shortcode.
                 'id' => $form_id,
                 'html_class' => 'ha-cf7-form ' . ha_sanitize_html_class_param( $settings['html_class'] ),
             ] );

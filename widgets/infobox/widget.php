@@ -148,7 +148,7 @@ namespace Happy_Addons\Elementor\Widget;
                     'Paste icon code from <a target="_blank" href="%1$s">lordicon.com</a> <br /><br /> <a target="_blank" href="%2$s">Learn how to get Lordicon CDN</a><br><br>
                 Example: https://cdn.lordicon.com/lupuorrc.json', esc_url('https://lordicon.com/'), esc_url('https://happyaddons.com/docs/happy-addons-for-elementor/widgets/lord-icon')
                 ),
-                'default'     => 'https://cdn.lordicon.com/lupuorrc.json',
+                'default'     => HAPPY_ADDONS_ASSETS . 'lottie/lupuorrc.json',
                 'condition'   => [
 					'icon_method' => 'cdn',
 					'type' => 'lordicon',
@@ -195,7 +195,7 @@ namespace Happy_Addons\Elementor\Widget;
 				'name' => 'thumbnail',
 				'default' => 'medium_large',
 				'separator' => 'none',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'full',
 					'custom',
 					'large',
@@ -838,7 +838,7 @@ namespace Happy_Addons\Elementor\Widget;
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'media_box_shadow',
-				'exclude' => [
+				'exclude' => [ // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor group control option, not a post query.
 					'box_shadow_position',
 				],
 				'selector' => '{{WRAPPER}} .ha-infobox-figure--image img, {{WRAPPER}} .ha-infobox-figure--icon'
@@ -1389,7 +1389,7 @@ namespace Happy_Addons\Elementor\Widget;
 			$settings['hover_animation'] = 'disable-animation'; // hack to prevent image hover animation
 			?>
 			<figure class="ha-infobox-figure ha-infobox-figure--image">
-				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); ?>
+				<?php echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the image markup. ?>
 			</figure>
 	<?php elseif( isset( $settings['type'] ) && 'lordicon' === $settings['type'] ) : ?>
 		<?php if ( ! empty( $json_url ) ) : ?>
@@ -1414,16 +1414,16 @@ namespace Happy_Addons\Elementor\Widget;
 			<?php
 			if ( $settings['title' ] ) :
 				printf( '<%1$s %2$s>%3$s</%1$s>',
-					ha_escape_tags( $settings['title_tag'], 'h2' ),
-					$this->get_render_attribute_string( 'title' ),
-					ha_kses_basic( $settings['title' ] )
+					ha_escape_tags( $settings['title_tag'], 'h2' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_escape_tags() returns only a whitelisted tag name.
+					$this->get_render_attribute_string( 'title' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes escaped by Elementor.
+					ha_kses_basic( $settings['title' ] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_basic() filters through wp_kses().
 				);
 			endif;
 			?>
 
 			<?php if ( $settings['description'] ) : ?>
 				<div <?php $this->print_render_attribute_string( 'description' ); ?>>
-					<p><?php echo ha_kses_intermediate( $settings['description'] ); ?></p>
+					<p><?php echo ha_kses_intermediate( $settings['description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ha_kses_intermediate() filters through wp_kses(). ?></p>
 				</div>
 			<?php endif; ?>
 

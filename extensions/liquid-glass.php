@@ -71,7 +71,7 @@ class Liquid_Glass {
 		$element->start_controls_section(
 			'_ha_liquid_glass_section',
 			[
-				'label' => esc_html__('Liquid Glass', 'happy-addons-pro') . ha_get_section_icon(),
+				'label' => esc_html__('Liquid Glass', 'happy-elementor-addons') . ha_get_section_icon(),
 				'tab'   => $tab,
 			]
 		);
@@ -87,7 +87,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_switcher',
 			[
-				'label'        => __('Enable Liquid Glass', 'happy-addons-pro'),
+				'label'        => __('Enable Liquid Glass', 'happy-elementor-addons'),
 				'type'         => Controls_Manager::SWITCHER,
 				'prefix_class' => 'ha-lg-',
 				'render_type'  => 'template',
@@ -128,45 +128,45 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_preset',
 			[
-				'label'       => __('Effect Preset', 'happy-addons-pro'),
-				'description' => __('Tip: Use a semi-transparent background to see the effect clearly.', 'happy-addons-pro'),
+				'label'       => __('Effect Preset', 'happy-elementor-addons'),
+				'description' => __('Tip: Use a semi-transparent background to see the effect clearly.', 'happy-elementor-addons'),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'abyss-glass',
 				'options' => [
-					'abyss-glass'       => __('Abyss Glass', 'happy-addons-pro'),
-					'aqua-warp'         => __('Aqua Warp', 'happy-addons-pro'),
-					'bubble-glass'      => __('Bubble Glass', 'happy-addons-pro'),
-					'bubble-lens'       => __('Bubble Lens', 'happy-addons-pro'),
-					'cascade-ripple'    => __('Cascade Ripple', 'happy-addons-pro'),
-					'diamond-dust'      => __('Diamond Dust', 'happy-addons-pro'),
-					'drop-water'        => __('Drop Water', 'happy-addons-pro'),
-					'distorted-prism'   => __('Distorted Prism', 'happy-addons-pro'),
-					'fine-crystal'      => __('Fine Crystal', 'happy-addons-pro'),
-					'frozen-glass'      => __('Frozen Glass', 'happy-addons-pro'),
-					'gentle-wave'       => __('Gentle Wave', 'happy-addons-pro'),
-					'glass-fiber'       => __('Glass Fiber', 'happy-addons-pro'),
-					'holographic-glass' => __('Holographic Glass', 'happy-addons-pro'),
-					'ice-crystal'       => __('Ice Crystal', 'happy-addons-pro'),
-					'jelly-blob'        => __('Jelly Blob', 'happy-addons-pro'),
-					'jelly-surface'     => __('Jelly Surface', 'happy-addons-pro'),
-					'lateral-surge'     => __('Lateral Surge', 'happy-addons-pro'),
-					'lava-flow'         => __('Lava Flow', 'happy-addons-pro'),
-					'liquid-lens'       => __('Liquid Lens', 'happy-addons-pro'),
-					'macos-glass'       => __('macOS Glass', 'happy-addons-pro'),
-					'magnifier-lens'    => __('Magnifier Lens', 'happy-addons-pro'),
-					'melted-glass'      => __('Melted Glass', 'happy-addons-pro'),
-					'micro-frost'       => __('Micro Frost', 'happy-addons-pro'),
-					'ocean-current'     => __('Ocean Current', 'happy-addons-pro'),
-					'prism-cut'         => __('Prism Cut', 'happy-addons-pro'),
-					'rain-streak'       => __('Rain Streak', 'happy-addons-pro'),
-					'tempest-glass'     => __('Tempest Glass', 'happy-addons-pro'),
-					'thai-frost'        => __('Thai Frost', 'happy-addons-pro'),
-					'thai-frost-2'      => __('Thai Frost 2', 'happy-addons-pro'),
-					'turbulent-warp'    => __('Turbulent Warp', 'happy-addons-pro'),
-					'ultra-lens'        => __('Ultra Lens', 'happy-addons-pro'),
-					'viscous-gel'       => __('Viscous Gel', 'happy-addons-pro'),
-					'wavy-water'        => __('Wavy Water', 'happy-addons-pro'),
-					'custom'            => __('Custom', 'happy-addons-pro'),
+					'abyss-glass'       => __('Abyss Glass', 'happy-elementor-addons'),
+					'aqua-warp'         => __('Aqua Warp', 'happy-elementor-addons'),
+					'bubble-glass'      => __('Bubble Glass', 'happy-elementor-addons'),
+					'bubble-lens'       => __('Bubble Lens', 'happy-elementor-addons'),
+					'cascade-ripple'    => __('Cascade Ripple', 'happy-elementor-addons'),
+					'diamond-dust'      => __('Diamond Dust', 'happy-elementor-addons'),
+					'drop-water'        => __('Drop Water', 'happy-elementor-addons'),
+					'distorted-prism'   => __('Distorted Prism', 'happy-elementor-addons'),
+					'fine-crystal'      => __('Fine Crystal', 'happy-elementor-addons'),
+					'frozen-glass'      => __('Frozen Glass', 'happy-elementor-addons'),
+					'gentle-wave'       => __('Gentle Wave', 'happy-elementor-addons'),
+					'glass-fiber'       => __('Glass Fiber', 'happy-elementor-addons'),
+					'holographic-glass' => __('Holographic Glass', 'happy-elementor-addons'),
+					'ice-crystal'       => __('Ice Crystal', 'happy-elementor-addons'),
+					'jelly-blob'        => __('Jelly Blob', 'happy-elementor-addons'),
+					'jelly-surface'     => __('Jelly Surface', 'happy-elementor-addons'),
+					'lateral-surge'     => __('Lateral Surge', 'happy-elementor-addons'),
+					'lava-flow'         => __('Lava Flow', 'happy-elementor-addons'),
+					'liquid-lens'       => __('Liquid Lens', 'happy-elementor-addons'),
+					'macos-glass'       => __('macOS Glass', 'happy-elementor-addons'),
+					'magnifier-lens'    => __('Magnifier Lens', 'happy-elementor-addons'),
+					'melted-glass'      => __('Melted Glass', 'happy-elementor-addons'),
+					'micro-frost'       => __('Micro Frost', 'happy-elementor-addons'),
+					'ocean-current'     => __('Ocean Current', 'happy-elementor-addons'),
+					'prism-cut'         => __('Prism Cut', 'happy-elementor-addons'),
+					'rain-streak'       => __('Rain Streak', 'happy-elementor-addons'),
+					'tempest-glass'     => __('Tempest Glass', 'happy-elementor-addons'),
+					'thai-frost'        => __('Thai Frost', 'happy-elementor-addons'),
+					'thai-frost-2'      => __('Thai Frost 2', 'happy-elementor-addons'),
+					'turbulent-warp'    => __('Turbulent Warp', 'happy-elementor-addons'),
+					'ultra-lens'        => __('Ultra Lens', 'happy-elementor-addons'),
+					'viscous-gel'       => __('Viscous Gel', 'happy-elementor-addons'),
+					'wavy-water'        => __('Wavy Water', 'happy-elementor-addons'),
+					'custom'            => __('Custom', 'happy-elementor-addons'),
 				],
 				'prefix_class' => 'ha-lg-',
 				'render_type'  => 'template',
@@ -180,7 +180,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_frequency_x',
 			[
-				'label' => __('Frequency X', 'happy-addons-pro'),
+				'label' => __('Frequency X', 'happy-elementor-addons'),
 				'type' => Controls_Manager::NUMBER,
 				'default' => 0.006,
 				'step' => 0.001,
@@ -198,7 +198,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_frequency_y',
 			[
-				'label' => __('Frequency Y', 'happy-addons-pro'),
+				'label' => __('Frequency Y', 'happy-elementor-addons'),
 				'type' => Controls_Manager::NUMBER,
 				'default' => 0.006,
 				'step' => 0.001,
@@ -216,7 +216,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_scale',
 			[
-				'label' => __('Distortion Scale', 'happy-addons-pro'),
+				'label' => __('Distortion Scale', 'happy-elementor-addons'),
 				'type' => Controls_Manager::SLIDER,
 				'default' => [
 					'size' => 80,
@@ -241,7 +241,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_octaves',
 			[
-				'label' => __('Noise Octaves', 'happy-addons-pro'),
+				'label' => __('Noise Octaves', 'happy-elementor-addons'),
 				'type' => Controls_Manager::NUMBER,
 				'default' => 2,
 				'min' => 1,
@@ -260,7 +260,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_seed',
 			[
-				'label' => __('Random Seed', 'happy-addons-pro'),
+				'label' => __('Random Seed', 'happy-elementor-addons'),
 				'type' => Controls_Manager::NUMBER,
 				'default' => 92,
 				'min' => 1,
@@ -279,7 +279,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_x_channel',
 			[
-				'label' => __('X Channel', 'happy-addons-pro'),
+				'label' => __('X Channel', 'happy-elementor-addons'),
 				'type' => Controls_Manager::SELECT,
 				'default' => 'R',
 				'options' => [
@@ -302,7 +302,7 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_y_channel',
 			[
-				'label' => __('Y Channel', 'happy-addons-pro'),
+				'label' => __('Y Channel', 'happy-elementor-addons'),
 				'type' => Controls_Manager::SELECT,
 				'default' => 'G',
 				'options' => [
@@ -325,8 +325,8 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_std_deviation',
 			[
-				'label' => __('Blur Standard Deviation', 'happy-addons-pro'),
-				'description' => __('Controls the Gaussian blur applied to the noise before displacement.', 'happy-addons-pro'),
+				'label' => __('Blur Standard Deviation', 'happy-elementor-addons'),
+				'description' => __('Controls the Gaussian blur applied to the noise before displacement.', 'happy-elementor-addons'),
 				'type' => Controls_Manager::SLIDER,
 				'default' => [
 					'size' => 2,
@@ -355,8 +355,8 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_blur',
 			[
-				'label'       => __('Blur Strength', 'happy-addons-pro'),
-				'description' => __('Leave empty to use the default value of the selected preset.', 'happy-addons-pro'),
+				'label'       => __('Blur Strength', 'happy-elementor-addons'),
+				'description' => __('Leave empty to use the default value of the selected preset.', 'happy-elementor-addons'),
 				'type'        => Controls_Manager::SLIDER,
 				'range'       => [
 					'px' => [
@@ -377,27 +377,27 @@ class Liquid_Glass {
 		$element->add_control(
 			'ha_lg_shadow',
 			[
-				'label'       => __('Shadow', 'happy-addons-pro'),
+				'label'       => __('Shadow', 'happy-elementor-addons'),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'soft-glow',
 				'options'     => [
-					'none'         => __('None', 'happy-addons-pro'),
-					'soft-glow'    => __('Soft Glow', 'happy-addons-pro'),
-					'warm-glow'    => __('Warm Glow', 'happy-addons-pro'),
-					'bright-glow'  => __('Bright Glow', 'happy-addons-pro'),
-					'wide-bloom'   => __('Wide Bloom', 'happy-addons-pro'),
-					'deep-bloom'   => __('Deep Bloom', 'happy-addons-pro'),
-					'top-light'    => __('Top Light', 'happy-addons-pro'),
-					'bottom-light' => __('Bottom Light', 'happy-addons-pro'),
-					'top-fade'     => __('Top Fade', 'happy-addons-pro'),
-					'bottom-fade'  => __('Bottom Fade', 'happy-addons-pro'),
-					'top-edge'     => __('Top Edge', 'happy-addons-pro'),
-					'rim-light'    => __('Rim Light', 'happy-addons-pro'),
-					'inner-shadow' => __('Inner Shadow', 'happy-addons-pro'),
-					'spotlight'    => __('Spotlight', 'happy-addons-pro'),
-					'frost-edge'   => __('Frost Edge', 'happy-addons-pro'),
-					'vignette'     => __('Vignette', 'happy-addons-pro'),
-					'customs'       => __('Custom Shadow', 'happy-addons-pro'),
+					'none'         => __('None', 'happy-elementor-addons'),
+					'soft-glow'    => __('Soft Glow', 'happy-elementor-addons'),
+					'warm-glow'    => __('Warm Glow', 'happy-elementor-addons'),
+					'bright-glow'  => __('Bright Glow', 'happy-elementor-addons'),
+					'wide-bloom'   => __('Wide Bloom', 'happy-elementor-addons'),
+					'deep-bloom'   => __('Deep Bloom', 'happy-elementor-addons'),
+					'top-light'    => __('Top Light', 'happy-elementor-addons'),
+					'bottom-light' => __('Bottom Light', 'happy-elementor-addons'),
+					'top-fade'     => __('Top Fade', 'happy-elementor-addons'),
+					'bottom-fade'  => __('Bottom Fade', 'happy-elementor-addons'),
+					'top-edge'     => __('Top Edge', 'happy-elementor-addons'),
+					'rim-light'    => __('Rim Light', 'happy-elementor-addons'),
+					'inner-shadow' => __('Inner Shadow', 'happy-elementor-addons'),
+					'spotlight'    => __('Spotlight', 'happy-elementor-addons'),
+					'frost-edge'   => __('Frost Edge', 'happy-elementor-addons'),
+					'vignette'     => __('Vignette', 'happy-elementor-addons'),
+					'customs'       => __('Custom Shadow', 'happy-elementor-addons'),
 				],
 				'prefix_class' => 'ha-lg-',
 				'condition'    => [
@@ -432,7 +432,7 @@ class Liquid_Glass {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'      => 'ha_lg_shadow_custom',
-				'label'     => __('Custom Shadow', 'happy-addons-pro'),
+				'label'     => __('Custom Shadow', 'happy-elementor-addons'),
 				'fields_options' => [
 					'box_shadow' => [
 						'default' => [
@@ -457,7 +457,7 @@ class Liquid_Glass {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'ha_lg_border',
-				'label'    => __('Border', 'happy-addons-pro'),
+				'label'    => __('Border', 'happy-elementor-addons'),
 				'selector' => '{{WRAPPER}}',
 				'condition' => [
 					'ha_lg_switcher' => 'yes',
@@ -468,7 +468,7 @@ class Liquid_Glass {
 		$element->add_responsive_control(
 			'ha_lg_border_radius',
 			[
-				'label'      => __('Border Radius', 'happy-addons-pro'),
+				'label'      => __('Border Radius', 'happy-elementor-addons'),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', '%', 'em'],
 				'selectors'  => [

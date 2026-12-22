@@ -281,7 +281,7 @@ class Post_Excerpt extends Base {
 		$new_tab = $settings['read_more_new_tab'];
 
 		if ( post_password_required( $post->ID ) ) {
-			echo get_the_password_form( $post->ID );
+			echo get_the_password_form( $post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core form markup.
 			return;
 		}
 
@@ -289,9 +289,9 @@ class Post_Excerpt extends Base {
 			printf(
 				'<div %s>%s</div>',
 				'style="margin: 1rem;padding: 1rem 1.25rem;border-left: 5px solid #f5c848;color: #856404;background-color: #fff3cd;"',
-				__( 'This content is for design purpose only. It won\'t be shown in the frontend.', 'happy-elementor-addons' )
+				esc_html__( 'This content is for design purpose only. It won\'t be shown in the frontend.', 'happy-elementor-addons' )
 				);
-			echo '<p>'.wp_trim_words('Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.', $length).'</p>';
+			echo '<p>'.esc_html(wp_trim_words('Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.', $length)).'</p>';
 			if ( $read_more_text ) {
 				printf(
 					'<div class="%1$s"><a href="%2$s" target="%3$s">%4$s</a></div>',
@@ -303,7 +303,7 @@ class Post_Excerpt extends Base {
 			}
 		}
 		else {
-			echo apply_filters( 'the_excerpt', wp_trim_words(get_the_excerpt(), $length) );
+			echo apply_filters( 'the_excerpt', wp_trim_words(get_the_excerpt(), $length) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core content filter output is HTML by design; core, Elementor or WPML hook.
 			if ( $read_more_text ) {
 				printf(
 					'<div class="%1$s"><a href="%2$s" target="%3$s">%4$s</a></div>',

@@ -784,7 +784,7 @@ class Social_Share extends Base {
 
 						if ( 'icon_and_text' == $network_view ) {
 							?>
-							<i class="<?=$ico_library?> fa-<?php echo esc_attr( $social_media_name ); ?>" aria-hidden="true"></i>
+							<i class="<?php echo esc_attr( $ico_library ); ?> fa-<?php echo esc_attr( $social_media_name ); ?>" aria-hidden="true"></i>
 							<?php
 							if ( ! empty( $share_on_text ) && '' != $share_on_text ) {
 								printf( "<span class='ha-share-label'>%s</span>", esc_html( $share_on_text ) );
@@ -792,7 +792,7 @@ class Social_Share extends Base {
 						}
 						if ( 'icon_only' == $network_view ) {
 							?>
-							<i class="<?=$ico_library?> fa-<?php echo esc_attr( $social_media_name ); ?>" aria-hidden="true"></i>
+							<i class="<?php echo esc_attr( $ico_library ); ?> fa-<?php echo esc_attr( $social_media_name ); ?>" aria-hidden="true"></i>
 							<?php
 						}
 						if ( 'text_only' == $network_view ) {
