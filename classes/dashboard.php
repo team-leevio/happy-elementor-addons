@@ -288,6 +288,8 @@ class Dashboard {
                 'action' => self::WIDGETS_NONCE,
                 'saveChangesLabel' => esc_html__( 'Save Changes', 'happy-elementor-addons' ),
                 'savedLabel' => esc_html__( 'Changes Saved', 'happy-elementor-addons' ),
+                'noFreeInSection' => esc_html__( 'There is nothing free in this section. Everything here is Pro, you will find it under the Pro filter.', 'happy-elementor-addons' ),
+                'noProInSection' => esc_html__( 'There is nothing Pro in this section. Everything here is free, you will find it under the Free filter.', 'happy-elementor-addons' ),
             ]
         );
     }
@@ -325,6 +327,8 @@ class Dashboard {
 		$widgets = self::get_widgets();
 		array_walk($widgets, function($item, $key){
 			$item["cat"] = isset($item["cat"]) ? $item["cat"] : 'general'; // this code will be remove after next 2 release
+			// Pro registers some categories by label ("Easy Digital Downloads"), use one slug per group.
+			$item["cat"] = str_replace( ' ', '-', strtolower( $item["cat"] ) );
 		    self::$catwise_widget_map[$item["cat"]][$key] = [
 		        'demo' => isset($item["demo"])? $item["demo"]: '',
 		        'title' => $item["title"],

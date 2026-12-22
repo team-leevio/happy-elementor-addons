@@ -37,6 +37,15 @@ if ( ! ha_has_pro() && ! empty( absint( $total_widgets_count ) ) ) {
     </div>
 
     <div class="ha-dashboard-widgets ha-dashboard-widgets--tab">
+        <?php /* Shown by the Free / Pro filter when it leaves nothing to list. */ ?>
+        <div class="ha-filter-empty" data-filter="free" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'All widgets are Pro', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no free widgets. You will find them under the Pro filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
+        <div class="ha-filter-empty" data-filter="pro" style="display:none;width:100%;padding:60px 20px;text-align:center;">
+            <h3><?php esc_html_e( 'No Pro widgets', 'happy-elementor-addons' ); ?></h3>
+            <p><?php esc_html_e( 'There are no Pro widgets. You will find them under the Free filter.', 'happy-elementor-addons' ); ?></p>
+        </div>
         <?php if ( ! empty( $gsap_widgets ) ) : ?>
             <h2 class="ha-gsap-heading" style="width: 100%; margin-left: 10px;"><?php esc_html_e( 'Animation Widgets', 'happy-elementor-addons' ); ?></h2>
             <?php foreach ( $gsap_widgets as $widget_key => $widget_data ) :

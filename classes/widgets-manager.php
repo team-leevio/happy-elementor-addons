@@ -243,14 +243,14 @@ class Widgets_Manager {
 				'demo'      => '',
 			],
 			'edd-category-carousel'     => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Category Carousel', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Category-Carousel',
 				'is_pro' => true,
 				'demo'      => '',
 			],
 			'edd-category-grid'         => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Category Grid', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Category-Carousel',
 				'is_pro' => true,
@@ -278,14 +278,14 @@ class Widgets_Manager {
 				'demo'      => '',
 			],
 			'edd-product-carousel'      => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Product Carousel', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Product-Carousel',
 				'is_pro' => true,
 				'demo'      => '',
 			],
 			'edd-product-grid'          => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Product Grid', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-product-grid',
 				'is_pro' => true,
@@ -306,7 +306,7 @@ class Widgets_Manager {
 				'demo'      => '',
 			],
 			'edd-single-product'        => [
-				'cat'    => 'Easy Digital Downloads',
+				'cat'    => 'easy-digital-downloads',
 				'title'  => __('EDD Single Product', 'happy-elementor-addons'),
 				'icon'   => 'hm hm-Category-Carousel',
 				'is_pro' => true,
