@@ -1,15 +1,13 @@
-= 4.0.0 - 22 December 2026 =
+= 4.0.0 - December 22, 2026 =
 
-- Update: Updated build dependencies.
-- Update: Improved WordPress.org directory guideline compliance, security, compatibility, and overall plugin standards.
-- Update: Removed the GPL-incompatible GSAP animation libraries. The Text Scroll, SVG Line Draw and Image Cycle widgets and the Appearing Image Animation, Text Animation and Happy Mouse Cursor features now come with Happy Addons Pro.
-- Update: Replaced Magnific Popup with an in-house lightbox, and TweenMax in the Liquid Hover Image effect with an in-house tween.
-- Update: Updated bundled libraries (FullCalendar 6, Chart.js, Isotope, three.js, anime.js, Appsero client) and bundled all previously CDN-loaded assets locally.
-- Update: Documented the external services the plugin connects to.
-- Fix: Review links now open the full reviews page, and the setup wizard clearly lists the shared diagnostic data before opt-in.
-- Fix: Resolved internationalization, heredoc, PHP short tag, and cross-filesystem filename issues.
-- Fix: Resolved additional stored XSS vulnerabilities across widgets.
-- Fix: Fixed an unauthenticated arbitrary shortcode execution vulnerability in the Post Comments Widget.
+- Update: Updated build dependencies and improved WordPress.org compliance, security, and compatibility and overall plugin standards.
+- Update: Moved GSAP-dependent widgets and features to Happy Addons Pro to ensure GPL compliance.
+- Update: Replaced Magnific Popup and TweenMax dependencies with in-house implementations.
+- Update: Updated bundled libraries and replaced externally loaded CDN assets with local assets.
+- Update: Added external service disclosures and improved setup wizard transparency.
+- Fix: Improved review links, internationalization, PHP compatibility, and cross-platform filename handling.
+- Fix: Resolved stored XSS vulnerabilities across multiple widgets.
+- Security Fix: Fixed unauthenticated arbitrary shortcode execution in the Post Comments widget.
 
 = 3.54.1 - 07 December 2026 =
 
