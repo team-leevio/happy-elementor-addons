@@ -10,7 +10,7 @@ Tested up to: 7.2
 Stable tag: 4.0.0
 Requires PHP: 8.1
 Requires Plugins: elementor
-License: GPLv2 or later
+License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 HappyAddons packs Header Footer Builder, Megamenu, Single Post, Archive Page, & 500+ Ready Templates into one powerful Elementor Addons plugin.
@@ -18,7 +18,7 @@ HappyAddons packs Header Footer Builder, Megamenu, Single Post, Archive Page, & 
 
 == Description ==
 
-[HappyAddons](https://happyaddons.com/) is a comprehensive Elementor addons with **160 Free & Pro Elementor Widgets, 40+ advanced Features, GSAP animations**, a **Free Theme Builder**, **500+ Section Blocks, 100+ Full Page Templates**, and **650+ Design Presets**. You can build websites faster with everything you need in one place.
+[HappyAddons](https://happyaddons.com/) is a comprehensive Elementor addons with **158 Free & Pro Elementor Widgets, 35+ advanced Features, Happy Animations**, a **Free Theme Builder**, **500+ Section Blocks, 100+ Full Page Templates**, and **650+ Design Presets**. You can build websites faster with everything you need in one place.
 
 [youtube https://youtu.be/EBlm9nMYu58?si=833ZxwE5II3eLw82]
 
@@ -28,36 +28,24 @@ HappyAddons includes a full Theme Builder by which you can build Header, Footer,
 
 [Demo](https://happyaddons.com/elementor-widgets/) | [Docs](https://happyaddons.com/docs/) | [Videos](https://www.youtube.com/channel/UC1-e7ewkKB1Dao1U90QFQFA) | [Support](https://happyaddons.com/happy-support/) | [IdeaSharing](https://happyaddons.com/roadmaps/#ideas) | [FacebookGroup](https://www.facebook.com/groups/HappyAddonsCommunity) | [Get Pro](https://happyaddons.com/pricing/)
 
-## GSAP Animation Pack - Cinematic Motion for Elementor (Pro)
-With the GSAP Pack, you can create various complex animations natively in Elementor without any coding.
+##🔑 Key Highlights
+–   12 Million+ Downloads 
+–   Happy Animation Pack (Pro)
+–   155+ Free & Pro Widgets - More widgets than any competitor at this price tier
+–   35+ top-notch features
+–   Free Theme Builder
+–   400+ Design Presets - Professional designs applied in one click, fully customizable
+–   448+ Section Blocks & 100+ Full Page Templates - Start any site in minutes
+–   No extra loading - Enable only the widgets you need, keep your site fast
+–   Works with any WordPress theme
+–   Expert support available 24/7
+
+## Happy Animation Pack (Pro) - Cinematic Motion for Elementor
+With the Happy Animation Pack, you can create various complex animations natively in Elementor without any coding.
 
 [youtube https://youtu.be/CTdIorOTcSY?si=dUt_5jwHxzHH8XI_]
 
-##🎞️ GSAP Animation Features (Pro)
-* **[Global Animation](https://demo-x.happyaddons.com/global-animation/)**: Animate opacity, position, scale, rotation, blur, skew, flip, perspective, and 25+ more properties on any widget — with scroll trigger and scrubbing support
-* **[Marquee](https://demo-x.happyaddons.com/marquee/)**: Add infinite scrolling ticker sections — control direction, speed, and pause on hover
-* **[Image Trail](https://demo-x.happyaddons.com/image-trail/)**: Make images follow the user's cursor in a captivating trail effect
-* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it — powered by GSAP ScrollTrigger
-* **[Appearing Image Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Reveal images on scroll with cinematic Reveal, Tiles Reveal, and Corner Reveal effects
-* **[Text Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Animate headings letter-by-letter or word-by-word using GSAP SplitText
-* **[Horizontal Scroll](https://demo-x.happyaddons.com/horizzontal-scroll/)**: Break the vertical barrier with sideways scroll sections, like the best agency sites
-* **[Happy Mouse Cursor](https://demo-x.happyaddons.com/custom-mouse-cursor-feature-demo/)**: Add custom cursor effects with blur mode and liquid flow features.
-
-[youtube https://youtu.be/4TBcmLl0e9A?si=ozouzUnC9Zq6ymZ2]
-
-##🎞️ GSAP Animation Widgets (Pro)
-* **[Stacked Card](https://demo-x.happyaddons.com/stacked-card/)**: Layer cards on top of each other and peel them away as users scroll down
-* **[Dropping Elements](https://demo-x.happyaddons.com/dropping-elements/)**: Drop images, icons, and shapes from above with real gravity and bounce physics
-* **[Image Cycle](https://demo-x.happyaddons.com/image-cycle/)**: Display images rotating in a circular orbit with animated headings and entrance effects
-* **[GSAP SVG Draw](https://demo-x.happyaddons.com/gsap-svg-draw/)**: Animate SVG paths to draw themselves stroke-by-stroke on scroll
-* **[SVG Morphing](https://demo-x.happyaddons.com/svg-morphing/)**: Smoothly morph one SVG shape into another using GSAP MorphSVG
-* **[Text Scroll](https://demo-x.happyaddons.com/text-scroll-widget-demo/)**: Horizontally scrolling marquee-style text
-* **[SVG Line Draw](https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/)**: Horizontally scrolling marquee-style text
-
-[youtube https://youtu.be/EiRmmfdWu5Q?si=f9wjgkdLDoVZqVYF]
-
-## 70+ Free Elementor Widgets
-HappyAddons free version includes 70+ Elementor widgets, a full Theme Builder, and more - all at zero cost. We've grouped them into a few categories below to help you quickly find the ones you need.
+## 65+ Free Elementor Widgets
 
 ##🧩 General - Core building widgets for every type of page
 * **[Visual Tabs](https://demo-x.happyaddons.com/visual-tabs-demo/)**: Sticky left navigation that highlights the active tab as users scroll through
@@ -68,19 +56,11 @@ HappyAddons free version includes 70+ Elementor widgets, a full Theme Builder, a
 * **[Card](https://demo.happyaddons.com/elementor-card-widget-demo/)**: Showcase products, articles, and news with image, text, and badge in one widget
 * **[Team Member](https://demo.happyaddons.com/elementor-team-member-widget-demo/)**: Introduce your team with photos, roles, bios, and social links
 * **[Dual Button](https://demo.happyaddons.com/elementor-dual-button-widget-demo/)**: Two CTA buttons in a single, styled container
+* **[Calendly](https://demo.happyaddons.com/elementor-calendly-widget-demo/)**: Schedule meetings with Calendly
 * **[Skill Bars](https://demo.happyaddons.com/elementor-skill-bars-widget-demo/)**: Animated progress bars to showcase skills or completion rates
 * **[Review](https://demo.happyaddons.com/elementor-review-widget-demo/)**: Star-rated testimonial blocks with image and text
 * **[Testimonial](https://demo.happyaddons.com/elementor-testimonial-widget-demo/)**: Client feedback sections in multiple layout styles
 * **[Logo Grid](https://demo.happyaddons.com/elementor-logo-grid-widget-demo)**: Display client or partner logos in a clean grid
-* **[Justified Grid](https://demo.happyaddons.com/elementor-justified-grid-widget-demo/)**: Isotope-style photo galleries with filtering
-* **[Image Grid](https://demo.happyaddons.com/elementor-image-grid-widget-demo/)**: Simple, stylish image grid layouts
-* **[Comparison Table](https://demo.happyaddons.com/elementor-comparison-table-widget-demo/)**: Side-by-side comparisons for products, plans, or services
-* **[Content Switcher](https://demo.happyaddons.com/elementor-content-switcher-demo/)**: Toggle between two sections or pricing plans
-* **[Post Tab](https://demo.happyaddons.com/elementor-post-tab-widget-demo/)**: Showcase posts within tabs
-* **[Post List](https://demo.happyaddons.com/elementor-post-list-widget-demo/)**: List any posts
-* **[Image Stack Group](https://demo.happyaddons.com/elementor-image-stack-group-demo/)**: Show images in a stack group
-* **[Photo Stack](https://demo.happyaddons.com/elementor-photo-stack-widget-demo/)**: Create a critical layout of Image stacks
-* **[Lord Icon](https://demo-x.happyaddons.com/elementor-lordicon-widget-demo/)**: Add lord icons in site
 
 [youtube https://youtu.be/VBA0UDw5cXg?si=UPYaG6OeVPvbGMpc]
 
@@ -90,11 +70,6 @@ HappyAddons free version includes 70+ Elementor widgets, a full Theme Builder, a
 * **[Image Hover Effect](https://demo.happyaddons.com/elementor-image-hover-effect-widget-demo/)**: 20+ CSS hover effects applied to any image
 * **[Image Accordion](https://demo.happyaddons.com/elementor-image-accordion-demo/)**: Collapsible image panels that expand on hover or click
 * **[Liquid Hover Image](https://demo.happyaddons.com/liquid-hover-image-widget-demo/)**: Liquid distortion effect on image hover
-* **[Creative Button](https://demo.happyaddons.com/elementor-creative-button-demo/)**: Buttons with magnetic, bubble, and advanced hover effects
-* **[Animated Link](https://demo.happyaddons.com/elementor-animated-link-widget-demo/)**: Link text with animated underline and hover effects
-* **[360° Rotation](https://demo.happyaddons.com/elementor-360-rotation-widget-demo/)**: Interactive 360-degree product image viewer
-* **[Promo Box](https://demo.happyaddons.com/elementor-promo-box-widget-demo/)**: Add promotional content box
-* **[WhatsApp Button](https://happyaddons.com/docs/happy-addons-for-elementor/widgets/whatsapp-chat/)**: Add an interactive click-to-chat button that connects website visitors directly to your WhatsApp
 
 ##🎥 Slider & Carousel - Smooth, animated content that keeps visitors scrolling
 * **[Slider](https://demo.happyaddons.com/elementor-slider-widget-demo/)**: Animated image and content sliders with multiple transition effects
@@ -118,62 +93,126 @@ HappyAddons free version includes 70+ Elementor widgets, a full Theme Builder, a
 * **[Data Table](https://demo.happyaddons.com/elementor-datatable-widget-demo/)**: Fully customizable data tables built inside Elementor
 
 ##🏗️ Free Theme Builder Widgets
+
 Build your complete WordPress site theme - header, footer, single posts, archive pages - at zero cost. No Elementor Pro needed.
 
-[Site Logo](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-logo/), [Site Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-title/), [Site Tagline](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-tagline/), [Nav Menu](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/nav-menu/), [Page Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/page-title/), [Post Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-title/), [Post Excerpt](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-excerpt/), [Post Content](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-content/), [Featured Image](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-featured-image/), [Author Box(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/author-boxmeta/), [Post Comments](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-comments/), [Post Navigation](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-navigation/), [Post Info(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-info/), [Archive Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-title/), [Archive Posts](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-post/)
+* **[Site Logo](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-logo/)**: Customize site’s logo.
+* **[Site Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-title/)**: Design site’s title.
+* **[Site Tagline](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/site-tagline/)**: Manage site’s tagline.
+* **[Nav Menu](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/nav-menu/)**: Create and style navigation menus.
+* **[Page Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/page-title/)**: Stylize page titles.
+* **[Post Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-title/)**: Add and style post’s title.
+* **[Post Excerpt](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-excerpt/)**: Customize post excerpts.
+* **[Post Content](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-content/)**: Manage and style single post’s content.
+* **[Featured Image](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-featured-image/)**: Add and customize post’s featured image.
+* **[Author Box(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/author-boxmeta/)**: Add & style author’s meta descriptions.
+* **[Post Comments](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-comments/)**: Customize comment section.
+* **[Post Navigation](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-navigation/)**: Add & stylize post navigation.
+* **[Post Info(Meta)](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/post-info/)**: Add post’s meta information.
+* **[Archive Title](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-title/)**: Add and style archive page’s title.
+* **[Archive Posts](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-post/)**: Create & style archive posts.
 
 [youtube https://youtu.be/PWrgzML7h4w?si=r9r2hJOpkVUUAhW7]
 
 ##📥 Free Form Styling Widgets (Integration)
-Style any major WordPress form plugin directly inside Elementor, without writing a single line of CSS. Supported Form Plugins are:
 
-[Contact Form 7](https://demo.happyaddons.com/elementor-contact-form-7-widget-demo/), [WPForms](https://demo.happyaddons.com/elementor-wpform-widget-demo/), [Gravity Forms](https://demo.happyaddons.com/elementor-gravity-form-widget-demo/), [Ninja Forms](https://demo.happyaddons.com/elementor-ninja-form-widget-demo/), [Caldera Forms](https://demo.happyaddons.com/elementor-caldera-forms-widget-demo/), [weForms](https://demo.happyaddons.com/elementor-we-forms-widget-demo/), [WP Fluent Forms](https://demo.happyaddons.com/elementor-fluent-form-widget-demo/)
+Style your forms right inside Elementor, without writing CSS, with free widgets for 7 popular form plugins: Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Caldera Forms, weForms and WP Fluent Forms.
 
-##🔌 Free Features & Extensions
-24+ free features included from day one. Take a look at them below:
+##🔌 18+ Free Features & Extensions
 
-[Header Footer Builder](https://happyaddons.com/how-to-create-header-and-footer-in-elementor/), [Single Page/post Template Builder](https://happyaddons.com/how-to-create-a-blog-post-template-in-elementor/), [Archive Page Template Builder](https://happyaddons.com/docs/happy-theme-builder/theme-building-widgets/archive-post/), [Theme Builder](https://happyaddons.com/docs/happy-theme-builder/how-to-set-conditions-to-display-templates-pro/), [Floating Effects](https://happyaddons.com/elementor-floating-effect-demo-2/), [Background Overlay](https://happyaddons.com/background-overlay-demo/), [Column Control](https://happyaddons.com/happy-column-control/), [Happy Clone](https://happyaddons.com/happy-clone-demo/), [Grid Layout](https://happyaddons.com/happy-grid-layout-demo/), [Happy Templates](https://happyaddons.com/template-importer/) (**Freemium**), [On Demand Asset Loading](https://happyaddons.com/on-demand-asset-loading-demo/), [Happy Shape Dividers](https://happyaddons.com/happy-shape-divider/), [Equal Heights](https://happyaddons.com/equal-height-feature/), [Happy Line Icons](https://happyaddons.com/happy-icon/), [Happy Tooltip](https://happyaddons.com/happy-tooltip/), [Scroll To Top](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/scroll-to-top-button/), [Fixed Size Controls in Elementor Button](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/fixed-size-controls-in-elementor-button-widget/), [Background Parallax](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/background-parallax/), [Hugeicons](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/huge-icons-library/), [Liquid Glass](https://happyaddons.com/docs/happy-addons-for-elementor/happy-features/liquid-glass/)
+* **[Column Control](https://happyaddons.com/happy-column-control/)**: Rearrange the order of the column in small devices.
+* **[Happy Clone](https://happyaddons.com/happy-clone-demo/)**: Duplicate any post, page, or template instantly
+* **[Grid Layout](https://happyaddons.com/happy-grid-layout-demo/)**: Maintain perfect alignment across layouts
+* **[Happy Templates](https://happyaddons.com/template-importer/)**(**Freemium**): 500+ section templates & 70+ full page templates are available.
+* **[On Demand Asset Loading](https://happyaddons.com/on-demand-asset-loading-demo/)**: Only loads the specific CSS and JavaScript needed for the widgets
+* **[Happy Shape Dividers](https://happyaddons.com/happy-shape-divider/)**: 18+ new shape dividers added within Elementor shape dividers.
+* **[Equal Heights](https://happyaddons.com/equal-height-feature/)**: Set equal heights to columns/sections/containers/widgets.
+* **[Happy Line Icons](https://happyaddons.com/happy-icon/)**: Get line icon library within elementor.
 
-## 75+ Pro Elementor Widgets
-HappyAddons Pro unlocks 75+ additional Elementor widgets for professional sites, agencies, and developers.
+## 89+ Pro Elementor Widgets
 
 ##🧩 General - Advanced building blocks for complex layouts and interactions
-[Advanced Heading](https://demo.happyaddons.com/elementor-advanced-heading-widget-demo/), [Advanced Tab](https://demo.happyaddons.com/elementor-advanced-tab-widget-demo/), [Advanced Accordion](https://demo.happyaddons.com/elementor-advanced-accordion-widget-demo/), [Modal Popup](https://demo.happyaddons.com/elementor-modal-popup-widget-demo/), [Countdown](https://demo.happyaddons.com/elementor-countdown-widget-demo/), [Timeline](https://demo.happyaddons.com/elementor-timeline-widget-demo/), [Sticky Video](https://demo.happyaddons.com/elementor-sticky-video-widget-demo/), [Table of content](https://demo-x.happyaddons.com/elementor-table-of-content-widget-demo/), [Advanced Comparison Table](https://demo.happyaddons.com/elementor-advanced-comparison-table-widget-demo-mosaddek/), [Featured Post](https://happyaddons.com/docs/happy-addons-for-elementor-pro/happy-effects-pro/featured-post/), [Feature List](https://demo.happyaddons.com/elementor-feature-list-widget-demo/), [Advanced Toggle](https://demo.happyaddons.com/elementor-advanced-toggle-widget-demo/), [List Group](https://demo.happyaddons.com/elementor-list-group-widget-demo/), [Breadcrumbs](https://demo.happyaddons.com/elementor-breadcrumb-widget-demo/)
+* **[Advanced Heading](https://demo.happyaddons.com/elementor-advanced-heading-widget-demo/)**: Multi-layered heading designs with custom styling per word
+* **[Advanced Tab](https://demo.happyaddons.com/elementor-advanced-tab-widget-demo/)**: Tabbed content builder with nested element support
+* **[Advanced Accordion](https://demo.happyaddons.com/elementor-advanced-accordion-widget-demo/)**: Accordion builder with nested widget support
+* **[Modal Popup](https://demo.happyaddons.com/elementor-modal-popup-widget-demo/)**: Click-triggered popup builder for any content type
+* **[Countdown](https://demo.happyaddons.com/elementor-countdown-widget-demo/)**: Countdown timers with multiple display styles
+
+##🎞️ Happy Animation Widgets
+* **[Stacked Card](https://demo-x.happyaddons.com/stacked-card/)**: Layer cards on top of each other and peel them away as users scroll down
+* **[Dropping Elements](https://demo-x.happyaddons.com/dropping-elements/)**: Drop images, icons, and shapes from above with real gravity and bounce physics
+* **[Image Cycle](https://demo-x.happyaddons.com/image-cycle/)**: Display images rotating in a circular orbit with animated headings and entrance effects
+* **[SVG Draw](https://demo-x.happyaddons.com/gsap-svg-draw/)**: Animate SVG paths to draw themselves stroke-by-stroke on scroll
+* **[SVG Morphing](https://demo-x.happyaddons.com/svg-morphing/)**: Smoothly morph one SVG shape into another using MorphSVG
+* **[Text Scroll](https://demo-x.happyaddons.com/text-scroll-widget-demo/)**: Horizontally scrolling marquee-style text
+* **[SVG Line Draw](https://happyaddons.com/docs/happy-addons-for-elementor/widgets/svg-line-draw/)**: Creative way to animate SVG paths
+
+[youtube https://youtu.be/EiRmmfdWu5Q?si=f9wjgkdLDoVZqVYF]
 
 ##🎨 Creative - Next-level visual effects for agency-grade websites
-[One Page Navigation](https://demo.happyaddons.com/elementor-one-page-navigation-widget-demo/), [Off-Canvas Content/Menu](https://demo.happyaddons.com/elementor-off-canvas-content-demo/), [Hot Spot](https://demo.happyaddons.com/elementor-hot-spot-widgets-demo/), [Image Swap](https://demo.happyaddons.com/elementor-image-swap-widget-demo/), [Animated Text](https://demo.happyaddons.com/elementor-animated-text-widget-demo/), [Happy Mega Menu](https://demo.happyaddons.com/elementor-happy-mega-menu-widget-demo/), [Flip Box](https://demo.happyaddons.com/elementor-flip-box-widget-demo-2/), [Hover Box](https://demo.happyaddons.com/elementor-image-hover-box-widget-demo/), [Scrolling Image](https://demo.happyaddons.com/elementor-scrolling-image-widget-demo/), [Multi Scroll](https://happyaddons.com/docs/happy-addons-for-elementor-pro/happy-effects-pro/multi-scroll/), [Single Image Scroll](https://demo.happyaddons.com/single-image-scroll-widget-demo/), [Loop Tab](https://demo.happyaddons.com/loop-tab/)
+* **[One Page Navigation](https://demo.happyaddons.com/elementor-one-page-navigation-widget-demo/)**: Smooth one-page scroll with dot navigation
+* **[Off-Canvas Content/Menu](https://demo.happyaddons.com/elementor-off-canvas-content-demo/)**: Slide-in menus and off-canvas content panels
+* **[Hot Spot](https://demo.happyaddons.com/elementor-hot-spot-widgets-demo/)**: Hotspot images with interactive tooltip overlays
+* **[Image Swap](https://demo.happyaddons.com/elementor-image-swap-widget-demo/)**: Alter images on mouse action.
+* **[Animated Text](https://demo.happyaddons.com/elementor-animated-text-widget-demo/)**: Animated headings/texts with it.
+* **[Happy Mega Menu](https://demo.happyaddons.com/elementor-happy-mega-menu-widget-demo/)**: Create MegaMenu with Elementor.
+* **[Flip Box](https://demo.happyaddons.com/elementor-flip-box-widget-demo-2/)**: 3D flip card effects with front and back content panels
+
+[youtube https://youtu.be/4TBcmLl0e9A?si=ozouzUnC9Zq6ymZ2]
 
 ##🎥 Slider & Carousel - Professional multi-layer sliders and controlled carousels
-[Advanced Slider](https://demo.happyaddons.com/elementor-advanced-slider-widget-demo/), [Creative Slider](https://demo.happyaddons.com/elementor-creative-slider-widget-demo/), [Team Carousel](https://demo.happyaddons.com/elementor-team-carousel-widget-demo/), [Testimonial Carousel](https://demo.happyaddons.com/elementor-testimonial-carousel-widget-demo/), [Logo Carousel](https://demo.happyaddons.com/elementor-logo-carousel-widget-demo/), [Post Carousel](https://demo.happyaddons.com/elementor-post-carousel-widget-demo/)
+* **[Advanced Slider](https://demo.happyaddons.com/elementor-advanced-slider-widget-demo/)**: It’s a slider builder.
+* **[Creative Slider](https://demo.happyaddons.com/elementor-creative-slider-widget-demo/)**: Build eye-catching carousels with advanced transition effects
 
 ##📣 Social Media - Pull live social content directly into your pages
-[Instagram Feed](https://demo.happyaddons.com/elementor-instagram-feed-widget-demo/), [Twitter Feed Carousel](https://demo.happyaddons.com/elementor-twitter-feed-carousel-widget-demo/), [Facebook Feed](https://demo.happyaddons.com/elementor-facebook-feed-widget-demo/)
+* **[Instagram Feed](https://demo.happyaddons.com/elementor-instagram-feed-widget-demo/)**: Showcase instagram’s images directly.
+* **[Twitter Feed Carousel](https://demo.happyaddons.com/elementor-twitter-feed-carousel-widget-demo/)**: Create twitter feed carousels.
+* **[Facebook Feed](https://demo.happyaddons.com/elementor-facebook-feed-widget-demo/)**: Add facebook feed in site.
 
 [youtube https://youtu.be/kQ_GewRRNsc?si=88wIwHJKm8PgVFvM]
 
 ##📢 Marketing - Widgets that drive action and boost conversions
-[Pricing Table](https://demo.happyaddons.com/elementor-pricing-table-widget-demo/), [Price Menu](https://demo.happyaddons.com/elementor-price-menu-widget-demo/), [Advanced Pricing Table](https://demo-x.happyaddons.com/advanced-pricing-table-demo/)
+* **[Pricing Table](https://demo.happyaddons.com/elementor-pricing-table-widget-demo/)**: Create advanced pricing table.
+* **[Price Menu](https://demo.happyaddons.com/elementor-price-menu-widget-demo/)**: Display restaurant food menu list.
+* **[Advanced Pricing Table](https://demo-x.happyaddons.com/advanced-pricing-table-demo/)**: Allows you to design highly flexible, conversion-optimized pricing grids complete with toggle switches
 
 ##📊 Charts & Data - Dynamic data from any source, displayed beautifully
-[Advanced Data table](https://demo.happyaddons.com/elementor-advanced-datatable-widget-demo/), [Line Chart](https://demo.happyaddons.com/elementor-line-chart-widget-demo/), [Pie & Doughnut Chart](https://demo.happyaddons.com/elementor-pie-doughnut-chart-widget-demo/), [Polar Area Chart](https://demo.happyaddons.com/elementor-polar-area-chart-widget-demo/), [Radar Chart](https://demo.happyaddons.com/elementor-radar-chart-widget-demo/)
+Show your numbers beautifully with Advanced Data Table, which builds data tables from Google Sheets, TablePress, CSV files or your local database, plus Line, Pie & Doughnut, Polar Area and Radar charts for presenting your stats and comparisons.
 
 ##📝 Post & Content - Display and organize your blog content with full control
-[Post Grid](https://demo.happyaddons.com/elementor-post-grid-widget-demo/), [Post Tiles](https://demo.happyaddons.com/elementor-post-tiles-widget-demo/), [Smart Post List](https://demo.happyaddons.com/elementor-smart-post-list-widget-demo/), [Author List](https://demo.happyaddons.com/elementor-author-list-widget-demo/)
+* **[Post Grid](https://demo.happyaddons.com/elementor-post-grid-widget-demo/)**: Create post grid items.
+* **[Post Tiles](https://demo.happyaddons.com/elementor-post-tiles-widget-demo/)**: Show posts in tiles style.
+* **[Smart Post List](https://demo.happyaddons.com/elementor-smart-post-list-widget-demo/)**: One combo widget for sticky post, filterable post list.
+* **[Author List](https://demo.happyaddons.com/elementor-author-list-widget-demo/)**: Show site’s all authors in list.
 
 ##💰 WooCommerce Widgets
-Design your WooCommerce store pages inside Elementor with dedicated widgets.
-
-[WooCommerce Product Grid](https://demo.happyaddons.com/elementor-product-grid-widget-demo/), [WooCommerce Product Carousel](https://demo.happyaddons.com/elementor-product-carousel-widget-demo/), [WooCommerce Product Category Grid](https://demo.happyaddons.com/elementor-product-category-grid-widget-demo/), [WooCommerce Product Category Carousel](https://demo.happyaddons.com/elementor-product-category-carousel-widget-demo/), [WooCommerce Single Product](https://demo.happyaddons.com/elementor-single-product-demo/), [WooCommerce Mini Cart](https://demo.happyaddons.com/elementor-mini-cart-widget-demo/)
+Design your WooCommerce store pages inside Elementor with 6 dedicated widgets: Product Grid, Product Carousel, Product Category Grid, Product Category Carousel and Single Product to showcase your products, plus a floating Mini Cart for your store.
 
 [youtube https://youtu.be/5SNVUJumQWE?si=5iQwy_7G2gTGH7tc]
 
 ##📦 Easy Digital Downloads (EDD) Widgets
-HappyAddons includes complete EDD store support with 9 dedicated widgets - products, categories, cart, checkout, login, registration.
 
-[EDD Single Product](https://demo.happyaddons.com/elementor-edd-single-product-widget-demo/), [EDD Product Grid](https://demo.happyaddons.com/elementor-edd-product-grid-widget-demo/), [EDD Product Carousel](https://demo.happyaddons.com/elementor-edd-product-carousel-widget-demo/), [EDD Category Grid](https://demo.happyaddons.com/elementor-edd-category-grid-widget-demo/), [EDD Category Carousel](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-category-carousel/), [EDD Cart](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-cart/), [EDD Checkout](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-checkout/), [EDD login](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-login/), [EDD Registration](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-register/), [EDD Purchase](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-purchase/), [EDD Download](https://happyaddons.com/docs/happy-addons-for-elementor-pro/edd-widgets-features/edd-download/)
+Design your entire Easy Digital Downloads store inside Elementor with 11 dedicated widgets: Single Product, Product Grid, Product Carousel, Category Grid and Category Carousel to showcase your downloads, plus Cart, Checkout, Login, Registration, Purchase and Download pages that you can style to match your brand.
 
-##💎 Premium Features
-[Cross Domain Copy-Paste](https://demo.happyaddons.com/cross-domain-copy-paste/), [Unlimited Section Nesting](https://happyaddons.com/unlimited-section-nesting/), [Live Copy](https://happyaddons.com/live-copy/), [Image Masking](https://happyaddons.com/image-masking-demo/), [Theme Builder Advanced Templating Conditions](https://happyaddons.com/docs/happy-theme-builder/how-to-set-conditions-to-display-templates-pro/), [Particle Effect](https://happyaddons.com/happy-particle-effect/), [Preset](https://happyaddons.com/presets-demo/), [Global Badge](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/global-badge/), [Multi Layer Parallax](https://happyaddons.com/docs/happy-addons-for-elementor-pro/features/multi-layer-parallax/)
+##💎 14+ Premium Features
+
+Go beyond the basics with Cross Domain Copy-Paste to move elements from one site to another, Unlimited Section Nesting for containers and columns inside containers and columns, Live Copy to paste designs from our demo pages into your site, Image Masking with premade shapes or your own SVG, advanced Theme Builder conditions to include or exclude pages, posts and archives, Particle Effects (Polygon, NASA, Snow and more), 400+ ready-made presets, Global Badge for any widget or container, and Multi Layer Parallax with a different scrolling speed for each stacked background image.
+
+##🎞️ Happy Animation Features
+
+* **[Global Animation](https://demo-x.happyaddons.com/global-animation/)**: Animate opacity, position, scale, rotation, blur, skew, flip, perspective, and 25+ more properties on any widget — with scroll trigger and scrubbing support
+* **[Marquee](https://demo-x.happyaddons.com/marquee/)**: Add infinite scrolling ticker sections — control direction, speed, and pause on hover
+* **[Image Trail](https://demo-x.happyaddons.com/image-trail/)**: Make images follow the user's cursor in a captivating trail effect
+* **[Sticky Pin Elements](https://demo-x.happyaddons.com/sticky-pin-elements/)**: Pin any element in place while content scrolls behind it — powered by GSAP ScrollTrigger
+* **[Appearing Image Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Reveal images on scroll with cinematic Reveal, Tiles Reveal, and Corner Reveal effects
+* **[Text Animation](https://demo-x.happyaddons.com/image-appearing-animation/)**: Animate headings letter-by-letter or word-by-word using GSAP SplitText
+* **[Horizontal Scroll](https://demo-x.happyaddons.com/horizzontal-scroll/)**: Break the vertical barrier with sideways scroll sections, like the best agency sites
+* **[Happy Mouse Cursor](https://demo-x.happyaddons.com/custom-mouse-cursor-feature-demo/)**: Add custom cursor effects with blur mode and liquid flow features.
+
+### Privacy Policy
+
+**HappyAddons** can optionally send usage data to Appsero, but only after the site administrator gives consent. Please see the **External services** section below for full details about this and every other third-party service the plugin uses.
+
 
 ### Missing-Anything?
 
@@ -184,73 +223,62 @@ If you miss anything [Submit ideas.](https://happyaddons.com/roadmaps/#ideas)
 ### Happy-With-Our-Work?
 
 
-We are thankful to you. If it brings smile, please share happiness by leaving us [a review](https://wordpress.org/support/plugin/happy-elementor-addons/reviews/#new-post).
-
+We are thankful to you. If it brings smile, please share happiness by [leaving us a review](https://wordpress.org/support/plugin/happy-elementor-addons/reviews/).
 
 == External services ==
+ 
+This plugin connects to the third-party services listed below. A service is contacted only when the related widget or feature is used, unless stated otherwise.
+ 
+= X (formerly Twitter) API =
+ 
+Used by the Twitter Feed widget to fetch and display the recent posts of an X account.
+ 
+When the widget loads or refreshes its feed, the site's server sends the API key and API secret entered by the site owner to api.twitter.com to obtain an access token, and then sends the X username set in the widget to request that account's recent posts. No visitor data is sent.
+ 
+This service is provided by X Corp.: [Terms of Service](https://x.com/en/tos), [Privacy Policy](https://x.com/privacy).
+ 
+= Google Calendar API =
+ 
+Used by the Event Calendar widget to fetch and display events from a public Google Calendar.
+ 
+When the widget loads its events, the site's server sends the Google Calendar ID and the Google API key entered by the site owner to www.googleapis.com. No visitor data is sent.
+ 
+This service is provided by Google LLC: [Terms of Service](https://developers.google.com/terms), [Privacy Policy](https://policies.google.com/privacy).
+ 
+= Calendly =
+ 
+Used by the Calendly widget to embed a Calendly scheduling page on a page of the site.
+ 
+When a page containing the widget is viewed, the visitor's browser loads a script from assets.calendly.com. As a result, Calendly receives the visitor's IP address and standard browser request information. Any details a visitor enters in the scheduling form are sent directly to Calendly.
+ 
+This service is provided by Calendly LLC: [Terms of Service](https://calendly.com/legal/customer-terms-conditions), [Privacy Policy](https://calendly.com/legal/privacy-notice).
+ 
+= Mailchimp API =
+ 
+Used by the Mailchimp widget to load the site owner's Mailchimp audiences and to subscribe visitors to the selected audience.
+ 
+The Mailchimp API key entered by the site owner is sent to Mailchimp (api.mailchimp.com) when audiences are loaded in the editor. When a visitor submits a signup form, the email address and any other fields filled in by the visitor are sent to Mailchimp to create the subscription.
+ 
+This service is provided by The Rocket Science Group LLC d/b/a Mailchimp: [Terms of Service](https://mailchimp.com/legal/terms/), [Privacy Policy](https://www.intuit.com/privacy/statement/).
+ 
+= Appsero (optional usage tracking) =
+ 
+HappyAddons uses Appsero to collect optional usage and diagnostic data to help the developers understand plugin usage, improve performance, and enhance the user experience.
 
-This plugin connects to the following external services. Most are used only when you add the related widget to a page, or when you choose to enable an option.
+No tracking data is collected or transmitted without the site administrator's explicit consent. If the administrator opts in through the consent notice in the WordPress admin area, the following data is sent to Appsero:
 
-= Happy Addons template library (happyaddons.com) =
+* Website URL
+* WordPress, PHP, and MySQL versions
+* Server software
+* WordPress locale and multisite status
+* Site administrator's name, email address, and public IP address
+* Plugin version and activation status
+* Active theme's name, version, and author
+* Plugin deactivation reason, if voluntarily provided
 
-Used by the template library in the Elementor editor, and to show a promotional banner in the WordPress dashboard widget. The plugin requests the list of available templates and the data of a template when you insert it, and requests the banner information. When you insert a template, your site URL and the plugin version are also sent, plus the Pro version if Happy Addons Pro is active. No personal data is sent; as with any web request, the server receives your site's IP address and WordPress's standard user agent, which includes your site URL.
-This service is provided by Happy Addons / Leevio: [Terms of service](https://happyaddons.com/terms-and-conditions/), [Privacy policy](https://happyaddons.com/privacy-policy/).
+Usage tracking is entirely optional and is not required to use HappyAddons. The site administrator can opt out at any time.
 
-= Happy Addons news feed (happyaddons.com) =
-
-The "HappyAddons News & Updates" widget on the WordPress dashboard shows the latest posts from the happyaddons.com RSS feed (https://happyaddons.com/feed/). The feed is requested when an administrator views the dashboard, and WordPress caches it for several hours. No personal data is sent; as with any web request, the server receives your site's IP address and the request's user agent.
-This service is provided by Happy Addons / Leevio: [Terms of service](https://happyaddons.com/terms-and-conditions/), [Privacy policy](https://happyaddons.com/privacy-policy/).
-
-= Appsero (optional diagnostic data sharing and deactivation feedback) =
-
-Appsero (appsero.com) is the analytics service used to understand how the plugin is used and why it is deactivated. **It is off by default.** Apart from deactivation feedback that you choose to submit (described below), nothing is sent until an administrator chooses "Allow and share data" (in the setup wizard, on the plugin dashboard, or in the admin notice). You can opt out at any time; opting out stops all future transmissions and cancels the scheduled weekly event.
-
-**When consent is given**, the plugin sends the following to Appsero when you opt in and then about once a week:
-
-* Server environment: PHP version, MySQL version, web server software, PHP upload size, timezone and the availability of the SOAP, fsockopen and cURL extensions; WordPress version, memory limit, debug mode, multisite status and site language; and whether the site runs on a local server.
-* Theme information: the active theme's slug, name, version, URI and author.
-* Plugin information: the name and version of every active plugin, and the number of active and inactive plugins.
-* Number of users on the site, by role.
-* Site name and site URL.
-* The name and email address of the site administrator.
-* The site's public IP address. To obtain it, the plugin first makes a request to icanhazip.com (a service operated by Cloudflare, Inc.), which returns the IP address of your server; that request sends no other data. The returned IP address is then included in the data sent to Appsero. Appsero is itself served through Cloudflare, so these requests pass through Cloudflare's network.
-* Whether Happy Addons Pro is installed and its version.
-
-**Deactivation feedback:** when you deactivate the plugin from the Plugins screen, a short form asks why. If you choose "Submit & Deactivate", the reason you select and any text you type are sent to Appsero. If tracking consent has been given, the data listed above is sent with it; if not, only the reason, the text you typed, the plugin's Appsero project ID and the Appsero SDK version are sent, with a request user agent containing a one-way hash of your site URL. "Skip & Deactivate" sends nothing.
-
-Appsero services: [Privacy policy](https://appsero.com/privacy-policy/). Appsero does not publish a separate terms of service for this SDK; its [privacy policy](https://appsero.com/privacy-policy/) and the [Appsero developer documentation](https://appsero.com/docs/) describe how the data is handled.
-Cloudflare (icanhazip.com and network): [Terms of service](https://www.cloudflare.com/website-terms/), [Privacy policy](https://www.cloudflare.com/privacypolicy/).
-
-= Twitter / X API (Twitter Feed widget) =
-
-When a page with the Twitter Feed widget is displayed (and its cached data has expired), the plugin sends the API keys you entered in the widget and the Twitter/X username you set to api.twitter.com, in order to fetch the account's posts.
-This service is provided by X Corp.: [Developer terms](https://developer.x.com/en/developer-terms/agreement-and-policy), [Privacy policy](https://x.com/en/privacy).
-
-= Google Calendar API (Event Calendar widget) =
-
-When the Event Calendar widget is set to use Google Calendar, the plugin sends the Google Calendar ID and API key you entered to www.googleapis.com to fetch the calendar's events.
-This service is provided by Google: [Terms of service](https://policies.google.com/terms), [Privacy policy](https://policies.google.com/privacy).
-
-= Calendly (Calendly widget) =
-
-The Calendly widget loads Calendly's scheduling script (assets.calendly.com) and embeds your Calendly page, so visitors' browsers connect to Calendly when the widget is displayed.
-This service is provided by Calendly: [Terms of use](https://calendly.com/terms), [Privacy policy](https://calendly.com/privacy).
-
-= Mailchimp API (Mailchimp widget) =
-
-When you configure the widget, and when a visitor submits the form, the plugin sends the API key you entered and, on submission, the subscriber's email address and any extra fields to the Mailchimp API (the data center in your API key, e.g. us1.api.mailchimp.com), to list your audiences and add the subscriber.
-This service is provided by Intuit Mailchimp: [Terms of use](https://mailchimp.com/legal/terms/), [Privacy policy](https://www.intuit.com/privacy/statement/).
-
-= YouTube and Vimeo (Lightbox and video widgets) =
-
-When you use a video URL from YouTube or Vimeo in the Lightbox widget, the video is embedded from the provider when a visitor opens it, so the visitor's browser connects to that provider.
-YouTube (Google): [Terms of service](https://www.youtube.com/t/terms), [Privacy policy](https://policies.google.com/privacy). Vimeo: [Terms of service](https://vimeo.com/terms), [Privacy policy](https://vimeo.com/privacy).
-
-= Lordicon CDN (Lordicon, Icon Box and Info Box widgets) =
-
-These widgets display an animated icon from a Lottie JSON file. The bundled example icon and the icon player script are included locally with the plugin, and no external request is made for them. The widget control also lets you paste a Lordicon icon URL (for example https://cdn.lordicon.com/lupuorrc.json); if you use one, visitors' browsers download the icon animation JSON from Lordicon's CDN (cdn.lordicon.com) when the widget is displayed, and the CDN processes the technical connection data of that request (IP address, date and time, the requested file, the referring website, browser type and country).
-This service is provided by Lordicon Sp. z o.o.: [Terms of service](https://lordicon.com/terms-of-service), [Privacy policy](https://lordicon.com/privacy-policy).
-
+This service is provided by [Appsero](https://appsero.com/features/analytics/). For more information about how the collected data is processed and used, please refer to Appsero's [Terms and Conditions](https://appsero.com/terms-and-conditions/) and [Privacy Policy](https://appsero.com/privacy-policy/).
 
 == Frequently Asked Questions ==
 
@@ -286,32 +314,8 @@ No, It won't break your site or any page where you used our plugin. We put our b
 You will be able to convert your square image into lovely custom shapes. No hassles, just upload your image and choose your shape. Boom! Just done. Very Easy. Here is tutorial.
 [youtube https://www.youtube.com/watch?v=0U3wq3oxy2k&t=2s&ab_channel=HappyAddons]
 
-
-= Can I use my own particle js effects within HappyAddons? =
-Yes, you can use particle effects from the Particle Js site. Here is tutorial -
-[youtube https://www.youtube.com/watch?v=iD83Sr4pFSw&ab_channel=HappyAddons]
-
 = Where do I report security bugs found in this plugin? =
 Please report security bugs found in the source code of the HappyAddons for Elementor plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb984-20b0-4938-ada0-b373eb456019). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
-
-
-== Installation ==
-
-
-**Step 1:** Upload the plugin file to install by navigating through Plugins➔Add New➔Upload Plugin➔Choose File to Install from your WordPress dashboard or you can simply search for the HappyAddons plugin from the plugin directory by going to Plugins➔Add New and search for the plugin in the search tab to install it on your WordPress site.
-
-
-**Step 2:** After successful installation, you have to click the "activate" button to activate the HappyAddons for Elementor.
-
-
-**Step 3:** When you activate HappyAddons for Elementor you will be redirected to our HappyAddons Dashboard Home Tab.
-
-
-For a more detailed explanation check out the following documentation
-
-
-☞ [**How to Install HappyAddons For Elementor**](https://happyaddons.com/docs/happy-addons-for-elementor/getting-started-with-happy-elementor-addons/installation/)
-
 
 == Screenshots ==
 
@@ -332,21 +336,15 @@ For a more detailed explanation check out the following documentation
 
 == Changelog ==
 
-= 4.0.0 - 22 December 2026 =
+= 4.0.0 - December 22, 2026 =
 
-- Update: Updated build dependencies.
-- Update: Improved WordPress.org directory guideline compliance, security, compatibility, and overall plugin standards.
-- Update: Removed the GPL-incompatible GSAP animation libraries. The Text Scroll, SVG Line Draw and Image Cycle widgets and the Appearing Image Animation, Text Animation and Happy Mouse Cursor features now come with Happy Addons Pro.
-- Update: Replaced Magnific Popup with an in-house lightbox, and TweenMax in the Liquid Hover Image effect with an in-house tween.
-- Update: Updated bundled libraries (FullCalendar 6, Chart.js, Isotope, three.js, anime.js, Appsero client) and bundled all previously CDN-loaded assets locally.
-- Update: Documented the external services the plugin connects to.
-- Fix: Diagnostic data sharing now schedules/cancels the weekly Appsero event on opt-in/opt-out, validates the opt-in nonce, and sends nothing without consent; readme discloses all collected data.
-- Fix: Calendly script is now enqueued through WordPress.
-- Update: Vue 3.5.48, Chart.js 4.6.3, Select2 4.2.0, DOMPurify 3.5.1, PDFObject 2.3.1.
-- Fix: Review links now open the full reviews page, and the setup wizard clearly lists the shared diagnostic data before opt-in.
-- Fix: Resolved internationalization, heredoc, PHP short tag, and cross-filesystem filename issues.
-- Fix: Resolved additional stored XSS vulnerabilities across widgets.
-- Fix: Fixed an unauthenticated arbitrary shortcode execution vulnerability in the Post Comments Widget.
+- Update: Updated build dependencies and improved WordPress.org compliance, security, and compatibility and overall plugin standards.
+- Update: Moved GSAP-dependent widgets and features to HappyAddons Pro.
+- Update: Replaced Magnific Popup and TweenMax dependencies with in-house implementations.
+- Update: Updated bundled libraries and replaced externally loaded CDN assets with local assets.
+- Update: Added external service disclosures and improved setup wizard transparency.
+- Fix: Improved review links, internationalization, PHP compatibility, and cross-platform filename handling.
+- Fix: Resolved security issues across multiple widgets.
 
 = 3.54.1 - 07 December 2026 =
 
@@ -361,7 +359,7 @@ For a more detailed explanation check out the following documentation
 
 = 3.53.0 - 24 November 2026 =
 
-- New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & GSAP features.
+- New: Expanded Atomic V4 support with new Atomic features, Classic features, Extensions & GSAP Animation features.
 - Update: Updated Slick & Chart.js libraries.
 - Update: Improved Happy Addons Dashboard with feature search and counts.
 - Fix: Resolved stored XSS and broken access control vulnerabilities.
