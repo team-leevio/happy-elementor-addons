@@ -233,7 +233,7 @@ class Library_Source extends Source_Base {
 
 		if ( is_wp_error( $data ) ) {
 			// Elementor's AJAX handler turns this into the error dialog in the editor.
-			throw new \Exception( $data->get_error_message() );
+			throw new \Exception( esc_html( $data->get_error_message() ) );
 		}
 
 		$data = json_decode( $data, true );
