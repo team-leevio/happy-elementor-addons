@@ -278,7 +278,7 @@ No tracking data is collected or transmitted without the site administrator's ex
 
 Usage tracking is entirely optional and is not required to use HappyAddons. The site administrator can opt out at any time.
 
-This service is provided by [Appsero](https://appsero.com/features/analytics/). For more information about how the collected data is processed and used, please refer to Appsero's [Privacy Policy](https://appsero.com/privacy-policy/).
+This service is provided by [Appsero](https://appsero.com/features/analytics/). For more information about how the collected data is processed and used, please refer to Appsero's [Terms and Conditions](https://appsero.com/terms-and-conditions/) and [Privacy Policy](https://appsero.com/privacy-policy/).
 
 == Frequently Asked Questions ==
 
